@@ -7,6 +7,7 @@ import ItemModal from './components/ItemModal'
 import SettingsMenu from './components/SettingsMenu'
 import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
+import InstallHint from './components/InstallHint'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
@@ -152,6 +153,8 @@ export default function App() {
         onAdd={() => setModal({ mode: 'create' })}
         settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} />}
       />
+
+      <InstallHint />
 
       <main className="px-safe pb-safe mx-auto max-w-[1500px] pt-7 lg:px-8">
         <div className="mb-6 flex flex-col gap-5">
