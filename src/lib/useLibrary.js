@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as db from './db'
 import { todayISO, daysAgoISO } from './date'
+import { applyRemoteAdds } from './remoteAdds'
 
 const SAMPLES = () => [
   {
@@ -77,13 +78,16 @@ export function useLibrary() {
     const item = {
       ...(existing ?? { id: db.newId(), createdAt: now, hasImage: false, imageUrl: null }),
       ...data,
+      id: existing?.id ?? data.id ?? db.newId(),
       updatedAt: now,
     }
     if (image instanceof Blob) { item.hasImage = true; item.imageUrl = null }
     if (image === null) item.hasImage = false
     await db.saveItem(item, image)
     if (image !== undefined) setUrl(item.id, image)
-    setItems((list) => (existing ? list.map((i) => (i.id === item.id ? item : i)) : [...list, item]))
+    setItems((list) =>
+      list.some((i) => i.id === item.id) ? list.map((i) => (i.id === item.id ? item : i)) : [...list, item],
+    )
     return item
   }, [items, setUrl])
 
@@ -108,5 +112,22 @@ export function useLibrary() {
     await hydrate()
   }, [hydrate])
 
-  return { items, urls, ready, save, remove, acquire, restore }
+  // Films ajoutés à distance (public/ajouts.json), une fois la bibliothèque chargée
+  const [remoteAdded, setRemoteAdded] = useState(null)
+  const saveRef = useRef(save)
+  saveRef.current = save
+  useEffect(() => {
+    if (!ready) return
+    const run = async () => {
+      const ids = new Set((await db.loadAll()).items.map((i) => i.id))
+      const added = await applyRemoteAdds((d, img) => saveRef.current(d, img), ids)
+      if (added.length) setRemoteAdded({ titles: added, key: Date.now() })
+    }
+    run()
+    const onVisible = () => document.visibilityState === 'visible' && run()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [ready])
+
+  return { items, urls, ready, save, remove, acquire, restore, remoteAdded }
 }

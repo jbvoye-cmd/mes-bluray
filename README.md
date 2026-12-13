@@ -57,3 +57,16 @@ comme dans un sous-dossier.
   l'affiche est conservée par URL et mise en cache par le service worker.
 - `vite-plugin-pwa` génère `manifest.json` et le service worker (pré-cache de tous les fichiers, polices comprises).
 - Icônes : `scripts/icon.svg`, PNG régénérables avec `node scripts/make-icons.mjs` (nécessite Playwright).
+
+## Ajouter des films à distance (`public/ajouts.json`)
+
+À chaque ouverture (avec connexion), l'app lit `ajouts.json` et importe les entrées qu'elle n'a pas encore vues :
+affiche téléchargée depuis `posterUrl` puis compressée et stockée sur l'iPad. Chaque `id` n'est importé qu'une fois :
+un film supprimé dans l'app ne revient pas.
+
+```json
+{ "id": "ajout-alien-1979", "title": "Alien", "year": 1979, "format": "bluray", "list": "collection",
+  "posterUrl": "https://upload.wikimedia.org/…" }
+```
+
+`format` : `bluray`, `uhd`, `steelbook` ou `collector` · `list` : `collection` ou `wishlist` · `addedAt` et `note` optionnels.

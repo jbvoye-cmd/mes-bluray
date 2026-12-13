@@ -42,6 +42,12 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(null), 2800)
   }, [])
 
+  useEffect(() => {
+    const r = lib.remoteAdded
+    if (!r) return
+    notify(r.titles.length === 1 ? `« ${r.titles[0]} » ajouté à votre bibliothèque` : `${r.titles.length} films ajoutés : ${r.titles.join(', ')}`)
+  }, [lib.remoteAdded, notify])
+
   const counts = useMemo(() => {
     const c = { collection: 0, wishlist: 0 }
     for (const i of lib.items) c[i.list] = (c[i.list] ?? 0) + 1

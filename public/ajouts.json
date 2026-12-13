@@ -1,0 +1,29 @@
+{
+  "info": "Films ajoutés à distance : l'app les importe une seule fois (repérés par leur id), avec copie locale de l'affiche.",
+  "items": [
+    {
+      "id": "ajout-the-thing-1982",
+      "title": "The Thing",
+      "year": 1982,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e3/The_Thing_%281982_film%29.png"
+    },
+    {
+      "id": "ajout-heat-1995",
+      "title": "Heat",
+      "year": 1995,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Heatposter.jpg"
+    },
+    {
+      "id": "ajout-alien-1979",
+      "title": "Alien",
+      "year": 1979,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Alien_movie_poster.jpg"
+    }
+  ]
+}

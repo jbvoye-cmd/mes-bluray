@@ -35,7 +35,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         // On ne pré-cache que les polices latines (inutile d'embarquer cyrillique, grec…)
-        globIgnores: ['**/*cyrillic*', '**/*greek*', '**/*vietnamese*'],
+        globIgnores: ['**/*cyrillic*', '**/*greek*', '**/*vietnamese*', '**/ajouts.json'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [
