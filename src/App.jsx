@@ -1,0 +1,261 @@
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Film, Heart, Plus, SearchX } from 'lucide-react'
+import Header from './components/Header'
+import Toolbar from './components/Toolbar'
+import PosterCard from './components/PosterCard'
+import ItemModal from './components/ItemModal'
+import SettingsMenu from './components/SettingsMenu'
+import ConfirmDialog from './components/ConfirmDialog'
+import Toast from './components/Toast'
+import { useLibrary } from './lib/useLibrary'
+import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
+import { todayISO } from './lib/date'
+
+const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true })
+
+function usePref(key, initial) {
+  const [v, setV] = useState(() => localStorage.getItem(`mb:${key}`) ?? initial)
+  useEffect(() => localStorage.setItem(`mb:${key}`, v), [key, v])
+  return [v, setV]
+}
+
+const plural = (n, one, many) => (n > 1 ? many : one)
+
+export default function App() {
+  const lib = useLibrary()
+  const [tab, setTab] = usePref('tab', 'collection')
+  const [sort, setSort] = usePref('sort', 'recent')
+  const [filter, setFilter] = useState('all')
+  const [query, setQuery] = useState('')
+  const q = useDeferredValue(query)
+  const [modal, setModal] = useState(null)
+  const [toast, setToast] = useState(null)
+  const [pendingImport, setPendingImport] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const toastTimer = useRef()
+
+  const notify = useCallback((message, tone = 'ok') => {
+    clearTimeout(toastTimer.current)
+    setToast({ message, tone, key: Date.now() })
+    toastTimer.current = setTimeout(() => setToast(null), 2800)
+  }, [])
+
+  const counts = useMemo(() => {
+    const c = { collection: 0, wishlist: 0 }
+    for (const i of lib.items) c[i.list] = (c[i.list] ?? 0) + 1
+    return c
+  }, [lib.items])
+
+  const visible = useMemo(() => {
+    const nq = norm(q)
+    const list = lib.items.filter(
+      (i) => i.list === tab && (filter === 'all' || i.format === filter) && (!nq || norm(i.title).includes(nq)),
+    )
+    const byDate = (a, b) => a.addedAt.localeCompare(b.addedAt) || a.createdAt - b.createdAt
+    const cmp = {
+      recent: (a, b) => byDate(b, a),
+      oldest: byDate,
+      alpha: (a, b) => collator.compare(a.title, b.title),
+      year: (a, b) => (b.year ?? -1) - (a.year ?? -1) || collator.compare(a.title, b.title),
+    }[sort] ?? ((a, b) => byDate(b, a))
+    return list.sort(cmp)
+  }, [lib.items, tab, filter, q, sort])
+
+  const switchTab = (t) => {
+    setTab(t)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const openItem = useCallback((id) => setModal({ mode: 'edit', id }), [])
+  const closeModal = useCallback(() => setModal(null), [])
+
+  const acquire = useCallback(async (id) => {
+    const it = await lib.acquire(id)
+    setModal(null)
+    if (it) notify(`« ${it.title} » rejoint votre collection`)
+  }, [lib, notify])
+
+  async function handleSave(data, image) {
+    try {
+      const saved = await lib.save(data, image)
+      const created = modal?.mode === 'create'
+      setModal(null)
+      if (created) {
+        if (saved.list !== tab) setTab(saved.list)
+        notify(`« ${saved.title} » ajouté à ${saved.list === 'wishlist' ? 'votre wishlist' : 'votre collection'}`)
+      } else notify('Modifications enregistrées')
+    } catch (e) {
+      notify(e?.name === 'QuotaExceededError' ? "Stockage de l'iPad plein" : "Échec de l'enregistrement", 'error')
+      throw e
+    }
+  }
+
+  async function handleDelete(id) {
+    const it = lib.items.find((i) => i.id === id)
+    await lib.remove(id)
+    setModal(null)
+    notify(`« ${it?.title} » supprimé`)
+  }
+
+  async function handleExport() {
+    setBusy(true)
+    try {
+      const data = await buildBackup(lib.items)
+      const r = await downloadJSON(data, `mes-bluray-sauvegarde-${todayISO()}.json`)
+      if (r !== 'cancelled') notify(`Sauvegarde exportée · ${lib.items.length} titres`)
+    } catch {
+      notify("L'export a échoué", 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleImportFile(file) {
+    try {
+      const entries = await parseBackup(file)
+      setPendingImport(entries)
+    } catch (e) {
+      notify(e.message || 'Fichier illisible', 'error')
+    }
+  }
+
+  async function confirmImport() {
+    const entries = pendingImport
+    setPendingImport(null)
+    setBusy(true)
+    try {
+      await lib.restore(entries)
+      setFilter('all')
+      setQuery('')
+      notify(`Sauvegarde restaurée · ${entries.length} titres`)
+    } catch {
+      notify("La restauration a échoué", 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const editing = modal?.mode === 'edit' ? lib.items.find((i) => i.id === modal.id) : null
+  const n = counts[tab]
+  const isWish = tab === 'wishlist'
+  const counter = isWish
+    ? `${n} ${plural(n, 'titre', 'titres')} en wishlist`
+    : `${n} Blu-ray dans la collection`
+
+  return (
+    <>
+      <Header
+        tab={tab}
+        onTab={switchTab}
+        counts={counts}
+        onAdd={() => setModal({ mode: 'create' })}
+        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} />}
+      />
+
+      <main className="px-safe pb-safe mx-auto max-w-[1500px] pt-7 lg:px-8">
+        <div className="mb-6 flex flex-col gap-5">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h1 className="font-serif text-[34px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
+                {isWish ? 'Ma Wishlist' : 'Ma Collection'}
+              </h1>
+              <p className="mt-2 text-[14px] text-neutral-500 tabular-nums">
+                {counter}
+                {(filter !== 'all' || q) && n > 0 && (
+                  <span className="text-neutral-600"> · {visible.length} {plural(visible.length, 'affiché', 'affichés')}</span>
+                )}
+              </p>
+            </div>
+          </div>
+          <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} />
+        </div>
+
+        {!lib.ready ? (
+          <Grid>
+            {Array.from({ length: 10 }, (_, i) => (
+              <div key={i} className="aspect-[2/3] animate-pulse rounded-xl bg-ink-800/70" />
+            ))}
+          </Grid>
+        ) : visible.length > 0 ? (
+          <Grid key={`${tab}-${filter}-${sort}`}>
+            {visible.map((it, i) => (
+              <PosterCard key={it.id} item={it} src={lib.urls[it.id] || it.imageUrl} index={i} onOpen={openItem} onAcquire={acquire} />
+            ))}
+          </Grid>
+        ) : n === 0 ? (
+          <Empty
+            icon={isWish ? Heart : Film}
+            title={isWish ? 'Votre wishlist est vide' : 'Votre vitrine est vide'}
+            text={isWish ? 'Notez ici les Blu-ray que vous rêvez d’ajouter à votre étagère.' : 'Ajoutez votre premier Blu-ray pour commencer la collection.'}
+            action={
+              <button onClick={() => setModal({ mode: 'create' })} className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-gold-400 px-6 font-semibold text-ink-950 hover:bg-gold-300 active:scale-[0.97]">
+                <Plus className="size-5" strokeWidth={2.5} /> Ajouter un Blu-ray
+              </button>
+            }
+          />
+        ) : (
+          <Empty
+            icon={SearchX}
+            title="Aucun titre ne correspond"
+            text="Essayez un autre mot-clé ou un autre format."
+            action={
+              <button onClick={() => { setQuery(''); setFilter('all') }} className="mt-5 h-11 rounded-xl px-5 font-medium text-gold-300 ring-1 ring-gold-400/30 hover:bg-gold-400/10">
+                Réinitialiser les filtres
+              </button>
+            }
+          />
+        )}
+      </main>
+
+      {modal && (
+        <ItemModal
+          key={modal.id ?? 'new'}
+          mode={modal.mode}
+          item={editing}
+          currentSrc={editing ? lib.urls[editing.id] || editing.imageUrl : null}
+          defaultList={tab}
+          onSave={handleSave}
+          onDelete={handleDelete}
+          onAcquire={acquire}
+          onClose={closeModal}
+        />
+      )}
+
+      <ConfirmDialog
+        open={!!pendingImport}
+        title="Restaurer cette sauvegarde ?"
+        message={
+          pendingImport &&
+          `Elle contient ${pendingImport.length} ${plural(pendingImport.length, 'titre', 'titres')} (${pendingImport.filter((e) => e.item.list === 'collection').length} en collection, ${pendingImport.filter((e) => e.item.list === 'wishlist').length} en wishlist). Les ${lib.items.length} titres actuels seront remplacés.`
+        }
+        confirmLabel="Restaurer"
+        onCancel={() => setPendingImport(null)}
+        onConfirm={confirmImport}
+      />
+
+      <Toast toast={toast} />
+    </>
+  )
+}
+
+function Grid({ children }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-6 2xl:grid-cols-6">
+      {children}
+    </div>
+  )
+}
+
+function Empty({ icon: Icon, title, text, action }) {
+  return (
+    <div className="animate-rise flex flex-col items-center py-24 text-center">
+      <div className="grid size-20 place-items-center rounded-full bg-ink-800 ring-1 ring-white/8">
+        <Icon className="size-8 text-gold-400/80" strokeWidth={1.5} />
+      </div>
+      <h2 className="mt-6 font-serif text-2xl font-medium text-neutral-100 italic">{title}</h2>
+      <p className="mt-2 max-w-sm text-[15px] text-neutral-500">{text}</p>
+      {action}
+    </div>
+  )
+}

@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-display: 'Bebas Neue', 'Inter Variable', sans-serif;
+
+  --color-ink-950: #0a0a0c;
+  --color-ink-900: #111115;
+  --color-ink-850: #16161b;
+  --color-ink-800: #1c1c22;
+  --color-ink-700: #26262e;
+  --color-ink-600: #34343e;
+  --color-gold-300: #f3dca6;
+  --color-gold-400: #e8c36a;
+  --color-gold-500: #d4a64a;
+  --color-gold-600: #b5893a;
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-pop-in: pop-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toast: toast 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.97) } to { opacity: 1; transform: none } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  @keyframes toast { from { opacity: 0; transform: translate(-50%, 16px) scale(0.96) } to { opacity: 1; transform: translate(-50%, 0) } }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink-950 font-sans text-neutral-200 antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+    background-image:
+      radial-gradient(90rem 40rem at 50% -12rem, rgb(232 195 106 / 0.07), transparent 60%),
+      radial-gradient(60rem 30rem at 100% 0, rgb(111 156 245 / 0.04), transparent 60%);
+    background-attachment: fixed;
+  }
+  button, a, input, select, textarea, label { touch-action: manipulation; }
+  button { cursor: pointer; }
+  ::selection { background: rgb(232 195 106 / 0.35); }
+  /* iOS : pas de zoom au focus des champs (16 px mini) */
+  input, select, textarea { font-size: 16px; }
+  input[type='date']::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@utility pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+@utility pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 1rem); }
+@utility px-safe {
+  padding-left: max(env(safe-area-inset-left), 1rem);
+  padding-right: max(env(safe-area-inset-right), 1rem);
+}
+
+/* Grain argentique des affiches typographiques */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}

@@ -1,0 +1,63 @@
+import { Plus, Film, Heart } from 'lucide-react'
+
+const TABS = [
+  { id: 'collection', label: 'Ma Collection', icon: Film },
+  { id: 'wishlist', label: 'Ma Wishlist', icon: Heart },
+]
+
+export default function Header({ tab, onTab, counts, onAdd, settings }) {
+  const tabs = (
+    <nav className="flex rounded-2xl bg-ink-900/80 p-1 ring-1 ring-white/8" aria-label="Sections">
+      {TABS.map(({ id, label, icon: Icon }) => {
+        const on = tab === id
+        return (
+          <button
+            key={id}
+            type="button"
+            onClick={() => onTab(id)}
+            aria-current={on ? 'page' : undefined}
+            className={`relative flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-all duration-300 sm:flex-none sm:px-5 ${
+              on ? 'bg-ink-700 text-neutral-50 shadow-[0_6px_20px_-8px_rgba(0,0,0,.8)] ring-1 ring-white/10' : 'text-neutral-500 hover:text-neutral-200'
+            }`}
+          >
+            <Icon className={`size-[17px] ${on ? 'text-gold-400' : ''}`} fill={on && id === 'wishlist' ? 'currentColor' : 'none'} />
+            {label}
+            <span className={`min-w-6 rounded-full px-1.5 py-px text-[11.5px] tabular-nums ${on ? 'bg-gold-400/15 text-gold-300' : 'bg-white/5 text-neutral-500'}`}>
+              {counts[id]}
+            </span>
+          </button>
+        )
+      })}
+    </nav>
+  )
+
+  return (
+    <header className="pt-safe sticky top-0 z-40 border-b border-white/5 bg-ink-950/75 backdrop-blur-xl backdrop-saturate-150">
+      <div className="px-safe mx-auto flex max-w-[1500px] items-center gap-3 py-3 sm:gap-4 lg:px-8">
+        <div className="flex shrink-0 items-center gap-2.5">
+          <img src="./favicon.svg" alt="" className="size-9 rounded-[10px] ring-1 ring-white/10" />
+          <span className="hidden font-serif text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic md:inline">
+            Mes Blu-ray
+          </span>
+        </div>
+
+        <div className="hidden flex-1 justify-center sm:flex">{tabs}</div>
+
+        <div className="ml-auto flex items-center gap-2.5 sm:ml-0">
+          {settings}
+          <button
+            type="button"
+            onClick={onAdd}
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-500 px-4 font-semibold text-ink-950 shadow-[0_10px_30px_-12px_rgba(232,195,106,.7)] ring-1 ring-gold-300/50 transition hover:brightness-105 active:scale-[0.97]"
+          >
+            <Plus className="size-5" strokeWidth={2.5} />
+            <span className="hidden min-[420px]:inline lg:hidden">Ajouter</span>
+            <span className="hidden lg:inline">Ajouter un Blu-ray</span>
+          </button>
+        </div>
+      </div>
+      <div className="px-safe pb-3 sm:hidden">{tabs}</div>
+    </header>
+  )
+}
+
