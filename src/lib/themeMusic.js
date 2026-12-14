@@ -4,79 +4,86 @@ import { getMeta, setMeta } from './db'
 // avec fondu enchaîné. Les morceaux ont été vérifiés un par un (identifiants Deezer).
 // Les extraits écoutés sont gardés en local (10 au maximum, ~500 Ko chacun) pour le hors-ligne.
 
-// thème → identifiant du morceau sur Deezer
+// thème → morceaux Deezer (le 1er, puis des versions de secours) + recherche de dernier recours
 export const TRACKS = {
-  cinema: 135875764, // Cinema Paradiso Ennio Morricone
-  matrix: 37211521, // Clubbed to Death Rob Dougan
-  synthwave: 100992204, // Tech Noir Gunship
-  nostromo: 119874564, // Alien Main Title Jerry Goldsmith
-  thing: 579929252, // The Thing Humanity Ennio Morricone
-  bladerunner: 691099, // Blade Runner Blues Vangelis
-  odyssey: 4152514422, // The Odyssey Ludwig Göransson
-  space2001: 66644254, // Also sprach Zarathustra Richard Strauss 2001
-  "28days": 72691490, // In the House In a Heartbeat John Murphy
-  heat: 1895195837, // God Moving Over the Face of the Waters Moby
-  halloween: 555263792, // Halloween Theme John Carpenter
-  hyperspace: 119874636, // Star Wars Main Title John Williams
-  pandora: 4828156, // Becoming One of the People James Horner
-  inception: 6524423, // Time Hans Zimmer Inception
-  fury: 647296272, // Brothers in Arms Junkie XL Mad Max
-  mars: 2173385477, // Starman David Bowie
-  gotham: 904628, // Why So Serious Hans Zimmer
-  shutter: 497150662, // On the Nature of Daylight Max Richter
-  abyss: 944804432, // The Abyss Main Title Alan Silvestri
-  ghostrider: 2637743052, // Ghost Rider Christopher Young
-  vegas: 413733002, // 2049 Hans Zimmer Benjamin Wallfisch
-  maze: 83740062, // The Maze Runner John Paesano
-  stark: 92720046, // Back in Black AC/DC
-  bond: 2593024102, // James Bond Theme Monty Norman
-  silenthill: 621145452, // Promise Reprise Akira Yamaoka
-  derry: 647378442, // Every 27 Years Benjamin Wallfisch
-  killbill: 3093563, // Battle Without Honor or Humanity Tomoyasu Hotei
-  panem: 90379179, // The Hanging Tree James Newton Howard
-  titanic: 2850969152, // My Heart Will Go On Celine Dion
-  twister: 3488595531, // Respect the Wind Van Halen
-  apocalypse: 3614134, // The End The Doors
-  encounters: 13143607, // Close Encounters of the Third Kind John Williams
-  oasis: 647269582, // Ready Player One Alan Silvestri
-  hogwarts: 2771985381, // Hedwig's Theme John Williams
-  skynet: 142745594, // The Terminator Theme Brad Fiedel
-  erebor: 647248372, // Misty Mountains Howard Shore
-  godzilla: 647795932, // Godzilla Alexandre Desplat
-  district9: 134798986, // District 9 Clinton Shorter
-  jigsaw: 426966262, // Hello Zepp Charlie Clouser
-  conjuring: 647289212, // The Conjuring Joseph Bishara
-  scarface: 1851865187, // Push It to the Limit Paul Engemann
-  dayafter: 118994932, // The Day After Tomorrow Harald Kloser
-  exorcist: 99930580, // Tubular Bells Mike Oldfield
-  getout: 854084372, // Sikiliza Kwa Wahenga Michael Abels
-  overlord: 569772892, // Overlord Jed Kurzel
-  transformers: 3583337, // Arrival to Earth Steve Jablonsky
-  apes: 118583866, // Rise of the Planet of the Apes Patrick Doyle
-  steel: 647235962, // Flight Hans Zimmer Man of Steel
-  super8: 119873622, // Super 8 Michael Giacchino
-  fast: 95813354, // See You Again Wiz Khalifa
-  war1917: 823113682, // Sixteen Hundred Men Thomas Newman
-  midway: 1397346542, // Midway Harald Kloser
-  fury2014: 117728432, // Fury Steven Price
-  lambs: 2523696, // The Silence of the Lambs Main Title Howard Shore
-  prisoners: 647938462, // Prisoners Johann Johannsson
-  contagion: 647574192, // Contagion Cliff Martinez
-  surveillance: 887452332, // The Company You Keep Cliff Martinez
-  macbeth: 107769108, // Macbeth Jed Kurzel
-  creed: 647292552, // Creed Ludwig Goransson
-  massacre: 1639712712, // Texas Chainsaw Massacre Colin Stetson
-  interstellar: 1137370842, // Cornfield Chase Hans Zimmer
-  topgun: 91018591, // Danger Zone Kenny Loggins
-  goodfellas: 70594966, // Rags to Riches Tony Bennett
-  legend: 530300641, // Three Little Birds Bob Marley
-  wwz: 60946218, // Isolated System Muse
-  percy: 2585564522, // Percy Jackson Christophe Beck
-  thebatman: 13693508, // Something in the Way Nirvana
-  drive: 62496771, // Nightcall Kavinsky
-  dayearth: 123814368, // The Day the Earth Stood Still Tyler Bates
-  jaws: 121590094, // Jaws Main Title John Williams
-  et: 8146535, // Flying Theme E.T. John Williams
+  cinema: { ids: [135875764], q: 'Morricone: Nuovo Cinema Paradiso Ennio Morricone' },
+  matrix: { ids: [37211521, 37211611], q: 'Clubbed to Death Rob Dougan' },
+  synthwave: { ids: [100992204, 100992220, 3445331681], q: 'Tech Noir Gunship' },
+  nostromo: { ids: [119874564], q: 'Alien Main Title Jerry Goldsmith' },
+  thing: { ids: [579929252, 579929322], q: 'The Thing Humanity Ennio Morricone' },
+  bladerunner: { ids: [691099, 691115], q: 'Blade Runner Blues Vangelis' },
+  odyssey: { ids: [4152514422], q: 'The Odyssey Ludwig Göransson' },
+  space2001: { ids: [66644254, 4166263872, 78296431], q: 'Also sprach Zarathustra Strauss' },
+  '28days': { ids: [72691490], q: 'In the House - In a Heartbeat John Murphy' },
+  heat: { ids: [1895195837, 1379126392, 1372128892], q: 'God Moving Over the Face of the Waters Moby' },
+  halloween: { ids: [555263792, 755157732, 755158012], q: 'Halloween Theme John Carpenter' },
+  hyperspace: { ids: [119874636], q: 'Star Wars Main Title John Williams' },
+  pandora: { ids: [4828156, 5794104], q: 'Avatar Becoming one of the People James Horner' },
+  inception: { ids: [6524423], q: 'Time Hans Zimmer Inception' },
+  fury: { ids: [647296272, 647841602], q: 'Brothers In Arms Junkie XL' },
+  mars: { ids: [2173385477, 107471926, 481113662], q: 'Starman David Bowie' },
+  gotham: { ids: [904628, 4091744, 4091768], q: 'Why so Serious? Hans Zimmer' },
+  shutter: { ids: [497150662, 3069014731, 493883952], q: 'Richter: On the Nature of Daylight Max Richter' },
+  abyss: { ids: [944804432, 109704852, 111778004], q: 'The Abyss Main Title Alan Silvestri' },
+  ghostrider: { ids: [2637743052], q: 'Ghost Rider Christopher Young' },
+  vegas: { ids: [413733002], q: '2049 Hans Zimmer Blade Runner' },
+  maze: { ids: [83740062], q: 'The Maze Runner John Paesano' },
+  stark: { ids: [92720046, 92720188, 92722924], q: 'Back In Black AC/DC' },
+  bond: { ids: [2593024102], q: 'James Bond Theme Monty Norman' },
+  silenthill: { ids: [621145452], q: 'Silent Hill Promise Akira Yamaoka' },
+  derry: { ids: [647378442, 647378082], q: 'Every 27 Years Benjamin Wallfisch' },
+  killbill: { ids: [3093563, 127105945, 128100529], q: 'Battle Without Honor Or Humanity Hotei' },
+  panem: { ids: [90379179, 92877608, 91543116], q: 'The Hanging Tree James Newton Howard' },
+  titanic: { ids: [2850969152, 14552280, 17000055], q: 'My Heart Will Go On Céline Dion' },
+  twister: { ids: [3488595531], q: 'Respect the Wind Van Halen' },
+  apocalypse: { ids: [3614134, 145423980, 3613551], q: 'The End The Doors' },
+  encounters: { ids: [13143607, 13183926, 8146547], q: 'Close Encounters of the Third Kind John Williams' },
+  oasis: { ids: [647269582], q: 'Ready Player One (Main Title) Alan Silvestri' },
+  hogwarts: { ids: [2771985381, 661779, 1701003367], q: 'Hedwig\'s Theme John Williams' },
+  skynet: { ids: [142745594], q: 'Terminator 2 Main Title Brad Fiedel' },
+  erebor: { ids: [647248372, 647856972], q: 'Misty Mountains Richard Armitage' },
+  godzilla: { ids: [647795932], q: 'Godzilla Alexandre Desplat' },
+  district9: { ids: [134798986], q: 'District 9 Clinton Shorter' },
+  jigsaw: { ids: [426966262], q: 'Hello Zepp + Overture Charlie Clouser' },
+  conjuring: { ids: [647289212], q: 'the Conjuring joseph bishara' },
+  scarface: { ids: [1851865187, 1851865287, 2499468441], q: 'Scarface (Push It To The Limit) Paul Engemann' },
+  dayafter: { ids: [118994932], q: 'The Day After Tomorrow Harald Kloser' },
+  exorcist: { ids: [99930580, 2290917465, 4108830], q: 'Mike Oldfield\'s Single Mike Oldfield' },
+  getout: { ids: [854084372], q: 'Get Out Sikiliza Kwa Wahenga Michael Abels' },
+  overlord: { ids: [569772892], q: 'Overlord Jed Kurzel' },
+  transformers: { ids: [3583337], q: 'Transformers Arrival to Earth Steve Jablonsky' },
+  apes: { ids: [118583866], q: 'Rise of the Planet of the Apes Patrick Doyle' },
+  steel: { ids: [647235962, 647343082, 413733022], q: 'Man of Steel Flight Hans Zimmer' },
+  super8: { ids: [119873622, 119873730, 2865898942], q: 'Super 8 Michael Giacchino' },
+  fast: { ids: [95813354, 96461836, 1342268642], q: 'See You Again (feat. Charlie Puth) Wiz Khalifa' },
+  war1917: { ids: [823113682], q: 'Sixteen Hundred Men (From "1917" Soundtrack) Thomas Newman' },
+  midway: { ids: [1397346542], q: 'This Is For The Pearl Thomas Wander' },
+  fury2014: { ids: [117728432], q: 'Norman Steven Price' },
+  lambs: { ids: [2523696, 123345548], q: 'Silence of the Lambs Howard Shore' },
+  prisoners: { ids: [647938462], q: 'Prisoners Jóhann Jóhannsson' },
+  contagion: { ids: [647574192, 1282448362], q: 'Contagion Cliff Martinez' },
+  surveillance: { ids: [887452332], q: 'Who\'s Your Best Reporter Cliff Martinez' },
+  macbeth: { ids: [107769108], q: 'Macbeth Jed Kurzel' },
+  creed: { ids: [647292552], q: 'If I Fight, You Fight Ludwig Göransson' },
+  massacre: { ids: [1639712712], q: 'Welcome to Harlow Colin Stetson' },
+  interstellar: { ids: [1137370842], q: 'Cornfield Chase Hans Zimmer' },
+  topgun: { ids: [91018591, 7675051, 4208400], q: 'Danger Zone Kenny Loggins' },
+  goodfellas: { ids: [70594966], q: 'Rags to Riches (with Percy Faith & His Orchestra) Tony Bennett' },
+  legend: { ids: [530300641, 1768222527, 538655212], q: 'Three Little Birds Bob Marley & The Wailers' },
+  wwz: { ids: [60946218, 60946217], q: 'The 2nd Law: Isolated System Muse' },
+  percy: { ids: [2585564522], q: 'Percy Jackson Lightning Thief Bear McCreary' },
+  thebatman: { ids: [13693508, 13693495, 1105741], q: 'Something In The Way Nirvana' },
+  drive: { ids: [62496771, 2992806421, 62496775], q: 'Nightcall Kavinsky' },
+  dayearth: { ids: [123814368], q: 'The Day the Earth Stood Still Tyler Bates' },
+  jaws: { ids: [121590094, 493886882, 93631710], q: 'Jaws Main Title John Williams' },
+  et: { ids: [8146535, 13143577, 110953366], q: 'E.T. Flying Theme John Williams' },
+  evildead: { ids: [2222441107], q: 'Incantation Stephen McKeon' },
+  finaldest: { ids: [120736560, 119875766, 123340748], q: 'Final Destination 5 Main Title Brian Tyler' },
+  sniper: { ids: [96067108, 72993013], q: 'American Sniper The Funeral' },
+  y2012: { ids: [4311011, 4764454], q: 'Time for Miracles Adam Lambert' },
+  phoenix: { ids: [115198540], q: 'X Files Main Theme' },
+  streaming: { ids: [130871168, 130447114], q: 'Stranger Things Kyle Dixon Michael Stein' },
+  rec: { ids: [5416678], q: 'Lux Aeterna Clint Mansell' },
 }
 
 const VOLUME = 0.55
@@ -100,16 +107,28 @@ function jsonp(url, timeout = 8000) {
 
 /** Infos fraîches du morceau (le lien de l'extrait expire au bout de ~15 min) */
 export async function findTrack(theme) {
-  const id = TRACKS[theme]
-  if (!id) return null
+  const t = TRACKS[theme]
+  if (!t) return null
   const hit = await getMeta(`music-blob:${theme}`)
-  if (hit?.id === id && hit.blob) return { ...hit.info, id, blob: hit.blob } // déjà en local : pas besoin du réseau
+  if (hit?.blob) return { ...hit.info, id: hit.id, blob: hit.blob } // déjà en local : pas besoin du réseau
   if (!navigator.onLine) return null
-  let d
-  try { d = await jsonp(`https://api.deezer.com/track/${id}?output=jsonp`) } catch (e) { throw new Error(`Deezer injoignable (${e.message})`) }
-  if (!d?.preview) throw new Error(d?.error?.message || 'extrait indisponible')
-  return { id, url: d.preview, title: d.title_short || d.title, artist: d.artist?.name, link: d.link }
+  let lastErr = null
+  for (const id of t.ids) {
+    try {
+      const d = await jsonp(`https://api.deezer.com/track/${id}?output=jsonp`)
+      if (d?.preview && d.readable !== false) return pack(d)
+      lastErr = new Error(d?.error?.message || 'extrait indisponible')
+    } catch (e) { lastErr = new Error(`Deezer injoignable (${e.message})`) }
+  }
+  // dernier recours : recherche du titre sur Deezer
+  try {
+    const r = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(t.q)}&limit=10&output=jsonp`)
+    const d = (r?.data || []).find((x) => x.preview && x.readable !== false)
+    if (d) return pack(d)
+  } catch (e) { lastErr = lastErr || new Error(`Deezer injoignable (${e.message})`) }
+  throw lastErr || new Error('extrait indisponible')
 }
+const pack = (d) => ({ id: d.id, url: d.preview, title: d.title_short || d.title, artist: d.artist?.name, link: d.link })
 
 // ── Copie locale des extraits (LRU de 10) ──
 async function cachedAudio(theme, track) {
