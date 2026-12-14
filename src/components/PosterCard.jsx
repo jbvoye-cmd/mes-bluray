@@ -19,7 +19,12 @@ function PosterCard({ item, src, index, onOpen, onAcquire }) {
         className={`theme-card relative block aspect-[2/3] w-full overflow-hidden rounded-lg bg-ink-800 sm:rounded-xl shadow-[0_18px_40px_-18px_rgba(0,0,0,.9)] ring-1 ring-white/8 transition duration-300 ease-out select-none hover:-translate-y-1 hover:ring-white/20 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none${steel ? ' steel-card' : ''}`}
       >
         <Poster src={src} title={item.title} year={item.year} format={item.format} compact />
-        {steel && <div className="steel-fx" style={{ animationDelay: `${(index % 9) * 0.7}s` }} aria-hidden="true" />}
+        {steel && (
+          <div className="steel-fx" style={{ '--d': `${-(index % 9) * 0.9}s` }} aria-hidden="true">
+            <i className="steel-sheen" />
+            <i className="steel-ring"><b /></i>
+          </div>
+        )}
         {coffret && <div className="coffret-fx" aria-hidden="true"><span>Coffret</span></div>}
         {/* Reflet vitrine */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/[0.06]" />

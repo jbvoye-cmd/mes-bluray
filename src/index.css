@@ -1034,8 +1034,8 @@
   background-blend-mode: overlay, multiply, normal;
 }
 .spine-steelbook .spine-title { color: #fff; }
-.spine-steelbook::after { content: ''; position: absolute; inset: -50% 0; background: linear-gradient(180deg, transparent 42%, rgb(255 255 255 / 0.5) 50%, transparent 58%); animation: steel-spine 8s ease-in-out infinite; }
-@keyframes steel-spine { 0%, 72% { transform: translateY(-60%); } 100% { transform: translateY(60%); } }
+.spine-steelbook::after { content: ''; position: absolute; inset: -50% 0; background: linear-gradient(180deg, transparent 40%, rgb(255 255 255 / 0.7) 50%, transparent 60%); animation: steel-spine 4s linear infinite; }
+@keyframes steel-spine { from { transform: translateY(-60%); } to { transform: translateY(60%); } }
 /* Coffret : boîte plus large, fins liserés dorés */
 .spine-collector { width: calc(var(--w) * 2.2); height: calc(var(--h) + 4px); border-radius: 2px;
   --cap: linear-gradient(180deg, #f3dca6, #b5893a);
@@ -1044,20 +1044,31 @@
 .spine-collector .spine-title { font-size: calc(var(--w) * 0.75); line-height: calc(var(--w) * 2.2); color: #f6e7c4; }
 
 /* ═══════════════════ Affiches : effet SteelBook & Coffret ═══════════════════ */
-.steel-card { box-shadow: inset 0 0 0 1px rgb(230 236 242 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.9) !important; }
-.steel-card img { filter: saturate(0.82) contrast(1.12) brightness(1.02) !important; }
-.steel-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit;
+.steel-card { box-shadow: 0 0 0 1px rgb(20 24 28 / 0.9), 0 0 16px -2px rgb(200 215 230 / 0.35), 0 18px 40px -18px rgb(0 0 0 / 0.9) !important; }
+.steel-card img { filter: saturate(0.7) contrast(1.18) brightness(1.04) !important; }
+/* Métal brossé + chrome, toujours visible */
+.steel-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; isolation: isolate; }
+.steel-fx::before { content: ''; position: absolute; inset: 0; mix-blend-mode: overlay;
   background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.07) 2px 3px),
-    linear-gradient(135deg, rgb(255 255 255 / 0.5) 0%, transparent 24%, transparent 52%, rgb(255 255 255 / 0.3) 68%, transparent 84%),
-    linear-gradient(180deg, rgb(210 220 232 / 0.3), rgb(60 66 74 / 0.3));
-  mix-blend-mode: overlay;
-  box-shadow: inset 0 0 0 2px rgb(220 228 236 / 0.45), inset 0 0 0 4px rgb(0 0 0 / 0.25), inset 0 0 18px rgb(255 255 255 / 0.12);
-}
-.steel-fx::after { content: ''; position: absolute; top: -20%; bottom: -20%; width: 45%; left: -60%;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.75) 45%, rgb(255 255 255 / 0.9) 50%, rgb(255 255 255 / 0.75) 55%, transparent);
-  mix-blend-mode: overlay; transform: skewX(-18deg); animation: steel-shine 6.5s ease-in-out infinite; animation-delay: inherit; }
-@keyframes steel-shine { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.07) 2px 3px),
+    repeating-linear-gradient(0deg, transparent 0 5px, rgb(255 255 255 / 0.06) 5px 6px, transparent 6px 11px, rgb(0 0 0 / 0.05) 11px 12px),
+    linear-gradient(160deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0.05) 30%, rgb(0 0 0 / 0.25) 55%, rgb(255 255 255 / 0.35) 78%, rgb(0 0 0 / 0.2) 100%); }
+/* Reflets chromés qui glissent en continu (deux bandes : il y en a toujours une à l'écran) */
+.steel-sheen { position: absolute; top: -30%; bottom: -30%; left: 0; width: 200%; mix-blend-mode: overlay;
+  background: linear-gradient(105deg, transparent 8%, rgb(255 255 255 / 0.85) 14%, transparent 20%, transparent 33%, rgb(255 255 255 / 0.5) 37%, transparent 40%,
+    transparent 58%, rgb(255 255 255 / 0.85) 64%, transparent 70%, transparent 83%, rgb(255 255 255 / 0.5) 87%, transparent 90%);
+  animation: steel-glide 7s linear infinite; animation-delay: var(--d, 0s); will-change: transform; }
+@keyframes steel-glide { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* Cadre en acier biseauté avec un éclat qui en fait le tour */
+.steel-ring { position: absolute; inset: 0; padding: 4px; border-radius: inherit; overflow: hidden;
+  background: linear-gradient(135deg, #f4f7fa, #8d969f 22%, #e3e8ed 40%, #5c636b 58%, #dfe5ea 76%, #7d858d);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+.steel-ring b { position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 18%, rgb(255 255 255 / 0.95) 25%, transparent 32% 68%, rgb(200 225 255 / 0.85) 75%, transparent 82%);
+  animation: is-rot 5s linear infinite; animation-delay: var(--d, 0s); will-change: transform; }
+.steel-fx::after { content: ''; position: absolute; inset: 4px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.55), inset 0 2px 6px rgb(0 0 0 / 0.45), inset 0 -1px 0 rgb(255 255 255 / 0.25); }
+@media (min-width: 640px) { .steel-ring { padding: 5px; } .steel-fx::after { inset: 5px; border-radius: 6px; } }
 .coffret-stack { margin: 7px 7px 0 0; }
 .coffret-layer { position: absolute; inset: 0; border-radius: 0.6rem; background: linear-gradient(135deg, #2a2a30, #0e0e12); box-shadow: inset 0 0 0 1px rgb(232 195 106 / 0.35), 0 10px 20px -10px #000; }
 .coffret-layer.one { transform: translate(3.5px, -3.5px); }
@@ -1068,7 +1079,8 @@
   background: linear-gradient(180deg, #f3dca6, #c49a45 60%, #9a7328); color: #2a1a05; font: 800 9px/17px 'Inter Variable', sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.5); }
 @media (min-width: 640px) { .coffret-fx span { font-size: 10px; line-height: 19px; width: 110px; right: -28px; top: 13px; } }
-@media (prefers-reduced-motion: reduce) { .steel-fx::after, .spine-steelbook::after { animation: none; display: none; } }
+@media (prefers-reduced-motion: reduce) { .steel-sheen, .steel-ring b, .spine-steelbook::after { animation: none; } }
+[data-anim='off'] .steel-sheen, [data-anim='off'] .steel-ring b { animation: none; }
 
 /* ===== Sagas ===== */
 .saga-card::before {
