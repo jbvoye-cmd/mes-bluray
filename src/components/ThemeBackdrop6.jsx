@@ -91,35 +91,6 @@ function glassRainSetup(ctx, w, h) {
   }
 }
 
-// Balles traçantes
-const tracers = (cols, dir = 'up') => (ctx, w, h) => {
-  let bs = []
-  const flak = glow('255,190,110')
-  let flashes = []
-  return {
-    draw(ctx, w, h) {
-      ctx.clearRect(0, 0, w, h)
-      if (Math.random() < 0.18) {
-        if (dir === 'up') { const x = rnd(w); bs.push({ x, y: h, vx: rnd(-3, 3), vy: rnd(-16, -10), c: pick(cols), life: 1 }) }
-        else { const ltr = Math.random() < 0.5; bs.push({ x: ltr ? -20 : w + 20, y: rnd(h * 0.3, h * 0.85), vx: (ltr ? 1 : -1) * rnd(18, 26), vy: rnd(-1, 1), c: pick(cols), life: 1 }) }
-      }
-      if (dir === 'up' && Math.random() < 0.02) flashes.push({ x: rnd(w), y: rnd(h * 0.1, h * 0.5), a: 1, r: rnd(30, 70) })
-      ctx.lineWidth = 2
-      for (const b of bs) {
-        b.x += b.vx; b.y += b.vy; b.life -= 0.012
-        ctx.strokeStyle = `rgba(${b.c},${Math.max(0, b.life)})`
-        ctx.shadowColor = `rgb(${b.c})`; ctx.shadowBlur = 8
-        ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - b.vx * 2.2, b.y - b.vy * 2.2); ctx.stroke()
-      }
-      ctx.shadowBlur = 0
-      bs = bs.filter((b) => b.life > 0 && b.x > -60 && b.x < w + 60 && b.y > -60)
-      for (const f of flashes) { ctx.globalAlpha = f.a * 0.8; dot(ctx, flak, f.x, f.y, f.r * (1.6 - f.a)); f.a -= 0.05 }
-      ctx.globalAlpha = 1
-      flashes = flashes.filter((f) => f.a > 0)
-    },
-  }
-}
-
 // ═════════ Evil Dead : course de la caméra entre les arbres ═════════
 function treeRushSetup(ctx, w, h) {
   const trees = Array.from({ length: 40 }, () => ({ x: rnd(-1, 1), z: rnd(0.05, 1), wd: rnd(0.6, 1.4) }))
@@ -147,15 +118,6 @@ function treeRushSetup(ctx, w, h) {
       ctx.globalAlpha = 1
     },
   }
-}
-
-// ═════════ Destination finale : dominos qui tombent ═════════
-function Dominoes() {
-  return (
-    <div className="fd-dominoes">
-      {Array.from({ length: 28 }, (_, i) => <i key={i} style={{ animationDelay: `${i * 0.16}s` }} />)}
-    </div>
-  )
 }
 
 // ═════════ Transformers : plaques mécaniques ═════════
@@ -188,31 +150,6 @@ function quakeSetup(ctx, w, h) {
       ctx.globalAlpha = 0.12
       for (let i = 0; i < 5; i++) dot(ctx, dust, (i / 4) * w + Math.sin(t * 0.01 + i) * 60, h * 0.9, w * 0.25)
       ctx.globalAlpha = 1
-    },
-  }
-}
-
-// ═════════ Fast & Furious : traînées de lumière ═════════
-function speedSetup(ctx, w, h) {
-  const n = 120
-  const ls = Array.from({ length: n }, () => ({ a: rnd(Math.PI * 2), d: rnd(0.02, 1), v: rnd(0.012, 0.03), c: pick(['255,90,40', '255,180,60', '80,160,255', '255,255,255']) }))
-  return {
-    draw(ctx, w, h) {
-      ctx.fillStyle = 'rgba(0,0,0,0.25)'
-      ctx.globalCompositeOperation = 'destination-out'
-      ctx.fillRect(0, 0, w, h)
-      ctx.globalCompositeOperation = 'source-over'
-      const cx = w / 2, cy = h * 0.55, R = Math.hypot(w, h) * 0.6
-      ctx.lineCap = 'round'
-      for (const l of ls) {
-        const d0 = l.d * l.d, d1 = Math.min(1.2, (l.d + l.v * 4) ** 2)
-        l.d += l.v * (0.4 + l.d)
-        if (l.d > 1.1) { l.d = rnd(0.02, 0.1); l.a = rnd(Math.PI * 2) }
-        ctx.strokeStyle = `rgba(${l.c},${0.25 + l.d * 0.6})`
-        ctx.lineWidth = 0.5 + l.d * 3
-        const ca = Math.cos(l.a), sa = Math.sin(l.a) * 0.55
-        ctx.beginPath(); ctx.moveTo(cx + ca * R * d0, cy + sa * R * d0); ctx.lineTo(cx + ca * R * d1, cy + sa * R * d1); ctx.stroke()
-      }
     },
   }
 }
@@ -266,44 +203,6 @@ function flareSetup(ctx, w, h) {
   }
 }
 
-// ═════════ Contagion : réseau qui s'infecte ═════════
-function contagionSetup(ctx, w, h) {
-  const n = Math.round(Math.min(60, (w * h) / 18000))
-  const nodes = Array.from({ length: n }, () => ({ x: rnd(w * 0.05, w * 0.95), y: rnd(h * 0.1, h * 0.9), inf: 0 }))
-  const links = []
-  nodes.forEach((a, i) => {
-    const near = nodes.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 3)
-    for (const [j] of near) links.push([i, j])
-  })
-  const red = glow('255,60,60'), teal = glow('90,220,210')
-  let t = 0
-  const reset = () => { nodes.forEach((nd) => (nd.inf = 0)); nodes[(rnd(n)) | 0].inf = 0.01 }
-  reset()
-  return {
-    draw(ctx, w, h) {
-      t++
-      ctx.clearRect(0, 0, w, h)
-      ctx.lineWidth = 0.7
-      for (const [i, j] of links) {
-        const a = nodes[i], b = nodes[j]
-        const hot = a.inf > 0.6 || b.inf > 0.6
-        ctx.strokeStyle = hot ? 'rgba(255,70,70,0.35)' : 'rgba(90,220,210,0.12)'
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
-        if (a.inf > 0.6 && b.inf === 0 && Math.random() < 0.01) b.inf = 0.01
-        if (b.inf > 0.6 && a.inf === 0 && Math.random() < 0.01) a.inf = 0.01
-      }
-      let all = true
-      for (const nd of nodes) {
-        if (nd.inf > 0) nd.inf = Math.min(1, nd.inf + 0.01); else all = false
-        const pulse = nd.inf > 0 ? 1 + 0.3 * Math.sin(t * 0.15) : 1
-        dot(ctx, nd.inf > 0 ? red : teal, nd.x, nd.y, (nd.inf > 0 ? 10 : 6) * pulse)
-        if (nd.inf > 0 && nd.inf < 1) { ctx.strokeStyle = `rgba(255,70,70,${1 - nd.inf})`; ctx.beginPath(); ctx.arc(nd.x, nd.y, nd.inf * 60, 0, Math.PI * 2); ctx.stroke() }
-      }
-      if (all && t % 600 === 0) reset()
-    },
-  }
-}
-
 // ═════════ Creed : flashs des photographes ═════════
 function flashesSetup(ctx, w, h) {
   let fs = []
@@ -319,11 +218,6 @@ function flashesSetup(ctx, w, h) {
   }
 }
 
-// ═════════ Midway : avions en piqué ═════════
-const Plane = ({ className, style }) => (
-  <svg className={className} style={style} viewBox="0 0 60 30"><path d="M2 14 L22 12 L26 2 L30 2 L30 12 L52 13 L58 10 L58 18 L52 16 L30 17 L30 27 L26 27 L22 17 L2 15 Z" /></svg>
-)
-
 const Moth = () => (
   <svg className="lambs-moth" viewBox="0 0 200 140">
     <g className="wing l"><path d="M100 60 C70 10 20 0 6 30 C0 48 30 62 60 64 C30 72 14 96 26 112 C40 128 80 100 98 76 Z" /></g>
@@ -333,7 +227,6 @@ const Moth = () => (
   </svg>
 )
 
-const Witch = ({ x }) => <path d={`M${x} 300 L${x + 14} 210 Q${x + 20} 190 ${x + 30} 205 L${x + 46} 300 Z M${x + 22} 196 l-8 -26 l18 22 z`} />
 
 export function renderSeries6(theme, animations) {
   const L = (setup, props = {}) => <CanvasLayer animate={animations} setup={setup} {...props} />
@@ -370,32 +263,6 @@ export function renderSeries6(theme, animations) {
           <div className="rec-lines" aria-hidden="true" />
         </>
       )
-    case 'finaldest':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="fd-shadow" />
-          {L(drift({ rgb: '230,200,120', count: 60, vx: 2.5, vy: 0.3, size: [1, 2.5], alpha: 0.5, wobble: 1.2 }))}
-          <div className="fd-glass" />
-          <Dominoes />
-        </div>
-      )
-    case 'getout':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="go-screen" />
-          <div className="go-fall"><i /></div>
-          <div className="go-cup"><div className="spoon" /></div>
-        </div>
-      )
-    case 'overlord':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="ov-sky" />
-          {L(tracers(['255,90,60', '120,255,120', '255,200,90']))}
-          <div className="ov-chutes">{Array.from({ length: 7 }, (_, i) => <i key={i} style={{ left: `${8 + i * 13}%`, animationDelay: `${-i * 2.7}s`, animationDuration: `${16 + (i % 3) * 4}s` }} />)}</div>
-          <div className="ov-serum" />
-        </div>
-      )
     case 'transformers':
       return (
         <div className="backdrop-layer" aria-hidden="true">
@@ -431,24 +298,6 @@ export function renderSeries6(theme, animations) {
           {L(quakeSetup)}
         </div>
       )
-    case 'super8':
-      return (
-        <div className="backdrop-layer s8-flicker" aria-hidden="true">
-          <div className="s8-leak" />
-          {L(noise('255,230,190', 0.25), { opacity: 0.12 })}
-          <div className="s8-perf l" /><div className="s8-perf r" />
-          <div className="s8-train" />
-          <div className="s8-torch" />
-        </div>
-      )
-    case 'fast':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="ff-glow" />
-          {L(speedSetup)}
-          <div className="ff-road" />
-        </div>
-      )
     case 'phoenix':
       return (
         <div className="backdrop-layer" aria-hidden="true">
@@ -464,27 +313,6 @@ export function renderSeries6(theme, animations) {
           <svg className="w17-ruins" viewBox="0 0 1600 260" preserveAspectRatio="none"><path d="M0 260 V190 l60 -20 v-30 l20 -10 v40 h50 v-70 l12 -30 l12 30 v70 h60 l20 -40 l30 40 h70 v-90 h20 l10 -40 l10 40 v90 h80 l40 -30 h60 v-50 l30 -20 l20 30 v70 h90 v-40 h40 v40 h80 l30 -60 l30 60 h100 v-110 l14 -10 v120 h80 l40 -30 l40 30 h120 v-60 h30 v60 h100 V260 Z" /></svg>
           {L(flareSetup)}
           <div className="w17-trench" />
-        </div>
-      )
-    case 'midway':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="mw-sun" />
-          <div className="mw-clouds" />
-          {[0, 1, 2, 3].map((i) => <Plane key={i} className="mw-plane" style={{ top: `${12 + i * 9}%`, animationDelay: `${-i * 3.5}s`, width: `${44 - i * 6}px` }} />)}
-          <div className="mw-puffs">{Array.from({ length: 8 }, (_, i) => <i key={i} style={{ left: `${10 + (i * 37) % 80}%`, top: `${15 + (i * 23) % 40}%`, animationDelay: `${i * 0.9}s` }} />)}</div>
-          <div className="mw-sea" />
-          <svg className="mw-carrier" viewBox="0 0 400 60"><path d="M10 34 H390 L370 56 H40 Z M0 30 H400 V34 H0 Z M260 30 V12 h22 v6 h10 v12 Z" /></svg>
-        </div>
-      )
-    case 'fury2014':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="fy-sky" />
-          {L(tracers(['255,60,40', '80,255,90'], 'side'))}
-          <svg className="fy-tank" viewBox="0 0 300 120"><path d="M30 80 H270 L290 100 Q290 112 278 112 H22 Q10 112 10 100 Z M70 60 H230 L250 80 H50 Z M110 40 H200 V60 H110 Z M200 48 H300 V54 H200 Z" /><g className="wheels">{Array.from({ length: 8 }, (_, i) => <circle key={i} cx={40 + i * 31} cy="98" r="9" />)}</g></svg>
-          <div className="fy-mud" />
-          {L(drift({ rgb: '150,140,120', count: 120, vx: 0.8, vy: 0.6, size: [1, 3], alpha: 0.4 }))}
         </div>
       )
     case 'sniper':
@@ -510,46 +338,6 @@ export function renderSeries6(theme, animations) {
           <div className="pr-light" />
           <svg className="pr-maze" viewBox="0 0 200 200"><path pathLength="1" d="M100 100 h10 v-20 h-30 v40 h50 v-60 h-70 v80 h90 v-100 h-110 v120 h130 v-140 h-150 v160 h170" /></svg>
           {L(glassRainSetup)}
-        </div>
-      )
-    case 'contagion':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="ct-grid" />
-          {L(contagionSetup)}
-          <div className="ct-count">CAS CONFIRMÉS · <b>R0 = 4</b> · JOUR 12</div>
-        </div>
-      )
-    case 'insideman':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="im-floor" />
-          <div className="im-vault"><div className="wheel"><i /><i /><i /></div><div className="bolts" /></div>
-          <div className="im-laser" />
-        </div>
-      )
-    case 'surveillance':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="sv-wall">{Array.from({ length: 12 }, (_, i) => <div key={i} className="sv-cam" style={{ animationDelay: `${-i * 1.3}s` }}><i style={{ animationDelay: `${-i * 0.7}s` }} /><span>CAM {String(i + 1).padStart(2, '0')}</span></div>)}</div>
-          <div className="sv-shade" />
-        </div>
-      )
-    case 'hours12':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="h12-clock">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ transform: `rotate(${i * 30}deg)` }} />)}<b className="hh" /><b className="mm" /><b className="ss" /></div>
-          {L(glassRainSetup, { opacity: 0.6 })}
-        </div>
-      )
-    case 'macbeth':
-      return (
-        <div className="backdrop-layer" aria-hidden="true">
-          <div className="mb-sky" />
-          <div className="mb-mist" />
-          <svg className="mb-witches" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet"><Witch x={110} /><Witch x={180} /><Witch x={250} /></svg>
-          {L(drift({ rgb: '255,110,40', count: 120, vx: 0.8, vy: -0.9, size: [1.5, 3.5], alpha: 0.6 }))}
-          <svg className="mb-crown" viewBox="0 0 100 60"><path d="M5 55 L10 15 L30 35 L50 5 L70 35 L90 15 L95 55 Z" /></svg>
         </div>
       )
     case 'creed':
