@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Check, X, Sparkles } from 'lucide-react'
-import { THEMES } from '../lib/themes'
+import { THEMES, themeById } from '../lib/themes'
 
 export default function ThemePicker({ theme, animations, onTheme, onAnimations, onClose }) {
   useEffect(() => {
@@ -16,7 +16,7 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
         aria-modal="true"
         aria-label="Choisir un thème"
         onClick={(e) => e.stopPropagation()}
-        className="animate-pop-in flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-ink-850 shadow-2xl ring-1 ring-white/10 sm:rounded-3xl"
+        className="animate-pop-in flex max-h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-t-3xl bg-ink-850 shadow-2xl ring-1 ring-white/10 sm:rounded-3xl"
       >
         <div className="flex items-center gap-3 border-b border-white/5 px-5 py-4 sm:px-6">
           <Sparkles className="size-5 text-gold-400" />
@@ -26,7 +26,11 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
           </button>
         </div>
 
-        <div className="grid min-h-0 auto-rows-max grid-cols-2 gap-3 overflow-y-auto overscroll-contain p-4 sm:grid-cols-3 sm:gap-4 sm:p-6">
+        <p className="border-b border-white/5 px-5 py-2.5 text-[13px] leading-snug text-neutral-400 sm:px-6">
+          <span className="font-medium text-gold-300">{themeById(theme).name}</span> · {themeById(theme).tagline}
+        </p>
+
+        <div className="grid min-h-0 auto-rows-max grid-cols-4 gap-2 overflow-y-auto overscroll-contain p-3 sm:grid-cols-5 sm:gap-3 sm:p-5 lg:grid-cols-8">
           {THEMES.map((t) => {
             const on = t.id === theme
             return (
@@ -35,28 +39,25 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
                 type="button"
                 onClick={() => onTheme(t.id)}
                 aria-pressed={on}
-                className={`group relative overflow-hidden rounded-2xl text-left ring-2 transition active:scale-[0.98] ${on ? 'ring-gold-400' : 'ring-white/10 hover:ring-white/25'}`}
+                aria-label={t.name}
+                title={t.tagline}
+                className={`group relative overflow-hidden rounded-xl text-left ring-2 transition active:scale-[0.97] sm:rounded-2xl ${on ? 'ring-gold-400' : 'ring-white/10 hover:ring-white/25'}`}
               >
-                <div className="relative flex aspect-[4/3] flex-col justify-end p-3" style={{ background: t.preview.bg }}>
-                  <div className="absolute top-3 left-3 flex gap-1.5">
-                    {[0.9, 0.6, 0.35].map((o) => (
-                      <span key={o} className="h-7 w-5 rounded-[3px] ring-1 ring-white/15" style={{ background: t.preview.accent, opacity: o }} />
-                    ))}
-                  </div>
+                <div className="relative flex aspect-[3/4] flex-col justify-end p-1.5 sm:p-2.5" style={{ background: t.preview.bg }}>
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
                   <span
-                    className="text-[22px] leading-none"
-                    style={{ fontFamily: t.preview.font, fontStyle: t.preview.style, fontWeight: t.preview.weight, letterSpacing: t.preview.tracking, color: t.preview.text, textShadow: `0 0 14px ${t.preview.accent}88` }}
+                    className="relative line-clamp-2 text-[11px] leading-[1.1] break-words sm:text-[15px]"
+                    style={{ fontFamily: t.preview.font, fontStyle: t.preview.style, fontWeight: t.preview.weight, letterSpacing: t.preview.tracking ? '0.04em' : undefined, color: t.preview.text, textShadow: `0 0 10px ${t.preview.accent}aa` }}
                   >
                     {t.name}
                   </span>
-                  <span className="mt-2 h-1 w-10 rounded-full" style={{ background: t.preview.accent, boxShadow: `0 0 10px ${t.preview.accent}` }} />
+                  <span className="relative mt-1 h-0.5 w-6 rounded-full sm:mt-1.5 sm:h-1 sm:w-8" style={{ background: t.preview.accent, boxShadow: `0 0 8px ${t.preview.accent}` }} />
                   {on && (
-                    <span className="absolute top-2.5 right-2.5 grid size-7 place-items-center rounded-full bg-gold-400 text-on-accent">
-                      <Check className="size-4" strokeWidth={3} />
+                    <span className="absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-full bg-gold-400 text-on-accent sm:size-6">
+                      <Check className="size-3 sm:size-3.5" strokeWidth={3} />
                     </span>
                   )}
                 </div>
-                <p className="bg-ink-900 px-3 py-2.5 text-[12.5px] leading-snug text-neutral-400">{t.tagline}</p>
               </button>
             )
           })}

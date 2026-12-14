@@ -2,35 +2,39 @@
 // les décors animés dans components/ThemeBackdrop.jsx.
 export const THEMES = [
   {
-    id: 'cinema', name: 'Cinéma', tagline: 'Vitrine noir & or, sobre et élégante',
+    id: 'cinema', name: 'Cinéma', tagline: 'Rideaux de velours, faisceau du projecteur, grain de pellicule',
     meta: '#0a0a0c', preview: { bg: 'radial-gradient(120% 80% at 50% 0%, #2a2418, #0a0a0c 70%)', accent: '#e8c36a', text: '#f6f1e7', font: "'Fraunces Variable', serif", style: 'italic' },
   },
   {
-    id: 'matrix', name: 'Matrix', tagline: 'Pluie de code vert, terminal hacker',
+    id: 'matrix', name: 'Matrix', tagline: 'Pluie de code en profondeur, messages qui s\'écrivent seuls',
     meta: '#000402', preview: { bg: 'linear-gradient(180deg, #021a0a, #000402)', accent: '#3dff7a', text: '#b9ffcb', font: 'ui-monospace, Menlo, monospace', style: 'normal' },
   },
   {
-    id: 'synthwave', name: 'Synthwave', tagline: 'Soleil néon, grille rétro 80s',
+    id: 'synthwave', name: 'Synthwave', tagline: 'Soleil néon, montagnes laser, palmiers, étoiles filantes',
     meta: '#0b0220', preview: { bg: 'linear-gradient(180deg, #12042d 0%, #3a0a52 60%, #ff3ec8 140%)', accent: '#ff3ec8', text: '#ffd36b', font: "'Bebas Neue', sans-serif", style: 'italic' },
   },
   {
-    id: 'nostromo', name: 'Nostromo', tagline: 'Alien · écran MU/TH/UR et détecteur de mouvement',
+    id: 'nostromo', name: 'Nostromo', tagline: 'Alien · détecteur de mouvement, MU/TH/UR, autodestruction',
     meta: '#010302', preview: { bg: 'radial-gradient(100% 80% at 50% 40%, #0e2414, #010302 75%)', accent: '#8dfba6', text: '#b8ffc8', font: 'ui-monospace, Menlo, monospace', style: 'normal' },
   },
   {
-    id: 'thing', name: 'Avant-poste 31', tagline: 'The Thing · blizzard antarctique, froid glacial',
+    id: 'thing', name: 'Avant-poste 31', tagline: 'The Thing · blizzard, stalactites, lampe torche, −42 °C',
     meta: '#03070b', preview: { bg: 'radial-gradient(120% 80% at 50% 0%, #1d3a55, #03070b 70%)', accent: '#9bd8ff', text: '#eef9ff', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'streaming', name: 'Streaming', tagline: 'Façon Netflix · noir profond et rouge',
+    id: 'streaming', name: 'Streaming', tagline: 'Façon Netflix · mur d\'affiches en 3D et ruban de lumière',
     meta: '#000000', preview: { bg: 'radial-gradient(120% 70% at 50% 0%, #4a0306, #000 65%)', accent: '#e50914', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'bladerunner', name: 'Blade Runner', tagline: 'Pluie acide, néons orange et cyan',
+    id: 'bladerunner', name: 'Blade Runner', tagline: 'Pyramide, torchères, voitures volantes, néons sous la pluie',
     meta: '#07050a', preview: { bg: 'radial-gradient(90% 70% at 0% 0%, #5a2508, transparent 60%), radial-gradient(90% 70% at 100% 10%, #0b4a55, transparent 60%), #07050a', accent: '#ff8a3d', text: '#ffd2a8', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'odyssey', name: "L'Odyssée", tagline: '2001 · étoiles, lever de soleil, œil de HAL, Porte des étoiles',
+    id: 'odyssey', name: "L'Odyssée", tagline: "Nolan, 2026 · navire d'Ulysse, mer sombre, Poséidon, œil du Cyclope",
+    meta: '#04050c', preview: { bg: 'radial-gradient(circle at 78% 22%, #fff3d6 0 6%, rgba(255,220,160,.25) 12%, transparent 24%), linear-gradient(0deg, #08040a 0 18%, #130813 18% 30%, #0c1024 30% 40%, transparent 40%), linear-gradient(180deg, #070a18, #1a0a16)', accent: '#d6aa5a', text: '#ecd6a6', font: "'Fraunces Variable', serif", style: 'normal', weight: 500, tracking: '0.12em' },
+  },
+  {
+    id: 'space2001', name: '2001', tagline: "2001 : l'Odyssée de l'espace · étoiles, œil de HAL, Porte des étoiles",
     meta: '#000000', preview: { bg: 'radial-gradient(60% 40% at 50% 70%, #fff6e0 0, rgba(255,220,170,.25) 18%, transparent 45%), radial-gradient(160% 100% at 50% 170%, #000 55%, rgba(160,190,255,.5) 56%, transparent 58%), #000', accent: '#ff3b2f', text: '#f4f4f4', font: "'Inter Variable', sans-serif", style: 'normal', weight: 250, tracking: '0.25em' },
   },
   {
