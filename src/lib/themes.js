@@ -266,52 +266,52 @@ export const THEMES = [
     meta: '#050505', preview: { bg: 'linear-gradient(transparent 62%, #d42a2a 62% 63%, transparent 63% 72%, #d42a2a 72% 73%, transparent 73%), linear-gradient(180deg, rgba(255,255,255,.25), transparent 70%) 50% 0 / 40% 100% no-repeat, #050505', accent: '#d42a2a', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'massacre', name: 'Massacre à la tronçonneuse', tagline: 'Texas, 1974 · soleil de plomb, éolienne, danse à la tronçonneuse',
-    meta: '#140802', preview: { bg: 'linear-gradient(transparent 74%, #140802 74%), radial-gradient(circle at 34% 70%, #fff0b0 0, #ff9a2a 14%, transparent 30%), linear-gradient(180deg, #e8a038, #c85a14 55%, #5a1e06)', accent: '#ffb02a', text: '#fff1d6', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    id: 'massacre', name: 'Massacre à la tronçonneuse', tagline: 'Texas, 1974 · l\'aube sur la route, silhouette à contre-jour, grain 16 mm',
+    meta: '#0e0503', preview: { bg: 'linear-gradient(transparent 70%, #160604 70%), radial-gradient(circle at 50% 70%, #fff0c0 0, #ff8a2a 9%, rgba(200,60,10,.4) 22%, transparent 40%), linear-gradient(180deg, #0e0503, #6a2208 60%, #b04812)', accent: '#ffb02a', text: '#fff1d6', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
     id: 'interstellar', name: 'Interstellar', tagline: 'Gargantua · disque d\'accrétion courbé par la gravité, l\'Endurance en orbite',
     meta: '#020203', preview: { bg: 'radial-gradient(circle at 50% 45%, #000 0 13%, #fff3dc 14%, transparent 18%), radial-gradient(ellipse 60% 5% at 50% 46%, #ffd9a0, transparent 70%), radial-gradient(circle at 50% 45%, rgba(255,170,90,.35), transparent 45%), #020203', accent: '#ffc98a', text: '#f4efe6', font: "'Inter Variable', sans-serif", style: 'normal' },
   },
   {
-    id: 'topgun', name: 'Top Gun', tagline: 'Danger zone · porte-avions au couchant, F-14 en postcombustion, catapultes',
-    meta: '#1a0a02', preview: { bg: 'linear-gradient(transparent 70%, #120602 70%), radial-gradient(circle at 62% 58%, #fff3c8 0, #ffb040 10%, transparent 34%), linear-gradient(180deg, #f2a446, #d8641a 50%, #5a2008)', accent: '#ff9a1f', text: '#fff2de', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    id: 'topgun', name: 'Top Gun', tagline: 'Danger zone · pont d\'envol au crépuscule, catapultes, patrouille en vol',
+    meta: '#0c0503', preview: { bg: 'linear-gradient(transparent 70%, #120602 70%), radial-gradient(circle at 62% 58%, #fff3c8 0, #ffb040 10%, transparent 34%), linear-gradient(180deg, #f2a446, #d8641a 50%, #5a2008)', accent: '#ff9a1f', text: '#fff2de', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'goodfellas', name: 'Les Affranchis', tagline: 'Copacabana · néons, nappe à carreaux, chianti, fumée de cigarette',
-    meta: '#0c0303', preview: { bg: 'repeating-conic-gradient(#b81a1a 0 25%, #f2e8dc 0 50%) 0 75% / 22px 22px, radial-gradient(circle at 50% 22%, rgba(255,80,60,.55), transparent 40%), linear-gradient(180deg, #2a0606, #0c0303)', accent: '#e8b04a', text: '#fbe9d0', font: "'Fraunces Variable', serif", style: 'italic' },
+    id: 'goodfellas', name: 'Les Affranchis', tagline: 'Copacabana · lampes rouges sur les tables, néon, fumée de cigarette',
+    meta: '#0a0303', preview: { bg: 'radial-gradient(circle, #ff9a6a 0 2px, rgba(255,120,60,.35) 3px, transparent 7px) 0 60% / 24px 18px, radial-gradient(circle at 50% 22%, rgba(255,70,90,.45), transparent 35%), linear-gradient(180deg, #160404, #2a0808 45%, #0a0303)', accent: '#e8b04a', text: '#fbe9d0', font: "'Fraunces Variable', serif", style: 'italic' },
   },
   {
     id: 'legend', name: 'Je suis une légende', tagline: 'Manhattan déserte · herbes folles, cerfs, et la nuit qui tombe…',
-    meta: '#1c1408', preview: { bg: 'linear-gradient(transparent 72%, #2a2410 72%), linear-gradient(0deg, transparent 28%, #120c06 28% 60%, transparent 60%) 0 0 / 18% 100%, radial-gradient(circle at 30% 30%, #fff4d8 0, #ffcf80 10%, transparent 40%), linear-gradient(180deg, #e8c482, #ffecbe)', accent: '#e8b850', text: '#fff6e0', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    meta: '#120d06', preview: { bg: 'linear-gradient(transparent 72%, #2a2410 72%), linear-gradient(0deg, transparent 28%, #120c06 28% 60%, transparent 60%) 0 0 / 18% 100%, radial-gradient(circle at 30% 30%, #fff4d8 0, #ffcf80 10%, transparent 40%), linear-gradient(180deg, #e8c482, #ffecbe)', accent: '#e8b850', text: '#fff6e0', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'wwz', name: 'World War Z', tagline: 'La marée humaine s\'empile contre le mur, hélicoptères et projecteurs',
-    meta: '#0a0806', preview: { bg: 'linear-gradient(90deg, transparent 62%, #3a3028 62% 67%, #0a0806 67%) 0 100% / 100% 50% no-repeat, radial-gradient(ellipse 40% 30% at 52% 100%, #0d0a08 60%, transparent 62%), linear-gradient(180deg, #2a2420, #6a3a20 70%, #1a1008)', accent: '#ff3a2a', text: '#efe6dc', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    id: 'wwz', name: 'World War Z', tagline: 'La marée humaine franchit le mur, fumée, cendres et hélicoptères',
+    meta: '#080706', preview: { bg: 'linear-gradient(90deg, transparent 62%, #3a3028 62% 67%, #0a0806 67%) 0 100% / 100% 50% no-repeat, radial-gradient(ellipse 40% 30% at 52% 100%, #0d0a08 60%, transparent 62%), linear-gradient(180deg, #2a2420, #6a3a20 70%, #1a1008)', accent: '#ff3a2a', text: '#efe6dc', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'percy', name: 'Percy Jackson', tagline: 'Mer déchaînée de Poséidon, trident doré, foudre de Zeus',
-    meta: '#040c14', preview: { bg: 'linear-gradient(transparent 62%, #0e3c50 62%, #062030), radial-gradient(circle at 50% 40%, rgba(255,230,150,.45), transparent 25%), linear-gradient(180deg, #1a1a3a, #0a2236)', accent: '#e8c25a', text: '#eef6ff', font: "'Fraunces Variable', serif", style: 'normal' },
+    id: 'percy', name: 'Percy Jackson', tagline: 'Tempête sur l\'océan, l\'Empire State au loin, foudre de Zeus',
+    meta: '#03070c', preview: { bg: 'linear-gradient(transparent 62%, #06121c 62%, #020507), radial-gradient(circle at 22% 30%, rgba(255,210,140,.3), transparent 25%), radial-gradient(circle at 60% 25%, rgba(150,170,215,.35), transparent 35%), linear-gradient(180deg, #05080f, #142034)', accent: '#e8c25a', text: '#eef6ff', font: "'Fraunces Variable', serif", style: 'normal' },
   },
   {
-    id: 'thebatman', name: 'The Batman', tagline: 'Gotham sous la pluie rouge, bat-signal, fumigènes',
-    meta: '#080202', preview: { bg: 'linear-gradient(transparent 60%, #0a0202 60%), radial-gradient(ellipse 22% 10% at 50% 22%, rgba(255,90,70,.7), transparent 70%), linear-gradient(180deg, #3a0606, #120303)', accent: '#e0281e', text: '#f6e6e4', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    id: 'thebatman', name: 'The Batman', tagline: 'Gotham sous la pluie, bat-signal dans les nuages, gouttes sur l\'objectif',
+    meta: '#070202', preview: { bg: 'linear-gradient(transparent 60%, #0a0202 60%), radial-gradient(ellipse 22% 10% at 50% 22%, rgba(255,90,70,.7), transparent 70%), linear-gradient(180deg, #3a0606, #120303)', accent: '#e0281e', text: '#f6e6e4', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'drive', name: 'Drive', tagline: 'Los Angeles vue du ciel la nuit, néons roses, scorpion doré',
-    meta: '#06040c', preview: { bg: 'radial-gradient(circle, rgba(255,170,80,.9) 0 1px, transparent 2px) 0 60% / 12px 8px, linear-gradient(180deg, #1a0a2a, #ff4fa0 34%, #2a0c2a 36%, #06040c)', accent: '#ff4fa0', text: '#ffe6f2', font: "'Fraunces Variable', serif", style: 'italic' },
+    id: 'drive', name: 'Drive', tagline: 'Los Angeles vue du ciel la nuit, autoroutes et hélicoptère',
+    meta: '#05030a', preview: { bg: 'radial-gradient(circle, rgba(255,170,80,.9) 0 1px, transparent 1.6px) 0 100% / 9px 7px, linear-gradient(180deg, #05030a, #3a1438 30%, #1a0a1c 34%, #08050c)', accent: '#ff4fa0', text: '#ffe6f2', font: "'Fraunces Variable', serif", style: 'italic' },
   },
   {
-    id: 'dayearth', name: "Le Jour où la Terre s'arrêta", tagline: 'La sphère au-dessus de Central Park, Gort, nuée de nanites',
-    meta: '#04070c', preview: { bg: 'linear-gradient(transparent 72%, #020306 72%), radial-gradient(circle at 50% 38%, #fff 0, #cfe2f6 12%, #7a9ab8 19%, rgba(200,225,255,.3) 21%, transparent 40%), linear-gradient(180deg, #0a1422, #1a2a3e)', accent: '#9cc8ff', text: '#eaf3ff', font: "'Inter Variable', sans-serif", style: 'normal' },
+    id: 'dayearth', name: "Le Jour où la Terre s'arrêta", tagline: 'La sphère opalescente au-dessus de Central Park, Gort, nanites',
+    meta: '#03060b', preview: { bg: 'linear-gradient(transparent 72%, #020306 72%), radial-gradient(circle at 50% 38%, #fff 0, #cfe2f6 12%, #7a9ab8 19%, rgba(200,225,255,.3) 21%, transparent 40%), linear-gradient(180deg, #0a1422, #1a2a3e)', accent: '#9cc8ff', text: '#eaf3ff', font: "'Inter Variable', sans-serif", style: 'normal' },
   },
   {
-    id: 'jaws', name: 'Les Dents de la mer', tagline: 'Sous la surface · le nageur, et ce qui monte des profondeurs',
-    meta: '#021018', preview: { bg: 'linear-gradient(170deg, transparent 55%, rgba(4,16,24,.9) 56% 62%, transparent 63%), linear-gradient(180deg, #4ab8d0, #0a5a78 30%, #042838 70%, #021018)', accent: '#ff3b2a', text: '#e6fbff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+    id: 'jaws', name: 'Les Dents de la mer', tagline: 'Sous la surface · le nageur, et le requin qui remonte des profondeurs',
+    meta: '#020a0b', preview: { bg: 'radial-gradient(ellipse 18% 30% at 50% 90%, rgba(20,40,40,.95), transparent 70%), linear-gradient(180deg, #5a9a94, #1e5a5a 12%, #0c3236 40%, #020a0b)', accent: '#ff3b2a', text: '#e6fbff', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
   {
-    id: 'et', name: 'E.T.', tagline: 'Le vélo devant la pleine lune, forêt, lucioles, retour à la maison',
-    meta: '#030812', preview: { bg: 'linear-gradient(transparent 76%, #01040a 76%), radial-gradient(circle at 60% 38%, #fff8e6 0, #f2e6c8 18%, rgba(200,210,255,.2) 21%, transparent 34%), linear-gradient(180deg, #0a1838, #1a2c5a)', accent: '#ffcf6a', text: '#f2f6ff', font: "'Fraunces Variable', serif", style: 'normal' },
+    id: 'et', name: 'E.T.', tagline: 'Le vélo devant la pleine lune, brouillard et lampes torches dans la forêt',
+    meta: '#02060e', preview: { bg: 'linear-gradient(transparent 76%, #01040a 76%), radial-gradient(circle at 60% 38%, #fff8e6 0, #f2e6c8 18%, rgba(200,210,255,.2) 21%, transparent 34%), linear-gradient(180deg, #0a1838, #1a2c5a)', accent: '#ffcf6a', text: '#f2f6ff', font: "'Fraunces Variable', serif", style: 'normal' },
   },
 ]
 
@@ -326,7 +326,20 @@ export function applyTheme(id, animations) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t.meta)
 }
 
-export const loadThemePrefs = () => ({
-  theme: localStorage.getItem('mb:theme') || 'cinema',
-  animations: localStorage.getItem('mb:anim') !== 'off',
-})
+export const randomThemeOn = () => localStorage.getItem('mb:themeRandom') !== 'off'
+
+/** Un thème au hasard, différent de l'actuel */
+export function randomTheme(current) {
+  const pool = THEMES.filter((t) => t.id !== current)
+  return pool[Math.floor(Math.random() * pool.length)].id
+}
+
+// Au lancement de l'app : nouveau thème tiré au sort (si l'option est active)
+let launchTheme
+export const loadThemePrefs = () => {
+  if (!launchTheme) {
+    const saved = localStorage.getItem('mb:theme') || 'cinema'
+    launchTheme = randomThemeOn() ? randomTheme(saved) : saved
+  }
+  return { theme: launchTheme, animations: localStorage.getItem('mb:anim') !== 'off' }
+}

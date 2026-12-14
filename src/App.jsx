@@ -13,7 +13,7 @@ import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
 import ThemePicker from './components/ThemePicker'
-import { applyTheme, loadThemePrefs, themeById } from './lib/themes'
+import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn } from './lib/themes'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
@@ -55,6 +55,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => loadThemePrefs().theme)
   const [animations, setAnimations] = useState(() => loadThemePrefs().animations)
   const [themesOpen, setThemesOpen] = useState(false)
+  const [randomOn, setRandomOn] = useState(randomThemeOn)
   const [peek, setPeek] = useState(false)
   const cloud = useCloud(lib)
   const [panel, setPanel] = useState(null) // 'stats' | 'tonight' | 'cloud'
@@ -67,6 +68,20 @@ export default function App() {
     localStorage.setItem('mb:theme', theme)
     localStorage.setItem('mb:anim', animations ? 'on' : 'off')
   }, [theme, animations])
+
+  useEffect(() => localStorage.setItem('mb:themeRandom', randomOn ? 'on' : 'off'), [randomOn])
+
+  // iOS garde souvent l'app en mémoire : si on y revient après 10 min, c'est un « nouveau lancement »
+  useEffect(() => {
+    if (!randomOn) return
+    let hiddenAt = 0
+    const onVis = () => {
+      if (document.hidden) hiddenAt = Date.now()
+      else if (hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) setTheme((cur) => randomTheme(cur))
+    }
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
+  }, [randomOn])
 
   const notify = useCallback((message, tone = 'ok') => {
     clearTimeout(toastTimer.current)
@@ -437,7 +452,7 @@ export default function App() {
       />
 
       {themesOpen && (
-        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} onClose={() => setThemesOpen(false)} />
+        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} onClose={() => setThemesOpen(false)} />
       )}
 
       <Suspense fallback={null}>

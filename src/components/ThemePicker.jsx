@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Check, X, Sparkles } from 'lucide-react'
 import { THEMES, themeById } from '../lib/themes'
 
-export default function ThemePicker({ theme, animations, onTheme, onAnimations, onClose }) {
+export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -63,7 +63,23 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
           })}
         </div>
 
-        <label className="flex items-center gap-4 border-t border-white/5 px-5 py-4 pb-[max(env(safe-area-inset-bottom),1rem)] sm:px-6 sm:pb-4">
+        <label className="flex items-center gap-4 border-t border-white/5 px-5 py-3 sm:px-6">
+          <span className="flex-1">
+            <span className="block text-[15px] font-medium text-neutral-100">Thème surprise</span>
+            <span className="block text-[12.5px] text-neutral-500">Un thème au hasard à chaque ouverture de l'app</span>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Thème surprise"
+            aria-checked={random}
+            onClick={() => onRandom(!random)}
+            className={`relative h-8 w-14 shrink-0 rounded-full transition ${random ? 'bg-gold-400' : 'bg-ink-600'}`}
+          >
+            <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${random ? 'left-7' : 'left-1'}`} />
+          </button>
+        </label>
+        <label className="flex items-center gap-4 border-t border-white/5 px-5 py-3 pb-[max(env(safe-area-inset-bottom),0.75rem)] sm:px-6 sm:pb-3">
           <span className="flex-1">
             <span className="block text-[15px] font-medium text-neutral-100">Animations de fond</span>
             <span className="block text-[12.5px] text-neutral-500">Désactivez-les pour économiser la batterie</span>
@@ -71,6 +87,7 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
           <button
             type="button"
             role="switch"
+            aria-label="Animations de fond"
             aria-checked={animations}
             onClick={() => onAnimations(!animations)}
             className={`relative h-8 w-14 shrink-0 rounded-full transition ${animations ? 'bg-gold-400' : 'bg-ink-600'}`}

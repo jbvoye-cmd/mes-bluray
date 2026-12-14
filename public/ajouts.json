@@ -170,7 +170,8 @@
       "format": "collector",
       "list": "collection",
       "note": "Coffret des 6 films",
-      "genre": "sf"
+      "genre": "sf",
+      "posterUrl": "./coffrets/star-wars-saga.jpg"
     },
     {
       "id": "ajout-star-wars-le-reveil-de-la-force-2015",
@@ -251,7 +252,8 @@
       "format": "collector",
       "list": "collection",
       "note": "Coffret 3 films",
-      "genre": "superheros"
+      "genre": "superheros",
+      "posterUrl": "./coffrets/dark-knight-trilogie.jpg"
     },
     {
       "id": "ajout-transformers-coffret-4-films-2014",
@@ -260,7 +262,8 @@
       "format": "collector",
       "list": "collection",
       "note": "Coffret 4 films",
-      "genre": "sf"
+      "genre": "sf",
+      "posterUrl": "./coffrets/transformers-4-films.jpg"
     },
     {
       "id": "ajout-spectre-2015",
@@ -305,7 +308,8 @@
       "format": "collector",
       "list": "collection",
       "note": "Hunger Games, L'Embrasement, La Révolte (partie 1)",
-      "genre": "sf"
+      "genre": "sf",
+      "posterUrl": "./coffrets/hunger-games-3-films.jpg"
     },
     {
       "id": "ajout-la-planete-des-singes-les-origines-2011",
@@ -1244,6 +1248,34 @@
       "set": {
         "genre": "sf"
       }
+    },
+    {
+      "id": "img-coffret-star-wars-saga",
+      "target": "ajout-star-wars-la-saga-complete-2011",
+      "set": {},
+      "posterUrl": "./coffrets/star-wars-saga.jpg",
+      "ifNoImage": true
+    },
+    {
+      "id": "img-coffret-dark-knight-trilogie",
+      "target": "ajout-the-dark-knight-la-trilogie-2012",
+      "set": {},
+      "posterUrl": "./coffrets/dark-knight-trilogie.jpg",
+      "ifNoImage": true
+    },
+    {
+      "id": "img-coffret-transformers-4-films",
+      "target": "ajout-transformers-coffret-4-films-2014",
+      "set": {},
+      "posterUrl": "./coffrets/transformers-4-films.jpg",
+      "ifNoImage": true
+    },
+    {
+      "id": "img-coffret-hunger-games-3-films",
+      "target": "ajout-hunger-games-la-saga-2015",
+      "set": {},
+      "posterUrl": "./coffrets/hunger-games-3-films.jpg",
+      "ifNoImage": true
     }
   ]
 }

@@ -16,7 +16,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 async function fetchPoster(url) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      return await importFromUrl(url)
+      return await importFromUrl(new URL(url, location.href).href) // accepte aussi ./coffrets/…
     } catch {
       await wait(2500)
     }
@@ -92,7 +92,10 @@ export async function applyRemoteAdds(save, existing) {
     const done = new Set((await getMeta(KEY_MAJ)) || [])
     for (const m of data?.maj ?? []) {
       if (!m?.id || done.has(m.id)) continue
-      if (existing.has(m.target) && !addedNow.has(m.target)) {
+      const cur = existing.get(m.target)
+      // Image proposée seulement si la fiche n'en a pas encore (on ne remplace jamais la vôtre)
+      if (cur && m.ifNoImage && (cur.hasImage || cur.imageUrl)) { done.add(m.id); await setMeta(KEY_MAJ, [...done]); continue }
+      if (cur && !addedNow.has(m.target)) {
         const s = m.set || {}
         const patch = { id: m.target }
         if (typeof s.title === 'string' && s.title) patch.title = s.title.slice(0, 200)
