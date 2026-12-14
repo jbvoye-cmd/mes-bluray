@@ -1523,3 +1523,8 @@
 .da-temp b { font-weight: 800; }
 .da-temp .v { font: 800 30px/1 'Inter Variable', sans-serif; letter-spacing: -0.02em; color: #0d3a5c; animation: da-temp 3s ease-in-out infinite; }
 @keyframes da-temp { 50% { color: #1a6aa0; } }
+
+/* ── Mode « Masquer » : on ne garde que le thème ── */
+.peek-header > div > *:not(:last-child), .peek-header > div > div:last-child > *:not(.peek-keep), .peek-header > div.pb-3 { opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+.peek-header > div > *, .peek-header > div > div:last-child > * { transition: opacity 0.4s; }
+.peek-caption { background: linear-gradient(transparent, rgb(0 0 0 / 0.55)); }

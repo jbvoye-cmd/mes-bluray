@@ -1,4 +1,4 @@
-import { Plus, Film, Heart, Layers } from 'lucide-react'
+import { Plus, Film, Heart, Layers, Eye, EyeOff } from 'lucide-react'
 
 const TABS = [
   { id: 'collection', label: 'Ma Collection', short: 'Collection', icon: Film },
@@ -6,7 +6,7 @@ const TABS = [
   { id: 'sagas', label: 'Sagas', short: 'Sagas', icon: Layers },
 ]
 
-export default function Header({ tab, onTab, counts, onAdd, settings }) {
+export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPeek }) {
   const tabs = (
     <nav className="flex rounded-2xl bg-ink-900/80 p-1 ring-1 ring-white/8" aria-label="Sections">
       {TABS.map(({ id, label, short, icon: Icon }) => {
@@ -34,7 +34,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
   )
 
   return (
-    <header className="pt-safe sticky top-0 z-40 border-b border-white/5 bg-ink-950/75 backdrop-blur-xl backdrop-saturate-150">
+    <header className={`pt-safe sticky top-0 z-40 border-b transition-colors duration-500 ${peek ? "peek-header border-transparent bg-transparent" : "border-white/5 bg-ink-950/75 backdrop-blur-xl backdrop-saturate-150"}`}>
       <div className="px-safe mx-auto flex max-w-[1500px] items-center gap-3 py-3 sm:gap-4 lg:px-8">
         <div className="flex shrink-0 items-center gap-2.5">
           <img src="./favicon.svg" alt="" className="size-9 rounded-[10px] ring-1 ring-white/10" />
@@ -46,6 +46,18 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
         <div className="hidden flex-1 justify-center sm:flex">{tabs}</div>
 
         <div className="ml-auto flex items-center gap-2.5 sm:ml-0">
+          <button
+            type="button"
+            onClick={onPeek}
+            aria-pressed={peek}
+            aria-label={peek ? 'Réafficher les Blu-ray' : 'Masquer les Blu-ray pour admirer le thème'}
+            title={peek ? 'Réafficher' : 'Masquer'}
+            className={`peek-keep grid size-11 shrink-0 place-items-center rounded-xl ring-1 transition active:scale-95 ${
+              peek ? 'bg-gold-400 text-on-accent ring-gold-300/60 shadow-[0_8px_24px_-8px_var(--accent-glow)]' : 'bg-ink-900/80 text-neutral-300 ring-white/10 hover:text-neutral-50'
+            }`}
+          >
+            {peek ? <EyeOff className="size-[19px]" /> : <Eye className="size-[19px]" />}
+          </button>
           {settings}
           <button
             type="button"

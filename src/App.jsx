@@ -46,6 +46,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => loadThemePrefs().theme)
   const [animations, setAnimations] = useState(() => loadThemePrefs().animations)
   const [themesOpen, setThemesOpen] = useState(false)
+  const [peek, setPeek] = useState(false)
 
   useEffect(() => {
     applyTheme(theme, animations)
@@ -243,6 +244,8 @@ export default function App() {
       <ThemeBackdrop key={`${theme}-${animations}`} theme={theme} animations={animations} />
 
       <Header
+        peek={peek}
+        onPeek={() => setPeek((p) => !p)}
         tab={tab}
         onTab={switchTab}
         counts={counts}
@@ -250,9 +253,9 @@ export default function App() {
         settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} onThemes={() => setThemesOpen(true)} themeName={themeById(theme).name} />}
       />
 
-      <InstallHint />
+      {!peek && <InstallHint />}
 
-      <main className="px-safe pb-safe mx-auto max-w-[1500px] pt-5 sm:pt-7 lg:px-8">
+      <main className={`px-safe pb-safe mx-auto max-w-[1500px] pt-5 transition-opacity duration-500 sm:pt-7 lg:px-8 ${peek ? "pointer-events-none opacity-0" : ""}`} aria-hidden={peek || undefined}>
         <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:gap-5">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -363,6 +366,14 @@ export default function App() {
 
       {themesOpen && (
         <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} onClose={() => setThemesOpen(false)} />
+      )}
+
+      {peek && (
+        <button type="button" onClick={() => setPeek(false)} className="peek-caption animate-fade-in fixed inset-x-0 bottom-0 z-30 flex flex-col items-center px-6 pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+          <span className="theme-title font-title text-[26px] font-medium text-neutral-50 sm:text-[34px]">{themeById(theme).name}</span>
+          <span className="mt-1 max-w-md text-[13px] text-neutral-300/80">{themeById(theme).tagline}</span>
+          <span className="mt-3 text-[11px] tracking-wide text-neutral-400/70 uppercase">Toucher pour réafficher la collection</span>
+        </button>
       )}
 
       <Toast toast={toast} />
