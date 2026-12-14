@@ -36,7 +36,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
       <div className="px-safe mx-auto flex max-w-[1500px] items-center gap-3 py-3 sm:gap-4 lg:px-8">
         <div className="flex shrink-0 items-center gap-2.5">
           <img src="./favicon.svg" alt="" className="size-9 rounded-[10px] ring-1 ring-white/10" />
-          <span className="hidden font-serif text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic min-[360px]:inline">
+          <span className="theme-title hidden font-title text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic min-[360px]:inline">
             Mes Blu-ray
           </span>
         </div>
@@ -48,7 +48,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
           <button
             type="button"
             onClick={onAdd}
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-500 px-4 font-semibold text-ink-950 shadow-[0_10px_30px_-12px_rgba(232,195,106,.7)] ring-1 ring-gold-300/50 transition hover:brightness-105 active:scale-[0.97]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-500 px-4 font-semibold text-on-accent shadow-[0_10px_30px_-12px_var(--accent-glow)] ring-1 ring-gold-300/50 transition hover:brightness-105 active:scale-[0.97]"
           >
             <Plus className="size-5" strokeWidth={2.5} />
             <span className="hidden min-[420px]:inline lg:hidden">Ajouter</span>

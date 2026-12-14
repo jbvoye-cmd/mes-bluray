@@ -132,7 +132,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
       >
         {/* En-tête */}
         <div className="flex items-center gap-3 border-b border-white/5 px-5 py-4 sm:px-6">
-          <h2 className="font-serif text-xl font-medium text-neutral-50 italic">
+          <h2 className="font-title theme-title text-xl font-medium text-neutral-50 italic">
             {isEdit ? 'Fiche du Blu-ray' : 'Ajouter un Blu-ray'}
           </h2>
           <div className="ml-auto flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
               <button
                 type="button"
                 onClick={() => onAcquire(item.id)}
-                className="mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-500 font-semibold text-ink-950 shadow-[0_10px_30px_-10px_rgba(232,195,106,.6)] transition active:scale-[0.98]"
+                className="mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-500 font-semibold text-on-accent shadow-[0_10px_30px_-10px_var(--accent-glow)] transition active:scale-[0.98]"
               >
                 <Check className="size-5" strokeWidth={2.5} />
                 Acquis — passer dans ma collection
@@ -239,7 +239,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
                 placeholder="Ex. Les Ombres de Minuit"
                 maxLength={200}
                 enterKeyHint="next"
-                className={`${field} h-13 font-serif text-[20px]! italic`}
+                className={`${field} h-13 font-title text-[20px]! italic`}
               />
             </Field>
 
@@ -314,7 +314,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
             <button
               type="submit"
               disabled={!canSave}
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-gold-400 px-6 font-semibold text-ink-950 transition hover:bg-gold-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-gold-400 px-6 font-semibold text-on-accent transition hover:bg-gold-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {saving ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" strokeWidth={2.5} />}
               {isEdit ? 'Enregistrer' : 'Ajouter'}

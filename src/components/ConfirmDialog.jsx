@@ -17,7 +17,7 @@ export default function ConfirmDialog({ open, title, message, confirmLabel = 'Co
           <button
             onClick={onConfirm}
             className={`h-11 rounded-xl px-5 font-semibold transition active:scale-[0.97] ${
-              danger ? 'bg-red-500/90 text-white hover:bg-red-500' : 'bg-gold-400 text-ink-950 hover:bg-gold-300'
+              danger ? 'bg-red-500/90 text-white hover:bg-red-500' : 'bg-gold-400 text-on-accent hover:bg-gold-300'
             }`}
           >
             {confirmLabel}

@@ -7,7 +7,7 @@ PWA 100 % hors-ligne : React + Vite + Tailwind CSS, données stockées uniquemen
 
 - **Deux onglets** : *Ma Collection* et *Ma Wishlist*, avec compteur.
 - **Ajout / édition** dans une modale : titre, année, date d'ajout (date du jour par défaut), format
-  (Blu-ray, 4K UHD, SteelBook, Coffret / Collector), note personnelle.
+  (Blu-ray, 4K UHD, SteelBook, Coffret), note personnelle.
 - **Affiches** : galerie photo, appareil photo ou URL. Les images sont redimensionnées (900 px de large max)
   et compressées en WebP (JPEG en secours) avant d'être enregistrées.
   Sans image, une **affiche typographique** est générée (titre, année, format).
@@ -15,6 +15,8 @@ PWA 100 % hors-ligne : React + Vite + Tailwind CSS, données stockées uniquemen
 - **Recherche** instantanée (insensible aux accents), **filtre** par format, **tri** (récents, anciens, A-Z, année).
 - **Sauvegarde** (icône réglages en haut à droite) : export JSON complet (fiches + affiches encodées)
   et import qui restaure toute la base.
+- **Thèmes** (réglages → Thème) : Cinéma, Matrix, Synthwave, Nostromo (Alien), Avant-poste 31 (The Thing),
+  Streaming (façon Netflix), Blade Runner — avec décors animés (désactivables pour économiser la batterie).
 - 3 exemples fictifs au premier lancement (supprimables, ils ne reviennent pas).
 
 ## Développement
@@ -69,4 +71,4 @@ un film supprimé dans l'app ne revient pas.
   "posterUrl": "https://upload.wikimedia.org/…" }
 ```
 
-`format` : `bluray`, `uhd`, `steelbook` ou `collector` · `list` : `collection` ou `wishlist` · `addedAt` et `note` optionnels.
+`format` : `bluray`, `uhd`, `steelbook` ou `collector` (affiché « Coffret ») · `list` : `collection` ou `wishlist` · `addedAt` et `note` optionnels.

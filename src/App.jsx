@@ -8,6 +8,9 @@ import SettingsMenu from './components/SettingsMenu'
 import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
+import ThemeBackdrop from './components/ThemeBackdrop'
+import ThemePicker from './components/ThemePicker'
+import { applyTheme, loadThemePrefs, themeById } from './lib/themes'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
@@ -35,6 +38,15 @@ export default function App() {
   const [pendingImport, setPendingImport] = useState(null)
   const [busy, setBusy] = useState(false)
   const toastTimer = useRef()
+  const [theme, setTheme] = useState(() => loadThemePrefs().theme)
+  const [animations, setAnimations] = useState(() => loadThemePrefs().animations)
+  const [themesOpen, setThemesOpen] = useState(false)
+
+  useEffect(() => {
+    applyTheme(theme, animations)
+    localStorage.setItem('mb:theme', theme)
+    localStorage.setItem('mb:anim', animations ? 'on' : 'off')
+  }, [theme, animations])
 
   const notify = useCallback((message, tone = 'ok') => {
     clearTimeout(toastTimer.current)
@@ -172,12 +184,14 @@ export default function App() {
 
   return (
     <>
+      <ThemeBackdrop key={`${theme}-${animations}`} theme={theme} animations={animations} />
+
       <Header
         tab={tab}
         onTab={switchTab}
         counts={counts}
         onAdd={() => setModal({ mode: 'create' })}
-        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} />}
+        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} onThemes={() => setThemesOpen(true)} themeName={themeById(theme).name} />}
       />
 
       <InstallHint />
@@ -186,7 +200,7 @@ export default function App() {
         <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:gap-5">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="font-serif text-[30px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
+              <h1 className="theme-title font-title text-[30px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
                 {isWish ? 'Ma Wishlist' : 'Ma Collection'}
               </h1>
               <p className="mt-2 text-[14px] text-neutral-500 tabular-nums">
@@ -218,7 +232,7 @@ export default function App() {
             title={isWish ? 'Votre wishlist est vide' : 'Votre vitrine est vide'}
             text={isWish ? 'Notez ici les Blu-ray que vous rêvez d’ajouter à votre étagère.' : 'Ajoutez votre premier Blu-ray pour commencer la collection.'}
             action={
-              <button onClick={() => setModal({ mode: 'create' })} className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-gold-400 px-6 font-semibold text-ink-950 hover:bg-gold-300 active:scale-[0.97]">
+              <button onClick={() => setModal({ mode: 'create' })} className="mt-6 inline-flex h-12 items-center gap-2 rounded-xl bg-gold-400 px-6 font-semibold text-on-accent hover:bg-gold-300 active:scale-[0.97]">
                 <Plus className="size-5" strokeWidth={2.5} /> Ajouter un Blu-ray
               </button>
             }
@@ -263,6 +277,10 @@ export default function App() {
         onConfirm={confirmImport}
       />
 
+      {themesOpen && (
+        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} onClose={() => setThemesOpen(false)} />
+      )}
+
       <Toast toast={toast} />
     </>
   )
@@ -282,7 +300,7 @@ function Empty({ icon: Icon, title, text, action }) {
       <div className="grid size-20 place-items-center rounded-full bg-ink-800 ring-1 ring-white/8">
         <Icon className="size-8 text-gold-400/80" strokeWidth={1.5} />
       </div>
-      <h2 className="mt-6 font-serif text-2xl font-medium text-neutral-100 italic">{title}</h2>
+      <h2 className="theme-title mt-6 font-title text-2xl font-medium text-neutral-100 italic">{title}</h2>
       <p className="mt-2 max-w-sm text-[15px] text-neutral-500">{text}</p>
       {action}
     </div>

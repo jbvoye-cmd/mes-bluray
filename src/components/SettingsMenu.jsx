@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Settings2, Download, Upload, HardDrive, RefreshCw } from 'lucide-react'
+import { Settings2, Download, Upload, HardDrive, RefreshCw, Palette } from 'lucide-react'
 
-export default function SettingsMenu({ total, onExport, onImportFile, onSync, busy }) {
+export default function SettingsMenu({ total, onExport, onImportFile, onSync, onThemes, themeName, busy }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const fileRef = useRef(null)
@@ -27,6 +27,16 @@ export default function SettingsMenu({ total, onExport, onImportFile, onSync, bu
 
       {open && (
         <div className="animate-pop-in fixed inset-x-3 top-[calc(env(safe-area-inset-top)+4.25rem)] z-50 overflow-hidden rounded-2xl bg-ink-800 p-2 sm:absolute sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:w-80 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
+          <button
+            onClick={() => { setOpen(false); onThemes() }}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-white/5"
+          >
+            <Palette className="size-5 text-gold-400" />
+            <span>
+              <span className="block text-[15px] font-medium text-neutral-100">Thème</span>
+              <span className="block text-[12.5px] text-neutral-500">Actuel : {themeName}</span>
+            </span>
+          </button>
           <button
             disabled={busy}
             onClick={() => { setOpen(false); onSync() }}
