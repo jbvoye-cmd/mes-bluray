@@ -325,6 +325,7 @@ export default function App() {
         music={musicOn}
         onMusic={() => setMusicOn((m) => !m)}
         nowPlaying={nowPlaying}
+        musicState={musicState}
         tab={tab}
         onTab={switchTab}
         counts={counts}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { describeMusic } from '../lib/themeMusic'
 import { Plus, Film, Heart, Layers, Eye, EyeOff, Music, VolumeX } from 'lucide-react'
 
 const TABS = [
@@ -7,15 +8,21 @@ const TABS = [
   { id: 'sagas', label: 'Sagas', short: 'Sagas', icon: Layers },
 ]
 
-export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPeek, music, onMusic, nowPlaying }) {
+export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPeek, music, onMusic, nowPlaying, musicState }) {
   // Titre en cours affiché quelques secondes sous le bouton
   const [chip, setChip] = useState(null)
+  const showChip = (c) => setChip({ ...c, key: Date.now() })
   useEffect(() => {
-    if (!nowPlaying) return setChip(null)
-    setChip(nowPlaying)
-    const t = setTimeout(() => setChip(null), 5000)
+    if (!chip) return
+    const t = setTimeout(() => setChip(null), 6000)
     return () => clearTimeout(t)
+  }, [chip])
+  useEffect(() => {
+    if (nowPlaying) showChip({ title: `♪ ${nowPlaying.title}`, sub: nowPlaying.artist })
   }, [nowPlaying])
+  useEffect(() => { // souci de son : on l'affiche
+    if (musicState?.status === 'error' || musicState?.status === 'none') showChip({ title: 'Musique du thème', sub: describeMusic(musicState) })
+  }, [musicState])
   const tabs = (
     <nav className="flex rounded-2xl bg-ink-900/80 p-1 ring-1 ring-white/8" aria-label="Sections">
       {TABS.map(({ id, label, short, icon: Icon }) => {
@@ -70,7 +77,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPe
           <div className="peek-keep relative">
             <button
               type="button"
-              onClick={onMusic}
+              onClick={() => { if (music && !chip && musicState?.status !== 'off') showChip({ title: nowPlaying ? `♪ ${nowPlaying.title}` : 'Musique du thème', sub: describeMusic(musicState), info: true }); else onMusic() }}
               aria-pressed={music}
               aria-label={music ? 'Couper la musique du thème' : 'Activer la musique du thème'}
               title={nowPlaying ? `${nowPlaying.title} — ${nowPlaying.artist}` : music ? 'Couper la musique' : 'Musique du thème'}
@@ -80,8 +87,9 @@ export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPe
             </button>
             {chip && music && (
               <div className="music-chip animate-pop-in pointer-events-none fixed top-[calc(env(safe-area-inset-top)+4.25rem)] right-3 z-50 w-max max-w-[min(80vw,360px)] rounded-xl bg-ink-850/95 px-3 py-2 text-[12px] leading-tight shadow-xl ring-1 ring-white/10 backdrop-blur">
-                <span className="block truncate font-semibold text-neutral-100">♪ {chip.title}</span>
-                <span className="block truncate text-neutral-400">{chip.artist}</span>
+                <span className="block truncate font-semibold text-neutral-100">{chip.title}</span>
+                <span className="block text-neutral-400">{chip.sub}</span>
+                {chip.info && <span className="block pt-1 text-[11px] text-neutral-500">Touchez encore 🎵 pour couper</span>}
               </div>
             )}
           </div>

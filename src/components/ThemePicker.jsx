@@ -119,7 +119,7 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
 }
 
 function MusicStatus({ on, st = {} }) {
-  if (!on) return 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'
+  if (!on) return 'Extrait de 30 s en boucle (Deezer), dès le premier toucher'
   const t = st.track
   switch (st.status) {
     case 'search': return 'Recherche de l\'extrait…'
@@ -128,6 +128,6 @@ function MusicStatus({ on, st = {} }) {
     case 'playing': return <>♪ {t.title} — {t.artist}{t.link && <> · <a href={t.link} target="_blank" rel="noreferrer" className="text-gold-300 underline-offset-2 hover:underline">écouter en entier</a></>}</>
     case 'none': return 'Pas d\'extrait trouvé pour ce thème'
     case 'error': return <span className="text-rose-300">Problème : {st.detail}</span>
-    default: return 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'
+    default: return 'Extrait de 30 s en boucle (Deezer), dès le premier toucher'
   }
 }
