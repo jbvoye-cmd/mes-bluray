@@ -45,7 +45,7 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
                   </div>
                   <span
                     className="text-[22px] leading-none"
-                    style={{ fontFamily: t.preview.font, fontStyle: t.preview.style, color: t.preview.text, textShadow: `0 0 14px ${t.preview.accent}88` }}
+                    style={{ fontFamily: t.preview.font, fontStyle: t.preview.style, fontWeight: t.preview.weight, letterSpacing: t.preview.tracking, color: t.preview.text, textShadow: `0 0 14px ${t.preview.accent}88` }}
                   >
                     {t.name}
                   </span>
