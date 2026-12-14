@@ -368,13 +368,7 @@ export default function App() {
         <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} onClose={() => setThemesOpen(false)} />
       )}
 
-      {peek && (
-        <button type="button" onClick={() => setPeek(false)} className="peek-caption animate-fade-in fixed inset-x-0 bottom-0 z-30 flex flex-col items-center px-6 pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
-          <span className="theme-title font-title text-[26px] font-medium text-neutral-50 sm:text-[34px]">{themeById(theme).name}</span>
-          <span className="mt-1 max-w-md text-[13px] text-neutral-300/80">{themeById(theme).tagline}</span>
-          <span className="mt-3 text-[11px] tracking-wide text-neutral-400/70 uppercase">Toucher pour réafficher la collection</span>
-        </button>
-      )}
+      {peek && <button type="button" aria-label="Réafficher la collection" onClick={() => setPeek(false)} className="fixed inset-0 z-30 cursor-default" />}
 
       <Toast toast={toast} />
     </>
