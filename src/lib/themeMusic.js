@@ -81,7 +81,7 @@ export const TRACKS = {
   evildead: { ids: [2222441107], q: 'Incantation Stephen McKeon' },
   finaldest: { ids: [120736560, 119875766, 123340748], q: 'Final Destination 5 Main Title Brian Tyler' },
   sniper: { ids: [96067108, 72993013], q: 'American Sniper The Funeral' },
-  y2012: { ids: [4311011, 4764454], q: 'Time for Miracles Adam Lambert' },
+  y2012: { ids: [1621104982, 1621105162, 1621104962], q: 'Rising Tide Harald Kloser Moonfall' }, // BO de 2012 absente de Deezer : mêmes compositeurs (Kloser & Wander, Emmerich)
   phoenix: { ids: [115198540], q: 'X Files Main Theme' },
   streaming: { ids: [130871168, 130447114], q: 'Stranger Things Kyle Dixon Michael Stein' },
   rec: { ids: [5416678], q: 'Lux Aeterna Clint Mansell' },
