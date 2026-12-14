@@ -313,6 +313,10 @@ export const THEMES = [
     id: 'et', name: 'E.T.', tagline: 'Le vélo devant la pleine lune, brouillard et lampes torches dans la forêt',
     meta: '#02060e', preview: { bg: 'linear-gradient(transparent 76%, #01040a 76%), radial-gradient(circle at 60% 38%, #fff8e6 0, #f2e6c8 18%, rgba(200,210,255,.2) 21%, transparent 34%), linear-gradient(180deg, #0a1838, #1a2c5a)', accent: '#ffcf6a', text: '#f2f6ff', font: "'Fraunces Variable', serif", style: 'normal' },
   },
+  {
+    id: 'sunshine', name: 'Sunshine', tagline: 'Le Soleil remplit l\'écran, l\'Icarus II à contre-jour derrière son bouclier d\'or',
+    meta: '#0a0401', preview: { bg: 'radial-gradient(circle at 66% 34%, #fffbe6 0, #ffd070 14%, #ff9a24 26%, #c84a08 31%, rgba(255,140,40,.35) 33%, transparent 52%), linear-gradient(200deg, #3a1404, #0a0401 70%)', accent: '#ffb648', text: '#fff4dc', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: '0.3em' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

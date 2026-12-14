@@ -6,6 +6,7 @@ import { getMeta, setMeta } from './db'
 
 // thème → morceaux Deezer (le 1er, puis des versions de secours) + recherche de dernier recours
 export const TRACKS = {
+  sunshine: { ids: [74263678, 944805362, 71693447, 2044048387], q: 'Adagio in D Minor John Murphy Sunshine' },
   cinema: { ids: [135875764], q: 'Morricone: Nuovo Cinema Paradiso Ennio Morricone' },
   matrix: { ids: [37211521, 37211611], q: 'Clubbed to Death Rob Dougan' },
   synthwave: { ids: [100992204, 100992220, 3445331681], q: 'Tech Noir Gunship' },
@@ -106,8 +107,10 @@ function jsonp(url, timeout = 8000) {
 }
 
 /** Infos fraîches du morceau (le lien de l'extrait expire au bout de ~15 min) */
+const EXTRA = new Map() // clé « film:… » → { ids, q }
+
 export async function findTrack(theme) {
-  const t = TRACKS[theme]
+  const t = TRACKS[theme] ?? EXTRA.get(theme)
   if (!t) return null
   const hit = await getMeta(`music-blob:${theme}`)
   if (hit?.blob && (t.ids.includes(hit.id) || hit.q === t.q)) return { ...hit.info, id: hit.id, blob: hit.blob } // déjà en local : pas besoin du réseau
@@ -160,24 +163,25 @@ const emit = (patch) => { state = patch; listeners.forEach((f) => f(state)) }
 export const onMusicState = (f) => { listeners.add(f); f(state); return () => listeners.delete(f) }
 export const onNowPlaying = (f) => onMusicState((s) => f(s.status === 'playing' ? s.track : null))
 
+function unlock() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch { /* Safari < 17 */ }
+  const AC = window.AudioContext || window.webkitAudioContext
+  if (!AC) return
+  if (!ctx) ctx = new AC()
+  if (ctx.state !== 'running') ctx.resume().catch(() => {})
+  try { // son vide joué pendant le geste : déverrouille l'audio sur iOS
+    const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource()
+    src.buffer = b; src.connect(ctx.destination); src.start(0)
+  } catch { /* rien */ }
+  if (current?.audio) current.audio.play().catch(() => {})
+  unlocked = true
+  if (wanted && !current) start(wanted)
+}
+
 let armed = false
 function armUnlock() {
   if (armed) return
   armed = true
-  const unlock = () => {
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch { /* Safari < 17 */ }
-    const AC = window.AudioContext || window.webkitAudioContext
-    if (!AC) return
-    if (!ctx) ctx = new AC()
-    if (ctx.state !== 'running') ctx.resume().catch(() => {})
-    try { // son vide joué pendant le geste : déverrouille l'audio sur iOS
-      const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource()
-      src.buffer = b; src.connect(ctx.destination); src.start(0)
-    } catch { /* rien */ }
-    if (current?.audio) current.audio.play().catch(() => {})
-    unlocked = true
-    if (wanted && !current) start(wanted)
-  }
   for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(ev, unlock, { capture: true, passive: true })
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return
@@ -293,6 +297,14 @@ export function playTheme(theme) {
 }
 
 export const stopMusic = () => playTheme(null)
+
+/** Joue la BO d'un film (bouton « play » d'une fiche) — à appeler pendant le toucher */
+export function playFilm(key, spec) {
+  if (spec && !TRACKS[key]) EXTRA.set(key, spec)
+  armUnlock()
+  unlock()
+  playTheme(key)
+}
 
 /** Texte d'état lisible (affiché dans l'appli pour comprendre un souci de son) */
 export function describeMusic(st = {}) {

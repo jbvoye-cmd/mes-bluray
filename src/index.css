@@ -2006,3 +2006,65 @@
 .music-pulse { animation: music-pulse 1.6s ease-in-out infinite; }
 @keyframes music-pulse { 50% { transform: scale(1.12); opacity: 0.75; } }
 @media (prefers-reduced-motion: reduce) { .music-pulse { animation: none; } }
+
+/* ── Sunshine ── */
+[data-theme='sunshine'] { --color-ink-950: #0a0401; --color-ink-900: #140804; --color-ink-850: #1c0c05; --color-ink-800: #261208; --color-ink-700: #3a1c0c; --color-ink-600: #552a12; --color-gold-300: #ffd590; --color-gold-400: #ffb648; --color-gold-500: #ee9426; --color-gold-600: #b86a12; --color-on-accent: #1e0c00; --font-title: 'Inter Variable', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.32em; --accent-glow: rgb(255 182 72 / 0.45); --app-bg: radial-gradient(120% 80% at 70% 20%, #3a1606 0%, #1a0803 45%, #0a0401 100%); }
+[data-theme='sunshine'] .theme-title { color: #fff4dc; font-weight: 300; text-shadow: 0 0 18px rgb(255 190 90 / 0.55), 0 0 40px rgb(255 120 30 / 0.35); }
+.sun-sky { position: absolute; inset: 0; background: radial-gradient(90% 70% at 70% 30%, rgb(255 120 30 / 0.22), transparent 70%), linear-gradient(200deg, #2a0e04, #0a0401 75%); }
+.sun-flare { position: absolute; inset: 0; background: linear-gradient(112deg, transparent 44%, rgb(255 220 160 / 0.07) 49%, rgb(255 240 210 / 0.12) 50%, rgb(255 220 160 / 0.07) 51%, transparent 56%); mix-blend-mode: screen; animation: sun-flare 14s ease-in-out infinite alternate; }
+@keyframes sun-flare { from { opacity: 0.4; transform: translateX(-2%); } to { opacity: 1; transform: translateX(2%); } }
+[data-anim='off'] .sun-flare { animation: none; }
+.sun-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 85% 8%, transparent 30%, rgb(10 3 0 / 0.5) 70%, rgb(5 1 0 / 0.82)), linear-gradient(180deg, transparent 40%, rgb(8 2 0 / 0.45)); }
+
+/* ── Fiche détaillée d'un film ── */
+.fs-root { background: #050507; animation: fs-in 0.28s ease-out; }
+@keyframes fs-in { from { opacity: 0; transform: translateY(14px); } }
+.fs-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(90% 60% at 30% 0%, color-mix(in srgb, var(--fa) 22%, transparent), transparent 70%), #050507; }
+.fs-bg img { position: absolute; inset: -10%; width: 120%; height: 120%; object-fit: cover; filter: blur(42px) saturate(1.3); opacity: 0.4; transform: translateZ(0); }
+.fs-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(5 5 7 / 0.25), rgb(5 5 7 / 0.78) 45%, #050507 90%); }
+.fs-title { font-family: var(--font-title); letter-spacing: -0.01em; text-wrap: balance; text-shadow: 0 2px 30px rgb(0 0 0 / 0.6); }
+.fs-h2 { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fa); }
+.fs-play { background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 10px 30px -12px var(--fa); backdrop-filter: blur(12px); }
+.fs-fact { background: rgb(255 255 255 / 0.05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.fs-shot { box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.1); background: rgb(255 255 255 / 0.05); }
+
+/* Cadres (fixes) */
+.ff { position: relative; padding: 14px; border-radius: 6px; }
+.ff-inner { position: relative; z-index: 1; overflow: hidden; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6); }
+.ff-c { position: absolute; z-index: 2; width: 34px; height: 34px; pointer-events: none; }
+.ff-tl { left: 0; top: 0; } .ff-tr { right: 0; top: 0; transform: scaleX(-1); } .ff-bl { left: 0; bottom: 0; transform: scaleY(-1); } .ff-br { right: 0; bottom: 0; transform: scale(-1); }
+.ff-drips { display: none; }
+
+/* Doré art déco */
+.ff-gold { padding: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--fa) 55%, #2a1a06), color-mix(in srgb, var(--fa) 92%, #fff) 28%, color-mix(in srgb, var(--fa) 50%, #1a0e02) 52%, color-mix(in srgb, var(--fa) 88%, #fff) 76%, color-mix(in srgb, var(--fa) 45%, #1a0e02)); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.9), 0 0 50px -12px var(--fa), inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.ff-gold::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgb(30 18 4 / 0.55); box-shadow: inset 0 0 0 1px rgb(255 245 210 / 0.35); border-radius: 3px; }
+.ff-gold::after { content: ''; position: absolute; left: 50%; top: 2px; width: 30px; height: 10px; transform: translateX(-50%); background: radial-gradient(circle at 50% 100%, rgb(40 24 4 / 0.7) 0 4px, transparent 5px), conic-gradient(from 270deg at 50% 100%, rgb(40 24 4 / 0.5) 0 10deg, transparent 10deg 20deg, rgb(40 24 4 / 0.5) 20deg 30deg, transparent 30deg 40deg, rgb(40 24 4 / 0.5) 40deg 50deg, transparent 50deg 60deg, rgb(40 24 4 / 0.5) 60deg 70deg, transparent 70deg 80deg, rgb(40 24 4 / 0.5) 80deg 90deg, transparent 90deg 100deg, rgb(40 24 4 / 0.5) 100deg 110deg, transparent 110deg 120deg, rgb(40 24 4 / 0.5) 120deg 130deg, transparent 130deg 140deg, rgb(40 24 4 / 0.5) 140deg 150deg, transparent 150deg 160deg, rgb(40 24 4 / 0.5) 160deg 170deg, transparent 170deg); border-radius: 30px 30px 0 0; }
+.ff-gold .ff-c { width: 30px; height: 30px; background: radial-gradient(circle at 0 0, transparent 0 11px, rgb(40 24 4 / 0.6) 11px 12.5px, transparent 13px 16px, rgb(40 24 4 / 0.45) 16px 17px, transparent 17.5px), radial-gradient(circle at 5px 5px, rgb(255 248 220 / 0.95) 0 2.5px, transparent 3px); }
+
+/* Néon */
+.ff-neon { padding: 12px; background: rgb(6 2 12 / 0.85); border: 2px solid var(--fa); border-radius: 14px; box-shadow: 0 0 6px var(--fa), 0 0 24px color-mix(in srgb, var(--fa) 70%, transparent), inset 0 0 14px color-mix(in srgb, var(--fa) 55%, transparent), 0 30px 60px -20px rgb(0 0 0 / 0.9); }
+.ff-neon::before { content: ''; position: absolute; inset: -9px; border: 1px solid color-mix(in srgb, var(--fa) 60%, #6af); border-radius: 20px; opacity: 0.55; box-shadow: 0 0 10px color-mix(in srgb, var(--fa) 50%, #6af); }
+.ff-neon .ff-inner { border-radius: 6px; }
+.ff-neon .ff-c { width: 10px; height: 10px; margin: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff, 0 0 14px var(--fa); }
+
+/* Interface SF */
+.ff-tech { padding: 14px; background: linear-gradient(rgb(4 10 14 / 0.88), rgb(4 10 14 / 0.88)), repeating-linear-gradient(90deg, color-mix(in srgb, var(--fa) 35%, transparent) 0 1px, transparent 1px 12px); border-radius: 4px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fa) 35%, transparent), 0 0 30px -10px var(--fa), 0 30px 60px -20px rgb(0 0 0 / 0.9); }
+.ff-tech::before, .ff-tech::after { content: ''; position: absolute; left: 30%; right: 30%; height: 3px; background: repeating-linear-gradient(90deg, var(--fa) 0 6px, transparent 6px 10px); opacity: 0.8; }
+.ff-tech::before { top: 5px; } .ff-tech::after { bottom: 5px; }
+.ff-tech .ff-c { width: 30px; height: 30px; border-left: 2px solid var(--fa); border-top: 2px solid var(--fa); filter: drop-shadow(0 0 4px var(--fa)); }
+
+/* Horreur */
+.ff-horror { padding: 15px; background: repeating-linear-gradient(97deg, transparent 0 13px, rgb(255 255 255 / 0.035) 13px 14px), repeating-linear-gradient(-8deg, transparent 0 21px, rgb(0 0 0 / 0.35) 21px 23px), linear-gradient(160deg, #1c1110, #0a0505 60%, #170c0b); border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06), inset 0 0 0 5px rgb(0 0 0 / 0.5), inset 0 0 0 6px color-mix(in srgb, var(--fa) 70%, #000), 0 30px 60px -20px rgb(0 0 0 / 0.95), 0 0 40px -14px var(--fa); }
+.ff-horror .ff-drips { display: block; position: absolute; z-index: 3; left: 15px; right: 15px; top: 15px; width: calc(100% - 30px); height: 22px; fill: color-mix(in srgb, var(--fa) 85%, #300); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6)); }
+.ff-horror .ff-c { width: 22px; height: 22px; margin: 3px; background: linear-gradient(45deg, transparent 45%, color-mix(in srgb, var(--fa) 60%, #000) 46% 54%, transparent 55%), linear-gradient(-45deg, transparent 45%, color-mix(in srgb, var(--fa) 60%, #000) 46% 54%, transparent 55%); opacity: 0.8; }
+
+/* Militaire */
+.ff-military { padding: 16px; background: radial-gradient(circle, #9a9478 0 1.6px, #3a3828 2px, transparent 2.6px) 0 0 / 22px 22px, linear-gradient(150deg, #4a4a32, #2c2d1e 55%, #3a3a28); border-radius: 4px; box-shadow: inset 0 0 0 1px rgb(255 255 240 / 0.12), inset 0 0 0 6px rgb(0 0 0 / 0.25), 0 30px 60px -20px rgb(0 0 0 / 0.95); }
+.ff-military::before { content: ''; position: absolute; inset: 8px; border: 1px dashed color-mix(in srgb, var(--fa) 70%, #000); opacity: 0.6; }
+.ff-military .ff-c { width: 28px; height: 28px; background: linear-gradient(135deg, var(--fa) 0 16%, transparent 16% 28%, var(--fa) 28% 40%, transparent 40%); opacity: 0.85; }
+
+/* Acier */
+.ff-steel { padding: 15px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px), linear-gradient(135deg, #6c737c, #c8ced6 22%, #545a62 45%, #d6dce3 70%, #5a6068); border-radius: 6px; box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.6), inset -1px -1px 0 rgb(0 0 0 / 0.5), 0 30px 60px -20px rgb(0 0 0 / 0.95), 0 0 34px -14px var(--fa); }
+.ff-steel::before { content: ''; position: absolute; inset: 9px; border-radius: 3px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fa) 75%, #000), 0 0 0 1px rgb(255 255 255 / 0.4); }
+.ff-steel .ff-c { width: 9px; height: 9px; margin: 4px; border-radius: 50%; background: linear-gradient(45deg, transparent 42%, rgb(0 0 0 / 0.6) 43% 57%, transparent 58%), radial-gradient(circle at 35% 35%, #fff, #8a9098 60%, #3a3e44); box-shadow: 0 1px 1px rgb(0 0 0 / 0.6); }
+.fs-bar { padding-top: max(env(safe-area-inset-top), 12px); padding-bottom: 22px; margin-bottom: -10px; background: linear-gradient(180deg, rgb(5 5 7 / 0.96) 62%, rgb(5 5 7 / 0)); }

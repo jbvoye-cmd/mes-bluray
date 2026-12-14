@@ -24,6 +24,7 @@ import { autoDetails } from './lib/filmInfo'
 const StatsPanel = lazy(() => import('./components/StatsPanel'))
 const TonightPicker = lazy(() => import('./components/TonightPicker'))
 const CloudPanel = lazy(() => import('./components/CloudPanel'))
+const FilmSheet = lazy(() => import('./components/FilmSheet'))
 const DAY = 864e5
 
 // Décors animés chargés à part : l'app s'affiche sans attendre le code des 67 thèmes
@@ -49,6 +50,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const q = useDeferredValue(query)
   const [modal, setModal] = useState(null)
+  const [sheet, setSheet] = useState(null) // id du film affiché en fiche détaillée
   const [toast, setToast] = useState(null)
   const [pendingImport, setPendingImport] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -161,12 +163,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const openItem = useCallback((id) => setModal({ mode: 'edit', id }), [])
+  const openItem = useCallback((id) => setSheet(id), [])
+  const closeSheet = useCallback(() => setSheet(null), [])
   const closeModal = useCallback(() => setModal(null), [])
 
   const acquire = useCallback(async (id) => {
     const it = await lib.acquire(id)
     setModal(null)
+    setSheet(null)
     if (it) notify(`« ${it.title} » rejoint votre collection`)
   }, [lib, notify])
 
@@ -296,6 +300,7 @@ export default function App() {
   }
 
   const editing = modal?.mode === 'edit' ? lib.items.find((i) => i.id === modal.id) : null
+  const sheetItem = sheet ? lib.items.find((i) => i.id === sheet) : null
   const n = counts[tab]
   const isWish = tab === 'wishlist'
   const isSagas = tab === 'sagas'
@@ -431,6 +436,21 @@ export default function App() {
           />
         )}
       </main>
+
+      {sheetItem && (
+        <Suspense fallback={null}>
+          <FilmSheet
+            key={sheetItem.id}
+            item={sheetItem}
+            src={lib.urls[sheetItem.id] || sheetItem.imageUrl}
+            theme={theme}
+            musicOn={musicOn}
+            onEdit={() => setModal({ mode: 'edit', id: sheetItem.id })}
+            onAcquire={acquire}
+            onClose={closeSheet}
+          />
+        </Suspense>
+      )}
 
       {modal && (
         <ItemModal

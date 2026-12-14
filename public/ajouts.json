@@ -788,6 +788,16 @@
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c1/The_Day_the_Earth_Stood_Still.jpg",
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-sunshine-2007",
+      "title": "Sunshine",
+      "year": 2007,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "wishlist",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Sunshine_poster.jpg",
+      "addedAt": "2026-12-14"
     }
   ],
   "maj": [
