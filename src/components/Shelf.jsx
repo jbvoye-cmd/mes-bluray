@@ -7,8 +7,6 @@ import { ChevronDown } from 'lucide-react'
 const PALETTES = ['#3b1f2b', '#1f2f3b', '#2f3b1f', '#3b2f1f', '#2b1f3b', '#1f3b35', '#3b1f1f', '#26303f']
 const hash = (s) => [...(s || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)
 
-const BAND = { bluray: 'Blu-ray', uhd: '4K', steelbook: '', collector: 'Coffret' }
-
 const Spine = memo(function Spine({ item, src, onOpen }) {
   const f = item.format || 'bluray'
   const bg = src ? `url("${src}")` : 'none'
@@ -16,14 +14,12 @@ const Spine = memo(function Spine({ item, src, onOpen }) {
     <button
       type="button"
       onClick={() => onOpen(item.id)}
-      title={item.title}
+      title={item.year ? `${item.title} (${item.year})` : item.title}
       aria-label={`Ouvrir ${item.title}`}
       className={`spine spine-${f}`}
       style={{ '--art': bg, '--tint': PALETTES[Math.abs(hash(item.title)) % PALETTES.length] }}
     >
-      {BAND[f] && <span className="spine-band">{BAND[f]}</span>}
-      <span className="spine-title">{item.title}</span>
-      {item.year && <span className="spine-year">{String(item.year).slice(-2)}</span>}
+      <span className="spine-title">{f === 'collector' ? item.title.split(' : ')[0] : item.title}</span>
     </button>
   )
 })
@@ -41,9 +37,9 @@ function Shelf({ items, urls, onOpen }) {
   return (
     <section className="animate-rise" aria-label="Mon étagère">
       <button type="button" onClick={toggle} aria-expanded={open} className="mb-2.5 flex w-full items-center gap-2 text-left">
-        <span className="theme-title font-title shrink-0 whitespace-nowrap text-[18px] font-medium text-neutral-100 sm:text-[21px]">Mon étagère</span>
-        <span className="truncate text-[12.5px] text-neutral-500 tabular-nums sm:text-[13.5px]">
-          {items.length} boîtiers{steel ? ` · ${steel} steelbooks` : ''}{box ? ` · ${box} coffrets` : ''}{uhd ? ` · ${uhd} en 4K` : ''}
+        <span className="shrink-0 text-[11.5px] font-semibold tracking-[0.22em] text-neutral-300 uppercase">Mon étagère</span>
+        <span className="truncate text-[12px] text-neutral-500 tabular-nums sm:text-[12.5px]">
+          · {items.length} boîtiers{steel ? ` · ${steel} steelbooks` : ''}{box ? ` · ${box} coffrets` : ''}{uhd ? ` · ${uhd} en 4K` : ''}
         </span>
         <ChevronDown className={`ml-auto size-5 shrink-0 text-neutral-500 transition ${open ? 'rotate-180' : ''}`} />
       </button>
