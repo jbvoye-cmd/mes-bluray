@@ -5,60 +5,83 @@ import { todayISO, isValidISODate } from './date'
 
 // Fichier publié avec le site : permet d'ajouter des films « à distance ».
 // Chaque entrée n'est importée qu'une seule fois (même si vous la supprimez ensuite).
+// Si l'affiche n'a pas pu être téléchargée (réseau, limite du serveur), elle est retentée
+// aux ouvertures suivantes, tant que vous n'avez pas mis votre propre image.
 const KEY = 'ajouts-appliques'
 let running = false
 
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+async function fetchPoster(url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      return await importFromUrl(url)
+    } catch {
+      await wait(2500)
+    }
+  }
+  return null
+}
+
 /**
- * Importe les nouvelles entrées de ajouts.json.
- * save(data, image) = fonction d'enregistrement de la bibliothèque ; existingIds = ids déjà présents.
- * Renvoie la liste des titres ajoutés.
+ * save(data, image) = enregistrement de la bibliothèque ; existing = Map id → fiche déjà présente.
+ * Renvoie { added: [titres], posters: nombre d'affiches récupérées pour des fiches existantes }.
  */
-export async function applyRemoteAdds(save, existingIds) {
-  if (running || !navigator.onLine) return []
+export async function applyRemoteAdds(save, existing) {
+  const result = { added: [], posters: 0 }
+  if (running || !navigator.onLine) return result
   running = true
   try {
     const res = await fetch('./ajouts.json', { cache: 'no-store' })
-    if (!res.ok) return []
+    if (!res.ok) return result
     const data = await res.json()
     const applied = new Set((await getMeta(KEY)) || [])
     const formatIds = new Set(FORMATS.map((f) => f.id))
-    const added = []
 
     for (const x of data?.items ?? []) {
-      if (!x?.id || !x.title || applied.has(x.id)) continue
-      if (!existingIds.has(x.id)) {
-        let image
-        let imageUrl = null
-        if (x.posterUrl) {
-          try {
-            const r = await importFromUrl(x.posterUrl)
-            if (r.blob) image = r.blob
-            else imageUrl = r.url
-          } catch {
-            /* affiche indisponible : affiche typographique */
+      if (!x?.id || !x.title) continue
+      const current = existing.get(x.id)
+
+      if (applied.has(x.id) || current) {
+        // Affiche restée en attente : nouvelle tentative
+        if (current?.posterPending && !current.hasImage && !current.imageUrl && x.posterUrl) {
+          const r = await fetchPoster(x.posterUrl)
+          if (r) {
+            await save({ id: x.id, posterPending: false, ...(r.url ? { imageUrl: r.url } : {}) }, r.blob ?? undefined)
+            result.posters++
           }
+          await wait(250)
         }
-        await save(
-          {
-            id: x.id,
-            title: String(x.title).slice(0, 200),
-            year: Number.isFinite(x.year) ? x.year : null,
-            addedAt: isValidISODate(x.addedAt) ? x.addedAt : todayISO(),
-            format: formatIds.has(x.format) ? x.format : 'bluray',
-            note: typeof x.note === 'string' ? x.note.slice(0, 500) : '',
-            list: x.list === 'wishlist' ? 'wishlist' : 'collection',
-            imageUrl,
-          },
-          image,
-        )
-        added.push(x.title)
+        if (!applied.has(x.id)) {
+          applied.add(x.id)
+          await setMeta(KEY, [...applied])
+        }
+        continue
       }
+
+      const r = x.posterUrl ? await fetchPoster(x.posterUrl) : null
+      await save(
+        {
+          id: x.id,
+          title: String(x.title).slice(0, 200),
+          year: Number.isFinite(x.year) ? x.year : null,
+          addedAt: isValidISODate(x.addedAt) ? x.addedAt : todayISO(),
+          format: formatIds.has(x.format) ? x.format : 'bluray',
+          note: typeof x.note === 'string' ? x.note.slice(0, 500) : '',
+          list: x.list === 'wishlist' ? 'wishlist' : 'collection',
+          imageUrl: r?.url ?? null,
+          posterPending: !!x.posterUrl && !r,
+        },
+        r?.blob ?? undefined,
+      )
+      result.added.push(x.title)
       applied.add(x.id)
       await setMeta(KEY, [...applied])
+      if (x.posterUrl) await wait(250) // on reste poli avec le serveur d'images
     }
-    return added
+    return result
   } catch {
-    return []
+    return result
   } finally {
     running = false
   }

@@ -81,8 +81,8 @@ export function useLibrary() {
       id: existing?.id ?? data.id ?? db.newId(),
       updatedAt: now,
     }
-    if (image instanceof Blob) { item.hasImage = true; item.imageUrl = null }
-    if (image === null) item.hasImage = false
+    if (image instanceof Blob) { item.hasImage = true; item.imageUrl = null; item.posterPending = false }
+    if (image === null) { item.hasImage = false; item.posterPending = false }
     await db.saveItem(item, image)
     if (image !== undefined) setUrl(item.id, image)
     setItems((list) =>
@@ -119,8 +119,8 @@ export function useLibrary() {
   useEffect(() => {
     if (!ready) return
     const run = async () => {
-      const ids = new Set((await db.loadAll()).items.map((i) => i.id))
-      const added = await applyRemoteAdds((d, img) => saveRef.current(d, img), ids)
+      const existing = new Map((await db.loadAll()).items.map((i) => [i.id, i]))
+      const { added } = await applyRemoteAdds((d, img) => saveRef.current(d, img), existing)
       if (added.length) setRemoteAdded({ titles: added, key: Date.now() })
     }
     run()

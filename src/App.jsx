@@ -45,7 +45,8 @@ export default function App() {
   useEffect(() => {
     const r = lib.remoteAdded
     if (!r) return
-    notify(r.titles.length === 1 ? `« ${r.titles[0]} » ajouté à votre bibliothèque` : `${r.titles.length} films ajoutés : ${r.titles.join(', ')}`)
+    const n = r.titles.length
+    notify(n === 1 ? `« ${r.titles[0]} » ajouté à votre bibliothèque` : n <= 4 ? `${n} films ajoutés : ${r.titles.join(', ')}` : `${n} films ajoutés à votre collection`)
   }, [lib.remoteAdded, notify])
 
   const counts = useMemo(() => {
@@ -162,11 +163,11 @@ export default function App() {
 
       <InstallHint />
 
-      <main className="px-safe pb-safe mx-auto max-w-[1500px] pt-7 lg:px-8">
-        <div className="mb-6 flex flex-col gap-5">
+      <main className="px-safe pb-safe mx-auto max-w-[1500px] pt-5 sm:pt-7 lg:px-8">
+        <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:gap-5">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="font-serif text-[34px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
+              <h1 className="font-serif text-[30px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
                 {isWish ? 'Ma Wishlist' : 'Ma Collection'}
               </h1>
               <p className="mt-2 text-[14px] text-neutral-500 tabular-nums">
@@ -250,7 +251,7 @@ export default function App() {
 
 function Grid({ children }) {
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-6 2xl:grid-cols-6">
+    <div className="grid grid-cols-3 gap-x-2.5 gap-y-5 sm:gap-x-5 sm:gap-y-7 md:grid-cols-4 lg:grid-cols-5 lg:gap-x-6 2xl:grid-cols-6">
       {children}
     </div>
   )

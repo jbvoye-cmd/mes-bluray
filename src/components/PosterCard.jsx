@@ -12,22 +12,22 @@ function PosterCard({ item, src, index, onOpen, onAcquire }) {
         type="button"
         onClick={() => onOpen(item.id)}
         aria-label={`Ouvrir ${item.title}`}
-        className="relative block aspect-[2/3] w-full overflow-hidden rounded-xl bg-ink-800 shadow-[0_18px_40px_-18px_rgba(0,0,0,.9)] ring-1 ring-white/8 transition duration-300 ease-out select-none hover:-translate-y-1 hover:ring-white/20 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none"
+        className="relative block aspect-[2/3] w-full overflow-hidden rounded-lg bg-ink-800 sm:rounded-xl shadow-[0_18px_40px_-18px_rgba(0,0,0,.9)] ring-1 ring-white/8 transition duration-300 ease-out select-none hover:-translate-y-1 hover:ring-white/20 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none"
       >
         <Poster src={src} title={item.title} year={item.year} format={item.format} compact />
         {/* Reflet vitrine */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/[0.06]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-        <FormatBadge format={item.format} className="absolute top-2 left-2" />
-        <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 text-[10.5px] font-medium text-white/75">
-          <CalendarDays className="size-3" strokeWidth={2} />
+        <FormatBadge format={item.format} className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2" />
+        <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 text-[9px] font-medium text-white/75 sm:bottom-2 sm:left-2 sm:text-[10.5px]">
+          <CalendarDays className="hidden size-3 sm:block" strokeWidth={2} />
           {formatDate(item.addedAt)}
         </span>
       </button>
 
-      <div className="mt-2.5 px-0.5">
-        <h3 className="truncate text-[14px] leading-tight font-semibold text-neutral-100">{item.title}</h3>
-        <p className="mt-0.5 text-[12.5px] text-neutral-500 tabular-nums">{item.year || '—'}</p>
+      <div className="mt-1.5 px-0.5 sm:mt-2.5">
+        <h3 className="truncate text-[12px] leading-tight font-semibold text-neutral-100 sm:text-[14px]">{item.title}</h3>
+        <p className="mt-0.5 text-[11px] text-neutral-500 tabular-nums sm:text-[12.5px]">{item.year || '—'}</p>
       </div>
 
       {wish && (
@@ -36,11 +36,11 @@ function PosterCard({ item, src, index, onOpen, onAcquire }) {
           onClick={() => onAcquire(item.id)}
           title="Acquis — passer dans ma collection"
           aria-label={`Acquis : passer ${item.title} dans ma collection`}
-          className="mt-2 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-gold-400/35 bg-gold-400/[0.07] text-[13px] font-semibold text-gold-300 transition hover:bg-gold-400/15 active:scale-[0.97]"
+          className="mt-1.5 inline-flex h-9 w-full items-center justify-center gap-1 rounded-lg border border-gold-400/35 bg-gold-400/[0.07] text-[12px] sm:mt-2 sm:h-10 sm:gap-1.5 sm:text-[13px] font-semibold text-gold-300 transition hover:bg-gold-400/15 active:scale-[0.97]"
         >
           <Check className="size-4" strokeWidth={2.5} />
           Acquis
-          <span className="font-normal text-gold-300/60">→ Collection</span>
+          <span className="hidden font-normal text-gold-300/60 sm:inline">→ Collection</span>
         </button>
       )}
     </article>

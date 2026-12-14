@@ -165,7 +165,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
         <div className="grid flex-1 gap-6 overflow-y-auto overscroll-contain p-5 sm:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
           {/* Colonne affiche */}
           <div className="flex flex-col gap-3">
-            <div className="relative mx-auto aspect-[2/3] w-full max-w-[19rem] overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,.95)] ring-1 ring-white/10 md:max-w-none">
+            <div className="relative mx-auto aspect-[2/3] w-full max-w-[12rem] sm:max-w-[19rem] overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,.95)] ring-1 ring-white/10 md:max-w-none">
               <Poster src={previewSrc} title={title} year={yearNum} format={format} eager />
               {imgBusy && (
                 <div className="animate-fade-in absolute inset-0 grid place-items-center bg-black/60 backdrop-blur-sm">

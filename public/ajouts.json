@@ -24,6 +24,496 @@
       "format": "bluray",
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Alien_movie_poster.jpg"
+    },
+    {
+      "id": "ajout-fast-furious-7-2015",
+      "title": "Fast & Furious 7",
+      "year": 2015,
+      "format": "steelbook",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b8/Furious_7_poster.jpg"
+    },
+    {
+      "id": "ajout-creed-l-heritage-de-rocky-balboa-2015",
+      "title": "Creed : L'Héritage de Rocky Balboa",
+      "year": 2015,
+      "format": "steelbook",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/24/Creed_poster.jpg"
+    },
+    {
+      "id": "ajout-le-hobbit-la-desolation-de-smaug-2013",
+      "title": "Le Hobbit : La Désolation de Smaug",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/The_Hobbit_-_The_Desolation_of_Smaug_theatrical_poster.jpg"
+    },
+    {
+      "id": "ajout-kill-bill-volume-1-2003",
+      "title": "Kill Bill : Volume 1",
+      "year": 2003,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Kill_Bill_Volume_1.png"
+    },
+    {
+      "id": "ajout-2012-2009",
+      "title": "2012",
+      "year": 2009,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/2012_Poster.jpg"
+    },
+    {
+      "id": "ajout-le-jour-d-apres-2004",
+      "title": "Le Jour d'après",
+      "year": 2004,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/58/The_Day_After_Tomorrow_movie.jpg"
+    },
+    {
+      "id": "ajout-1917-2019",
+      "title": "1917",
+      "year": 2019,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fe/1917_%282019%29_Film_Poster.jpeg"
+    },
+    {
+      "id": "ajout-midway-2019",
+      "title": "Midway",
+      "year": 2019,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Midway_Movie_HD_Poster.jpeg"
+    },
+    {
+      "id": "ajout-avatar-2009",
+      "title": "Avatar",
+      "year": 2009,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg"
+    },
+    {
+      "id": "ajout-district-9-2009",
+      "title": "District 9",
+      "year": 2009,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d7/District_nine_ver2.jpg"
+    },
+    {
+      "id": "ajout-seul-sur-mars-2015",
+      "title": "Seul sur Mars",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cd/The_Martian_film_poster.jpg"
+    },
+    {
+      "id": "ajout-le-labyrinthe-2014",
+      "title": "Le Labyrinthe",
+      "year": 2014,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6b/The_Maze_Runner_poster.png"
+    },
+    {
+      "id": "ajout-le-labyrinthe-la-terre-brulee-2015",
+      "title": "Le Labyrinthe : La Terre brûlée",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Maze-Runner-The-Scorch-Trials-Poster.jpg"
+    },
+    {
+      "id": "ajout-abyss-1989",
+      "title": "Abyss",
+      "year": 1989,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/The_Abyss_poster.jpg"
+    },
+    {
+      "id": "ajout-super-8-2011",
+      "title": "Super 8",
+      "year": 2011,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/74/Super_8_Poster.jpg"
+    },
+    {
+      "id": "ajout-star-wars-la-saga-complete-2011",
+      "title": "Star Wars : La Saga complète",
+      "year": 2011,
+      "format": "collector",
+      "list": "collection",
+      "note": "Coffret des 6 films"
+    },
+    {
+      "id": "ajout-star-wars-le-reveil-de-la-force-2015",
+      "title": "Star Wars : Le Réveil de la Force",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg"
+    },
+    {
+      "id": "ajout-rogue-one-a-star-wars-story-2016",
+      "title": "Rogue One : A Star Wars Story",
+      "year": 2016,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Rogue_One%2C_A_Star_Wars_Story_poster.png"
+    },
+    {
+      "id": "ajout-solo-a-star-wars-story-2018",
+      "title": "Solo : A Star Wars Story",
+      "year": 2018,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/54/Solo_A_Star_Wars_Story_poster.jpg"
+    },
+    {
+      "id": "ajout-iron-man-3-2013",
+      "title": "Iron Man 3",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Iron_Man_3_poster.jpg"
+    },
+    {
+      "id": "ajout-avengers-2012",
+      "title": "Avengers",
+      "year": 2012,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg"
+    },
+    {
+      "id": "ajout-avengers-l-ere-d-ultron-2015",
+      "title": "Avengers : L'Ère d'Ultron",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/Avengers_Age_of_Ultron_poster.jpg"
+    },
+    {
+      "id": "ajout-man-of-steel-2013",
+      "title": "Man of Steel",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Man_of_Steel_%28film%29_poster.jpg"
+    },
+    {
+      "id": "ajout-batman-v-superman-l-aube-de-la-justice-2016",
+      "title": "Batman v Superman : L'Aube de la justice",
+      "year": 2016,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/31/Batman_v_Superman_Dawn_of_Justice_poster.jpg"
+    },
+    {
+      "id": "ajout-the-dark-knight-la-trilogie-2012",
+      "title": "The Dark Knight : La Trilogie",
+      "year": 2012,
+      "format": "collector",
+      "list": "collection",
+      "note": "Coffret 3 films"
+    },
+    {
+      "id": "ajout-transformers-coffret-4-films-2014",
+      "title": "Transformers : Coffret 4 films",
+      "year": 2014,
+      "format": "collector",
+      "list": "collection",
+      "note": "Coffret 4 films"
+    },
+    {
+      "id": "ajout-spectre-2015",
+      "title": "Spectre",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Spectre_2015_poster.jpg"
+    },
+    {
+      "id": "ajout-skyfall-2012",
+      "title": "Skyfall",
+      "year": 2012,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a7/Skyfall_poster.jpg"
+    },
+    {
+      "id": "ajout-casino-royale-2006",
+      "title": "Casino Royale",
+      "year": 2006,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/Casino_Royale_%282006_film_poster%29.jpg"
+    },
+    {
+      "id": "ajout-quantum-of-solace-2008",
+      "title": "Quantum of Solace",
+      "year": 2008,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2d/Quantum_of_Solace_-_UK_cinema_poster.jpg"
+    },
+    {
+      "id": "ajout-hunger-games-la-saga-2015",
+      "title": "Hunger Games : La Saga",
+      "year": 2015,
+      "format": "collector",
+      "list": "collection",
+      "note": "Coffret intégrale"
+    },
+    {
+      "id": "ajout-la-planete-des-singes-les-origines-2011",
+      "title": "La Planète des singes : Les Origines",
+      "year": 2011,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Rise_of_the_Planet_of_the_Apes_Poster.jpg"
+    },
+    {
+      "id": "ajout-jigsaw-2017",
+      "title": "Jigsaw",
+      "year": 2017,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Jigsaw_2017_poster.jpg"
+    },
+    {
+      "id": "ajout-l-exorciste-1973",
+      "title": "L'Exorciste",
+      "year": 1973,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7b/Exorcist_ver2.jpg"
+    },
+    {
+      "id": "ajout-ca-2017",
+      "title": "Ça",
+      "year": 2017,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5a/It_%282017%29_poster.jpg"
+    },
+    {
+      "id": "ajout-conjuring-les-dossiers-warren-2013",
+      "title": "Conjuring : Les Dossiers Warren",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg"
+    },
+    {
+      "id": "ajout-conjuring-2-le-cas-enfield-2016",
+      "title": "Conjuring 2 : Le Cas Enfield",
+      "year": 2016,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/The_Conjuring_2.jpg"
+    },
+    {
+      "id": "ajout-destination-finale-4-2009",
+      "title": "Destination finale 4",
+      "year": 2009,
+      "format": "bluray",
+      "list": "collection",
+      "note": "Édition Blu-ray 3D",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/99/Final_destination_09.jpg"
+    },
+    {
+      "id": "ajout-destination-finale-5-2011",
+      "title": "Destination finale 5",
+      "year": 2011,
+      "format": "bluray",
+      "list": "collection",
+      "note": "Édition Blu-ray 3D",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/FD5_poster.jpg"
+    },
+    {
+      "id": "ajout-saw-v-2008",
+      "title": "Saw V",
+      "year": 2008,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Saw_V_New_Poster.jpg"
+    },
+    {
+      "id": "ajout-evil-dead-2013",
+      "title": "Evil Dead",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/EvilDead2013Poster.jpg"
+    },
+    {
+      "id": "ajout-28-semaines-plus-tard-2007",
+      "title": "28 semaines plus tard",
+      "year": 2007,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/28_Weeks_Later_poster.jpg"
+    },
+    {
+      "id": "ajout-silent-hill-revelation-2012",
+      "title": "Silent Hill : Revelation",
+      "year": 2012,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Silenthill3Dposter.jpg"
+    },
+    {
+      "id": "ajout-rec-2007",
+      "title": "[REC]",
+      "year": 2007,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4b/Rec_poster.jpg"
+    },
+    {
+      "id": "ajout-rec-2009",
+      "title": "[REC]²",
+      "year": 2009,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/REC2-teaser-poster.jpg"
+    },
+    {
+      "id": "ajout-inception-2010",
+      "title": "Inception",
+      "year": 2010,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg"
+    },
+    {
+      "id": "ajout-overlord-2018",
+      "title": "Overlord",
+      "year": 2018,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e6/Overlord2018Poster.jpg"
+    },
+    {
+      "id": "ajout-get-out-2017",
+      "title": "Get Out",
+      "year": 2017,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png"
+    },
+    {
+      "id": "ajout-shutter-island-2010",
+      "title": "Shutter Island",
+      "year": 2010,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Shutterislandposter.jpg"
+    },
+    {
+      "id": "ajout-blade-runner-2049-2017",
+      "title": "Blade Runner 2049",
+      "year": 2017,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png"
+    },
+    {
+      "id": "ajout-scarface-1983",
+      "title": "Scarface",
+      "year": 1983,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Scarface_-_1983_film.jpg"
+    },
+    {
+      "id": "ajout-first-man-le-premier-homme-sur-la-lune-2018",
+      "title": "First Man : Le Premier Homme sur la Lune",
+      "year": 2018,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a8/First_Man_%28film%29.png"
+    },
+    {
+      "id": "ajout-mad-max-fury-road-2015",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Mad_Max_Fury_Road.jpg"
+    },
+    {
+      "id": "ajout-prisoners-2013",
+      "title": "Prisoners",
+      "year": 2013,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/63/Prisoners2013Poster.jpg"
+    },
+    {
+      "id": "ajout-ghost-rider-2007",
+      "title": "Ghost Rider",
+      "year": 2007,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/GhostRiderBigPoster.jpg"
+    },
+    {
+      "id": "ajout-macbeth-2015",
+      "title": "Macbeth",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/Macbeth_2015_poster.jpg"
+    },
+    {
+      "id": "ajout-12-heures-2012",
+      "title": "12 heures",
+      "year": 2012,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Gone_Poster.jpg"
+    },
+    {
+      "id": "ajout-inside-man-l-homme-de-l-interieur-2006",
+      "title": "Inside Man : L'Homme de l'intérieur",
+      "year": 2006,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Inside_Man_%28film_poster%29.jpg"
+    },
+    {
+      "id": "ajout-contagion-2011",
+      "title": "Contagion",
+      "year": 2011,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Contagion_Poster.jpg"
+    },
+    {
+      "id": "ajout-sous-surveillance-2012",
+      "title": "Sous surveillance",
+      "year": 2012,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/The_Company_You_Keep_poster.jpg"
+    },
+    {
+      "id": "ajout-the-phoenix-incident-2015",
+      "title": "The Phoenix Incident",
+      "year": 2015,
+      "format": "bluray",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/The_Phoenix_Incident_poster.jpg"
     }
   ]
 }

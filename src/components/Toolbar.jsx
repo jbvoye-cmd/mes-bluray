@@ -23,7 +23,7 @@ export default function Toolbar({ query, onQuery, filter, onFilter, sort, onSort
         )}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
         <div className="no-scrollbar -mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-0.5">
           {chips.map((c) => {
             const on = filter === c.id
@@ -44,7 +44,7 @@ export default function Toolbar({ query, onQuery, filter, onFilter, sort, onSort
           })}
         </div>
 
-        <label className="relative shrink-0">
+        <label className="relative shrink-0 self-start sm:self-auto">
           <span className="sr-only">Trier</span>
           <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-500" />
           <select

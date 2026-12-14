@@ -16,7 +16,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
             type="button"
             onClick={() => onTab(id)}
             aria-current={on ? 'page' : undefined}
-            className={`relative flex h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-all duration-300 sm:flex-none sm:px-5 ${
+            className={`relative flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 text-[14px] font-semibold sm:h-11 sm:gap-2 sm:px-5 sm:text-[15px] transition-all duration-300 sm:flex-none ${
               on ? 'bg-ink-700 text-neutral-50 shadow-[0_6px_20px_-8px_rgba(0,0,0,.8)] ring-1 ring-white/10' : 'text-neutral-500 hover:text-neutral-200'
             }`}
           >
@@ -36,7 +36,7 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
       <div className="px-safe mx-auto flex max-w-[1500px] items-center gap-3 py-3 sm:gap-4 lg:px-8">
         <div className="flex shrink-0 items-center gap-2.5">
           <img src="./favicon.svg" alt="" className="size-9 rounded-[10px] ring-1 ring-white/10" />
-          <span className="hidden font-serif text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic md:inline">
+          <span className="hidden font-serif text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic min-[360px]:inline">
             Mes Blu-ray
           </span>
         </div>
