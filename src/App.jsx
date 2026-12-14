@@ -119,6 +119,25 @@ export default function App() {
     }
   }
 
+  async function handleSync() {
+    setBusy(true)
+    notify('Synchronisation…')
+    try {
+      // Met aussi à jour l'app elle-même si une nouvelle version est publiée (rechargement automatique)
+      navigator.serviceWorker?.getRegistration?.().then((r) => r?.update()).catch(() => {})
+      const r = await lib.sync()
+      if (r.busy) notify('Synchronisation déjà en cours…')
+      else if (r.offline) notify('Pas de connexion internet', 'error')
+      else if (r.failed) notify('Synchronisation impossible pour le moment', 'error')
+      else if (r.added.length) notify(`${r.added.length} ${plural(r.added.length, 'film ajouté', 'films ajoutés')}${r.pending ? ` · ${r.pending} affiche(s) en attente` : ''}`)
+      else if (r.posters) notify(`${r.posters} ${plural(r.posters, 'affiche récupérée', 'affiches récupérées')}`)
+      else if (r.pending) notify(`${r.pending} affiche(s) encore indisponible(s), nouvel essai plus tard`, 'error')
+      else notify('Tout est à jour')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function handleImportFile(file) {
     try {
       const entries = await parseBackup(file)
@@ -158,7 +177,7 @@ export default function App() {
         onTab={switchTab}
         counts={counts}
         onAdd={() => setModal({ mode: 'create' })}
-        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} />}
+        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} />}
       />
 
       <InstallHint />

@@ -28,12 +28,13 @@ async function fetchPoster(url) {
  * Renvoie { added: [titres], posters: nombre d'affiches récupérées pour des fiches existantes }.
  */
 export async function applyRemoteAdds(save, existing) {
-  const result = { added: [], posters: 0 }
-  if (running || !navigator.onLine) return result
+  const result = { added: [], posters: 0, pending: 0 }
+  if (running) return { ...result, busy: true }
+  if (!navigator.onLine) return { ...result, offline: true }
   running = true
   try {
     const res = await fetch('./ajouts.json', { cache: 'no-store' })
-    if (!res.ok) return result
+    if (!res.ok) return { ...result, failed: true }
     const data = await res.json()
     const applied = new Set((await getMeta(KEY)) || [])
     const formatIds = new Set(FORMATS.map((f) => f.id))
@@ -49,7 +50,7 @@ export async function applyRemoteAdds(save, existing) {
           if (r) {
             await save({ id: x.id, posterPending: false, ...(r.url ? { imageUrl: r.url } : {}) }, r.blob ?? undefined)
             result.posters++
-          }
+          } else result.pending++
           await wait(250)
         }
         if (!applied.has(x.id)) {
@@ -74,6 +75,7 @@ export async function applyRemoteAdds(save, existing) {
         },
         r?.blob ?? undefined,
       )
+      if (x.posterUrl && !r) result.pending++
       result.added.push(x.title)
       applied.add(x.id)
       await setMeta(KEY, [...applied])
@@ -81,7 +83,7 @@ export async function applyRemoteAdds(save, existing) {
     }
     return result
   } catch {
-    return result
+    return { ...result, failed: true }
   } finally {
     running = false
   }

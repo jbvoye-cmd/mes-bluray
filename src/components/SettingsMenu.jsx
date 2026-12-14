@@ -1,21 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
-import { Settings2, Download, Upload, HardDrive } from 'lucide-react'
+import { Settings2, Download, Upload, HardDrive, RefreshCw } from 'lucide-react'
 
-export default function SettingsMenu({ total, onExport, onImportFile, busy }) {
+export default function SettingsMenu({ total, onExport, onImportFile, onSync, busy }) {
   const [open, setOpen] = useState(false)
-  const [usage, setUsage] = useState(null)
   const ref = useRef(null)
   const fileRef = useRef(null)
 
   useEffect(() => {
     if (!open) return
-    navigator.storage?.estimate?.().then((e) => setUsage(e?.usage ?? null)).catch(() => {})
     const close = (e) => !ref.current?.contains(e.target) && setOpen(false)
     document.addEventListener('pointerdown', close)
     return () => document.removeEventListener('pointerdown', close)
   }, [open])
-
-  const mb = usage != null ? (usage / 1024 / 1024).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) : null
 
   return (
     <div ref={ref} className="relative">
@@ -30,8 +26,19 @@ export default function SettingsMenu({ total, onExport, onImportFile, busy }) {
       </button>
 
       {open && (
-        <div className="animate-pop-in absolute top-[calc(100%+10px)] right-0 z-50 w-80 overflow-hidden rounded-2xl bg-ink-800/95 p-2 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
-          <p className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-[0.14em] text-neutral-500 uppercase">Sauvegarde</p>
+        <div className="animate-pop-in fixed inset-x-3 top-[calc(env(safe-area-inset-top)+4.25rem)] z-50 overflow-hidden rounded-2xl bg-ink-800 p-2 sm:absolute sm:inset-x-auto sm:top-[calc(100%+10px)] sm:right-0 sm:w-80 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
+          <button
+            disabled={busy}
+            onClick={() => { setOpen(false); onSync() }}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-white/5 disabled:opacity-50"
+          >
+            <RefreshCw className="size-5 text-gold-400" />
+            <span>
+              <span className="block text-[15px] font-medium text-neutral-100">Synchroniser maintenant</span>
+              <span className="block text-[12.5px] text-neutral-500">Nouveaux films, affiches et mise à jour de l'app</span>
+            </span>
+          </button>
+          <p className="mt-1 border-t border-white/5 px-3 pt-3 pb-1 text-[11px] font-semibold tracking-[0.14em] text-neutral-500 uppercase">Sauvegarde</p>
           <button
             disabled={busy}
             onClick={() => { setOpen(false); onExport() }}
@@ -68,7 +75,6 @@ export default function SettingsMenu({ total, onExport, onImportFile, busy }) {
           <div className="mt-1 flex items-center gap-2 border-t border-white/5 px-3 pt-3 pb-2 text-[12.5px] text-neutral-500">
             <HardDrive className="size-4" />
             {total} titre{total > 1 ? 's' : ''} stocké{total > 1 ? 's' : ''} sur cet appareil
-            {mb ? ` · ${mb} Mo` : ''}
           </div>
         </div>
       )}

@@ -116,18 +116,21 @@ export function useLibrary() {
   const [remoteAdded, setRemoteAdded] = useState(null)
   const saveRef = useRef(save)
   saveRef.current = save
+  const sync = useCallback(async () => {
+    const existing = new Map((await db.loadAll()).items.map((i) => [i.id, i]))
+    const r = await applyRemoteAdds((d, img) => saveRef.current(d, img), existing)
+    if (r.added.length) setRemoteAdded({ titles: r.added, key: Date.now() })
+    return r
+  }, [])
+
   useEffect(() => {
     if (!ready) return
-    const run = async () => {
-      const existing = new Map((await db.loadAll()).items.map((i) => [i.id, i]))
-      const { added } = await applyRemoteAdds((d, img) => saveRef.current(d, img), existing)
-      if (added.length) setRemoteAdded({ titles: added, key: Date.now() })
-    }
+    const run = () => sync()
     run()
     const onVisible = () => document.visibilityState === 'visible' && run()
     document.addEventListener('visibilitychange', onVisible)
     return () => document.removeEventListener('visibilitychange', onVisible)
-  }, [ready])
+  }, [ready, sync])
 
-  return { items, urls, ready, save, remove, acquire, restore, remoteAdded }
+  return { items, urls, ready, save, remove, acquire, restore, remoteAdded, sync }
 }
