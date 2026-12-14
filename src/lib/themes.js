@@ -289,6 +289,30 @@ export const THEMES = [
     id: 'wwz', name: 'World War Z', tagline: 'La marée humaine s\'empile contre le mur, hélicoptères et projecteurs',
     meta: '#0a0806', preview: { bg: 'linear-gradient(90deg, transparent 62%, #3a3028 62% 67%, #0a0806 67%) 0 100% / 100% 50% no-repeat, radial-gradient(ellipse 40% 30% at 52% 100%, #0d0a08 60%, transparent 62%), linear-gradient(180deg, #2a2420, #6a3a20 70%, #1a1008)', accent: '#ff3a2a', text: '#efe6dc', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
+  {
+    id: 'percy', name: 'Percy Jackson', tagline: 'Mer déchaînée de Poséidon, trident doré, foudre de Zeus',
+    meta: '#040c14', preview: { bg: 'linear-gradient(transparent 62%, #0e3c50 62%, #062030), radial-gradient(circle at 50% 40%, rgba(255,230,150,.45), transparent 25%), linear-gradient(180deg, #1a1a3a, #0a2236)', accent: '#e8c25a', text: '#eef6ff', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'thebatman', name: 'The Batman', tagline: 'Gotham sous la pluie rouge, bat-signal, fumigènes',
+    meta: '#080202', preview: { bg: 'linear-gradient(transparent 60%, #0a0202 60%), radial-gradient(ellipse 22% 10% at 50% 22%, rgba(255,90,70,.7), transparent 70%), linear-gradient(180deg, #3a0606, #120303)', accent: '#e0281e', text: '#f6e6e4', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'drive', name: 'Drive', tagline: 'Los Angeles vue du ciel la nuit, néons roses, scorpion doré',
+    meta: '#06040c', preview: { bg: 'radial-gradient(circle, rgba(255,170,80,.9) 0 1px, transparent 2px) 0 60% / 12px 8px, linear-gradient(180deg, #1a0a2a, #ff4fa0 34%, #2a0c2a 36%, #06040c)', accent: '#ff4fa0', text: '#ffe6f2', font: "'Fraunces Variable', serif", style: 'italic' },
+  },
+  {
+    id: 'dayearth', name: "Le Jour où la Terre s'arrêta", tagline: 'La sphère au-dessus de Central Park, Gort, nuée de nanites',
+    meta: '#04070c', preview: { bg: 'linear-gradient(transparent 72%, #020306 72%), radial-gradient(circle at 50% 38%, #fff 0, #cfe2f6 12%, #7a9ab8 19%, rgba(200,225,255,.3) 21%, transparent 40%), linear-gradient(180deg, #0a1422, #1a2a3e)', accent: '#9cc8ff', text: '#eaf3ff', font: "'Inter Variable', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'jaws', name: 'Les Dents de la mer', tagline: 'Sous la surface · le nageur, et ce qui monte des profondeurs',
+    meta: '#021018', preview: { bg: 'linear-gradient(170deg, transparent 55%, rgba(4,16,24,.9) 56% 62%, transparent 63%), linear-gradient(180deg, #4ab8d0, #0a5a78 30%, #042838 70%, #021018)', accent: '#ff3b2a', text: '#e6fbff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'et', name: 'E.T.', tagline: 'Le vélo devant la pleine lune, forêt, lucioles, retour à la maison',
+    meta: '#030812', preview: { bg: 'linear-gradient(transparent 76%, #01040a 76%), radial-gradient(circle at 60% 38%, #fff8e6 0, #f2e6c8 18%, rgba(200,210,255,.2) 21%, transparent 34%), linear-gradient(180deg, #0a1838, #1a2c5a)', accent: '#ffcf6a', text: '#f2f6ff', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

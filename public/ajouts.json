@@ -744,6 +744,46 @@
       "list": "wishlist",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Aliens_poster.jpg",
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-percy-jackson-2010",
+      "title": "Percy Jackson : Le Voleur de foudre",
+      "year": 2010,
+      "format": "bluray",
+      "genre": "fantastique",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/eb/Percy_Jackson_%26_the_Olympians_The_Lightning_Thief_poster.jpg",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-the-batman-2022",
+      "title": "The Batman",
+      "year": 2022,
+      "format": "bluray",
+      "genre": "superheros",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/The_Batman_%28film%29_poster.jpg",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-drive-2011",
+      "title": "Drive",
+      "year": 2011,
+      "format": "bluray",
+      "genre": "thriller",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/13/Drive2011Poster.jpg",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-jour-terre-arreta-2008",
+      "title": "Le Jour où la Terre s'arrêta",
+      "year": 2008,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c1/The_Day_the_Earth_Stood_Still.jpg",
+      "addedAt": "2026-12-14"
     }
   ],
   "maj": [
