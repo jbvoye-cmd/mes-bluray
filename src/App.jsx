@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Film, Heart, Plus, SearchX } from 'lucide-react'
+import { Film, Heart, Plus, SearchX, Dices, BarChart3, ShieldAlert, X } from 'lucide-react'
 import Header from './components/Header'
 import Toolbar from './components/Toolbar'
 import Shelf from './components/Shelf'
@@ -17,6 +17,13 @@ import { applyTheme, loadThemePrefs, themeById } from './lib/themes'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
+import { useCloud } from './lib/useCloud'
+import { autoDetails } from './lib/filmInfo'
+
+const StatsPanel = lazy(() => import('./components/StatsPanel'))
+const TonightPicker = lazy(() => import('./components/TonightPicker'))
+const CloudPanel = lazy(() => import('./components/CloudPanel'))
+const DAY = 864e5
 
 // Décors animés chargés à part : l'app s'affiche sans attendre le code des 67 thèmes
 const ThemeBackdrop = lazy(() => import('./components/ThemeBackdrop'))
@@ -49,6 +56,11 @@ export default function App() {
   const [animations, setAnimations] = useState(() => loadThemePrefs().animations)
   const [themesOpen, setThemesOpen] = useState(false)
   const [peek, setPeek] = useState(false)
+  const cloud = useCloud(lib)
+  const [panel, setPanel] = useState(null) // 'stats' | 'tonight' | 'cloud'
+  const [filling, setFilling] = useState(null)
+  const [lastBackup, setLastBackup] = useState(() => Number(localStorage.getItem('mb:lastBackup')) || null)
+  const [snooze, setSnooze] = useState(() => Number(localStorage.getItem('mb:backupSnooze')) || 0)
 
   useEffect(() => {
     applyTheme(theme, animations)
@@ -175,7 +187,12 @@ export default function App() {
     try {
       const data = await buildBackup(lib.items)
       const r = await downloadJSON(data, `mes-bluray-sauvegarde-${todayISO()}.json`)
-      if (r !== 'cancelled') notify(`Sauvegarde exportée · ${lib.items.length} titres`)
+      if (r !== 'cancelled') {
+        notify(`Sauvegarde exportée · ${lib.items.length} titres`)
+        const now = Date.now()
+        localStorage.setItem('mb:lastBackup', String(now))
+        setLastBackup(now)
+      }
     } catch {
       notify("L'export a échoué", 'error')
     } finally {
@@ -201,6 +218,28 @@ export default function App() {
     } finally {
       setBusy(false)
     }
+  }
+
+  // Complète réalisateur / durée / acteurs de toutes les fiches qui n'en ont pas
+  async function fillAll() {
+    const todo = lib.items.filter((i) => i.list === 'collection' && !i.director)
+    let ok = 0
+    for (let k = 0; k < todo.length; k++) {
+      const it = todo[k]
+      setFilling(`Fiche ${k + 1}/${todo.length} · ${it.title}`)
+      try {
+        const d = await autoDetails(it.title, it.year)
+        if (d && (d.director || d.runtime || d.cast)) {
+          await lib.save({ id: it.id, director: d.director || '', runtime: it.runtime || d.runtime || null, cast: it.cast || d.cast || '', ...(it.year ? {} : { year: d.year }) })
+          ok++
+        }
+      } catch {
+        if (!navigator.onLine) break
+      }
+      await new Promise((r) => setTimeout(r, 350))
+    }
+    setFilling(null)
+    notify(`${ok} ${plural(ok, 'fiche complétée', 'fiches complétées')}`)
   }
 
   async function handleImportFile(file) {
@@ -241,6 +280,12 @@ export default function App() {
     ? `${n} ${plural(n, 'titre', 'titres')} en wishlist`
     : `${n} Blu-ray dans la collection`
 
+  const lastChange = Number(localStorage.getItem('mb:lastChange')) || 0
+  const needBackup =
+    lib.ready && !cloud.cfg && lib.items.length > 0 && Date.now() > snooze &&
+    (!lastBackup ? true : Date.now() - lastBackup > 7 * DAY && lastChange > lastBackup)
+  const backupDays = lastBackup ? Math.floor((Date.now() - lastBackup) / DAY) : null
+
   return (
     <>
       <Suspense fallback={null}>
@@ -254,12 +299,25 @@ export default function App() {
         onTab={switchTab}
         counts={counts}
         onAdd={() => setModal({ mode: 'create' })}
-        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} onThemes={() => setThemesOpen(true)} themeName={themeById(theme).name} />}
+        settings={<SettingsMenu total={lib.items.length} busy={busy} onExport={handleExport} onImportFile={handleImportFile} onSync={handleSync} onThemes={() => setThemesOpen(true)} themeName={themeById(theme).name} onStats={() => setPanel('stats')} onCloud={() => setPanel('cloud')} cloud={cloud} lastBackup={lastBackup} />}
       />
 
       {!peek && <InstallHint />}
 
       <main className={`px-safe pb-safe mx-auto max-w-[1500px] pt-5 transition-opacity duration-500 sm:pt-7 lg:px-8 ${peek ? "pointer-events-none opacity-0" : ""}`} aria-hidden={peek || undefined}>
+        {needBackup && !peek && (
+          <div className="animate-rise mb-4 flex items-center gap-3 rounded-2xl bg-amber-400/[0.08] p-3 pl-4 ring-1 ring-amber-300/25 sm:mb-5">
+            <ShieldAlert className="size-5 shrink-0 text-amber-300" />
+            <p className="min-w-0 flex-1 text-[13.5px] leading-snug text-neutral-300">
+              {backupDays == null ? 'Aucune sauvegarde de votre collection pour l’instant.' : `Dernière sauvegarde il y a ${backupDays} jours.`}
+              <span className="hidden text-neutral-500 sm:inline"> Ou activez la synchro iPad ↔ iPhone pour ne plus y penser.</span>
+            </p>
+            <button type="button" onClick={handleExport} disabled={busy} className="h-10 shrink-0 rounded-xl bg-amber-300 px-3.5 text-[13.5px] font-semibold text-black disabled:opacity-50">Sauvegarder</button>
+            <button type="button" aria-label="Plus tard" onClick={() => { const t = Date.now() + 3 * DAY; localStorage.setItem('mb:backupSnooze', String(t)); setSnooze(t) }} className="grid size-9 shrink-0 place-items-center rounded-lg text-neutral-500 hover:text-neutral-200">
+              <X className="size-4" />
+            </button>
+          </div>
+        )}
         <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:gap-5">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -273,6 +331,16 @@ export default function App() {
                 )}
               </p>
             </div>
+            {tab === 'collection' && counts.collection > 0 && (
+              <div className="flex shrink-0 items-center gap-2">
+                <button type="button" onClick={() => setPanel('tonight')} className="tonight-btn inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-[13.5px] font-semibold text-gold-200 ring-1 ring-gold-400/35 transition hover:bg-gold-400/10 active:scale-[0.97] sm:h-11 sm:px-4">
+                  <Dices className="size-[18px]" /> Ce soir ?
+                </button>
+                <button type="button" onClick={() => setPanel('stats')} aria-label="Statistiques" className="grid size-10 place-items-center rounded-xl text-neutral-300 ring-1 ring-white/10 transition hover:bg-white/5 sm:size-11">
+                  <BarChart3 className="size-[18px]" />
+                </button>
+              </div>
+            )}
           </div>
           {lib.ready && tab === 'collection' && <Shelf items={tabItems} urls={lib.urls} onOpen={openItem} />}
           {!isSagas && <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} genre={genre} onGenre={setGenre} genreCounts={genreCounts} />}
@@ -371,6 +439,16 @@ export default function App() {
       {themesOpen && (
         <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} onClose={() => setThemesOpen(false)} />
       )}
+
+      <Suspense fallback={null}>
+        {panel === 'stats' && (
+          <StatsPanel items={lib.items} sagas={sagas} filling={filling} onFill={fillAll} onClose={() => setPanel(null)} onOpen={(id) => { setPanel(null); openItem(id) }} />
+        )}
+        {panel === 'tonight' && (
+          <TonightPicker items={lib.items} urls={lib.urls} onClose={() => setPanel(null)} onOpen={(id) => { setPanel(null); openItem(id) }} />
+        )}
+        {panel === 'cloud' && <CloudPanel cloud={cloud} notify={notify} onClose={() => setPanel(null)} />}
+      </Suspense>
 
       {peek && <button type="button" aria-label="Réafficher la collection" onClick={() => setPeek(false)} className="fixed inset-0 z-30 cursor-default" />}
 

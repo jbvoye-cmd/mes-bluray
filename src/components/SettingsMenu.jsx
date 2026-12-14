@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Settings2, Download, Upload, HardDrive, RefreshCw, Palette } from 'lucide-react'
+import { Settings2, Download, Upload, HardDrive, RefreshCw, Palette, BarChart3, Cloud } from 'lucide-react'
 
-export default function SettingsMenu({ total, onExport, onImportFile, onSync, onThemes, themeName, busy }) {
+export default function SettingsMenu({ total, onExport, onImportFile, onSync, onThemes, themeName, busy, onStats, onCloud, cloud, lastBackup }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const fileRef = useRef(null)
@@ -38,6 +38,28 @@ export default function SettingsMenu({ total, onExport, onImportFile, onSync, on
             </span>
           </button>
           <button
+            onClick={() => { setOpen(false); onStats() }}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-white/5"
+          >
+            <BarChart3 className="size-5 text-gold-400" />
+            <span>
+              <span className="block text-[15px] font-medium text-neutral-100">Statistiques</span>
+              <span className="block text-[12.5px] text-neutral-500">Valeur, genres, décennies, prêts…</span>
+            </span>
+          </button>
+          <button
+            onClick={() => { setOpen(false); onCloud() }}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-white/5"
+          >
+            <Cloud className="size-5 text-gold-400" />
+            <span>
+              <span className="block text-[15px] font-medium text-neutral-100">Synchro iPad ↔ iPhone</span>
+              <span className={`block text-[12.5px] ${cloud?.status === 'error' ? 'text-red-400' : 'text-neutral-500'}`}>
+                {!cloud?.cfg ? 'Désactivée · à configurer' : cloud.status === 'syncing' ? 'Synchronisation…' : cloud.status === 'error' ? cloud.error : 'Activée · automatique'}
+              </span>
+            </span>
+          </button>
+          <button
             disabled={busy}
             onClick={() => { setOpen(false); onSync() }}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-white/5 disabled:opacity-50"
@@ -57,7 +79,7 @@ export default function SettingsMenu({ total, onExport, onImportFile, onSync, on
             <Download className="size-5 text-gold-400" />
             <span>
               <span className="block text-[15px] font-medium text-neutral-100">Exporter ma collection (JSON)</span>
-              <span className="block text-[12.5px] text-neutral-500">Collection + wishlist + affiches</span>
+              <span className="block text-[12.5px] text-neutral-500">{lastBackup ? `Dernière : ${new Date(lastBackup).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}` : 'Collection + wishlist + affiches'}</span>
             </span>
           </button>
           <button

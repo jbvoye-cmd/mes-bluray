@@ -40,11 +40,13 @@ export async function applyRemoteAdds(save, existing) {
     const applied = new Set((await getMeta(KEY)) || [])
     const formatIds = new Set(FORMATS.map((f) => f.id))
     const addedNow = new Set()
+    const tombs = (await getMeta('deleted')) ?? {}
 
     for (const x of data?.items ?? []) {
       if (!x?.id || !x.title) continue
       const current = existing.get(x.id)
 
+      if (!current && tombs[x.id]) { applied.add(x.id); continue } // supprimé sur un autre appareil
       if (applied.has(x.id) || current) {
         // Affiche restée en attente : nouvelle tentative
         if (current?.posterPending && !current.hasImage && !current.imageUrl && x.posterUrl) {

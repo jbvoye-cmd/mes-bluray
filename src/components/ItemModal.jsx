@@ -1,10 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { X, ImagePlus, Camera, Link2, Trash2, Check, Loader2, ImageOff, Film, Heart, ArrowRight } from 'lucide-react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { X, ImagePlus, Camera, Link2, Trash2, Check, Loader2, ImageOff, Film, Heart, ArrowRight, Search, Wand2, Star, ScanBarcode, HandHelping } from 'lucide-react'
 import Poster from './Poster'
 import ConfirmDialog from './ConfirmDialog'
 import { FORMATS, GENRES } from '../lib/formats'
 import { todayISO, isValidISODate, formatDateLong } from '../lib/date'
 import { compressFile, importFromUrl } from '../lib/image'
+import { searchFilms, filmDetails, autoDetails, lookupBarcode } from '../lib/filmInfo'
+
+const BarcodeScanner = lazy(() => import('./BarcodeScanner'))
+const parsePrice = (v) => {
+  const n = Number.parseFloat(String(v).replace(',', '.').replace(/[^\d.]/g, ''))
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null
+}
+const priceStr = (n) => (Number.isFinite(n) ? String(n).replace('.', ',') : '')
 
 const field =
   'w-full rounded-xl bg-ink-900 px-4 text-neutral-100 ring-1 ring-white/10 transition placeholder:text-neutral-600 focus:ring-2 focus:ring-gold-400/70 focus:outline-none'
@@ -18,6 +26,20 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
   const [note, setNote] = useState(item?.note ?? '')
   const [genre, setGenre] = useState(item?.genre ?? '')
   const [list, setList] = useState(item?.list ?? defaultList ?? 'collection')
+  const [director, setDirector] = useState(item?.director ?? '')
+  const [runtime, setRuntime] = useState(item?.runtime ? String(item.runtime) : '')
+  const [cast, setCast] = useState(item?.cast ?? '')
+  const [rating, setRating] = useState(item?.rating ?? 0)
+  const [price, setPrice] = useState(priceStr(item?.price))
+  const [place, setPlace] = useState(item?.place ?? '')
+  const [targetPrice, setTargetPrice] = useState(priceStr(item?.targetPrice))
+  const [loanOn, setLoanOn] = useState(!!item?.loan?.to)
+  const [loanTo, setLoanTo] = useState(item?.loan?.to ?? '')
+  const [loanSince, setLoanSince] = useState(item?.loan?.since ?? todayISO())
+  const [ean, setEan] = useState(item?.ean ?? '')
+  const [search, setSearch] = useState(null) // { q, busy, results, error }
+  const [infoBusy, setInfoBusy] = useState(false)
+  const [scanOpen, setScanOpen] = useState(false)
   const [img, setImg] = useState({ kind: 'keep' })
   const [urlOpen, setUrlOpen] = useState(false)
   const [urlValue, setUrlValue] = useState('')
@@ -33,7 +55,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
 
   // Échap pour fermer + blocage du défilement de la page
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && !confirmDelete && onClose()
+    const onKey = (e) => e.key === 'Escape' && !confirmDelete && !scanOpen && onClose()
     window.addEventListener('keydown', onKey)
     const prev = document.documentElement.style.overflow
     document.documentElement.style.overflow = 'hidden'
@@ -41,7 +63,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
       window.removeEventListener('keydown', onKey)
       document.documentElement.style.overflow = prev
     }
-  }, [onClose, confirmDelete])
+  }, [onClose, confirmDelete, scanOpen])
 
   const previewSrc = useMemo(() => {
     if (img.kind === 'blob') return img.preview
@@ -94,6 +116,80 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
     }
   }
 
+  // Remplit les champs encore vides (on n'écrase jamais ce que vous avez saisi)
+  const fillInfo = (d) => {
+    if (!d) return 0
+    let n = 0
+    if (d.director && !director) { setDirector((v) => v || d.director); n++ }
+    if (d.runtime && !runtime) { setRuntime((v) => v || String(d.runtime)); n++ }
+    if (d.cast && !cast) { setCast((v) => v || d.cast); n++ }
+    if (d.year) setYear((v) => v || String(d.year))
+    return n
+  }
+
+  async function runSearch(q) {
+    const query = (q ?? title).trim()
+    if (!query) { setSearch({ q: '', results: null }); return }
+    setSearch({ q: query, busy: true, results: null })
+    try {
+      const results = await searchFilms(query, q ? null : yearNum)
+      setSearch({ q: query, results, error: results.length ? null : 'Aucune affiche trouvée. Essayez le titre original (anglais).' })
+    } catch {
+      setSearch({ q: query, results: null, error: 'Recherche impossible (pas de connexion ?)' })
+    }
+  }
+
+  async function pickResult(r) {
+    setSearch(null)
+    setImgBusy(true)
+    setImgMsg(null)
+    try {
+      const res = await importFromUrl(r.thumb)
+      if (res.blob) setImg({ kind: 'blob', blob: res.blob, preview: URL.createObjectURL(res.blob) })
+      else setImg({ kind: 'url', url: res.url })
+      setImgMsg({ tone: 'ok', text: 'Affiche ajoutée · récupération des infos du film…' })
+    } catch {
+      setImgMsg({ tone: 'error', text: "Cette affiche n'a pas pu être copiée." })
+    } finally {
+      setImgBusy(false)
+    }
+    if (!title.trim()) setTitle(r.title.replace(/\s*\((\d{4} )?film\)$/i, ''))
+    try {
+      fillInfo(await filmDetails(r.qid))
+      setImgMsg({ tone: 'ok', text: 'Affiche et infos du film ajoutées' })
+    } catch { /* infos facultatives */ }
+  }
+
+  async function autoFill() {
+    if (!title.trim()) return
+    setInfoBusy(true)
+    try {
+      const d = await autoDetails(title, yearNum)
+      const n = fillInfo(d)
+      setImgMsg({ tone: d ? 'ok' : 'warn', text: d ? (n ? 'Infos complétées depuis Wikipédia' : 'Rien de nouveau à compléter') : 'Film introuvable sur Wikipédia' })
+    } catch {
+      setImgMsg({ tone: 'error', text: 'Recherche impossible (pas de connexion ?)' })
+    } finally {
+      setInfoBusy(false)
+    }
+  }
+
+  const onCode = useCallback(async (code) => {
+    setScanOpen(false)
+    setEan(code)
+    setImgMsg({ tone: 'ok', text: `Code ${code} · recherche du film…` })
+    try {
+      const r = await lookupBarcode(code)
+      if (!r) throw new Error('inconnu')
+      setTitle(r.title)
+      setFormat(r.format)
+      setImgMsg({ tone: 'ok', text: `Trouvé : ${r.raw}` })
+      runSearch(r.title)
+    } catch {
+      setImgMsg({ tone: 'warn', text: `Code ${code} non reconnu par la base en ligne : tapez le titre puis « Chercher ».` })
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   async function submit(e) {
     e?.preventDefault()
     if (!canSave) return
@@ -107,6 +203,15 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
       note: note.trim(),
       genre,
       list,
+      director: director.trim(),
+      runtime: runtime ? Number.parseInt(runtime, 10) || null : null,
+      cast: cast.trim(),
+      rating,
+      price: parsePrice(price),
+      place: place.trim(),
+      targetPrice: list === 'wishlist' ? parsePrice(targetPrice) : null,
+      loan: list === 'collection' && loanOn && loanTo.trim() ? { to: loanTo.trim(), since: isValidISODate(loanSince) ? loanSince : todayISO() } : null,
+      ean,
     }
     let image
     if (img.kind === 'blob') image = img.blob
@@ -138,6 +243,11 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
             {isEdit ? 'Fiche du Blu-ray' : 'Ajouter un Blu-ray'}
           </h2>
           <div className="ml-auto flex items-center gap-2">
+            {!isEdit && (
+              <button type="button" onClick={() => setScanOpen(true)} aria-label="Scanner un code-barres" title="Scanner le code-barres" className="grid size-10 place-items-center rounded-xl text-gold-300 ring-1 ring-gold-400/30 hover:bg-gold-400/10">
+                <ScanBarcode className="size-5" />
+              </button>
+            )}
             {!isEdit && (
               <div className="flex rounded-xl bg-ink-950 p-1 ring-1 ring-white/10">
                 {[
@@ -179,11 +289,43 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
               )}
             </div>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-4 gap-2">
+              <ImgButton icon={Search} label="Chercher" onClick={() => (search ? setSearch(null) : runSearch())} active={!!search} disabled={imgBusy} />
               <ImgButton icon={ImagePlus} label="Galerie" onClick={() => galleryRef.current?.click()} disabled={imgBusy} />
               <ImgButton icon={Camera} label="Photo" onClick={() => cameraRef.current?.click()} disabled={imgBusy} />
               <ImgButton icon={Link2} label="URL" onClick={() => setUrlOpen((o) => !o)} active={urlOpen} disabled={imgBusy} />
             </div>
+
+            {search && (
+              <div className="animate-rise flex flex-col gap-2.5 rounded-2xl bg-ink-900/80 p-2.5 ring-1 ring-white/10">
+                <div className="flex gap-2">
+                  <input
+                    value={search.q}
+                    onChange={(e) => setSearch((s0) => ({ ...s0, q: e.target.value }))}
+                    placeholder="Titre du film…"
+                    enterKeyHint="search"
+                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); runSearch(search.q) } }}
+                    className={`${field} h-10 min-w-0 flex-1 text-[14.5px]`}
+                  />
+                  <button type="button" onClick={() => runSearch(search.q)} aria-label="Rechercher" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-neutral-100">
+                    {search.busy ? <Loader2 className="size-4 animate-spin" /> : <Search className="size-4" />}
+                  </button>
+                </div>
+                {search.error && <p className="px-1 text-[12.5px] text-amber-300/90">{search.error}</p>}
+                {search.results?.length > 0 && (
+                  <div className="grid grid-cols-3 gap-2">
+                    {search.results.map((r) => (
+                      <button key={r.qid} type="button" onClick={() => pickResult(r)} className="group text-left" title={r.desc}>
+                        <span className="block aspect-[2/3] overflow-hidden rounded-lg bg-ink-800 ring-1 ring-white/10 transition group-hover:ring-gold-400/70 group-active:scale-95">
+                          <img src={r.thumb} alt="" loading="lazy" className="size-full object-cover" />
+                        </span>
+                        <span className="mt-1 line-clamp-2 block text-[11px] leading-tight text-neutral-400">{r.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             <input ref={galleryRef} type="file" accept="image/*" className="hidden" onChange={handleFile} />
             <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFile} />
 
@@ -289,20 +431,97 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
               </select>
             </Field>
 
+            <div className="rounded-2xl bg-white/[0.025] p-4 ring-1 ring-white/8">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="text-[12px] font-semibold tracking-[0.12em] text-neutral-500 uppercase">Infos du film</span>
+                <button type="button" onClick={autoFill} disabled={!title.trim() || infoBusy} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-semibold text-gold-300 ring-1 ring-gold-400/30 hover:bg-gold-400/10 disabled:opacity-40">
+                  {infoBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Wand2 className="size-3.5" />} Remplir auto
+                </button>
+              </div>
+              <div className="grid grid-cols-[minmax(0,1fr)_6.5rem] gap-3">
+                <Field label="Réalisateur">
+                  <input value={director} onChange={(e) => setDirector(e.target.value)} maxLength={120} className={`${field} h-11`} />
+                </Field>
+                <Field label="Durée (min)">
+                  <input value={runtime} onChange={(e) => setRuntime(e.target.value.replace(/\D/g, '').slice(0, 3))} inputMode="numeric" placeholder="120" className={`${field} h-11 tabular-nums`} />
+                </Field>
+              </div>
+              <div className="mt-3">
+                <Field label="Acteurs">
+                  <input value={cast} onChange={(e) => setCast(e.target.value)} maxLength={300} placeholder="Ex. Russell Crowe, Joaquin Phoenix" className={`${field} h-11`} />
+                </Field>
+              </div>
+              {!wish && (
+                <div className="mt-3" role="group" aria-label="Ma note">
+                  <span className="mb-1.5 block text-[12px] font-semibold tracking-[0.12em] text-neutral-500 uppercase">Ma note</span>
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button key={n} type="button" onClick={() => setRating(rating === n ? 0 : n)} aria-label={`${n} étoile${n > 1 ? 's' : ''}`} aria-pressed={rating >= n} className="grid size-10 place-items-center rounded-lg transition active:scale-90">
+                        <Star className={`size-7 transition ${rating >= n ? 'fill-gold-400 text-gold-400 drop-shadow-[0_0_8px_var(--accent-glow)]' : 'text-neutral-600'}`} strokeWidth={1.6} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-2xl bg-white/[0.025] p-4 ring-1 ring-white/8">
+              <span className="mb-3 block text-[12px] font-semibold tracking-[0.12em] text-neutral-500 uppercase">{wish ? 'Où l’acheter' : 'Achat'}</span>
+              <div className={`grid gap-3 ${wish ? 'grid-cols-[5.5rem_minmax(0,1fr)_5.5rem]' : 'grid-cols-[6.5rem_minmax(0,1fr)]'}`}>
+                <Field label={wish ? 'Prix vu' : 'Prix payé'}>
+                  <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^\d.,]/g, '').slice(0, 8))} inputMode="decimal" placeholder="€" className={`${field} h-11 tabular-nums`} />
+                </Field>
+                <Field label={wish ? 'Magasin' : 'Acheté chez'}>
+                  <input value={place} onChange={(e) => setPlace(e.target.value)} maxLength={80} placeholder={wish ? 'Ex. Fnac, Amazon' : 'Ex. Fnac, Leclerc'} className={`${field} h-11`} />
+                </Field>
+                {wish && (
+                  <Field label="Prix cible">
+                    <input value={targetPrice} onChange={(e) => setTargetPrice(e.target.value.replace(/[^\d.,]/g, '').slice(0, 8))} inputMode="decimal" placeholder="€" className={`${field} h-11 tabular-nums`} />
+                  </Field>
+                )}
+              </div>
+              {wish && parsePrice(price) != null && parsePrice(targetPrice) != null && (
+                <p className={`mt-2 text-[12.5px] ${parsePrice(price) <= parsePrice(targetPrice) ? 'text-emerald-400' : 'text-neutral-500'}`}>
+                  {parsePrice(price) <= parsePrice(targetPrice) ? '✓ Prix cible atteint : c’est le moment !' : `Encore ${priceStr(Math.round((parsePrice(price) - parsePrice(targetPrice)) * 100) / 100)} € au-dessus du prix cible`}
+                </p>
+              )}
+            </div>
+
+            {!wish && (
+              <div className="rounded-2xl bg-white/[0.025] p-4 ring-1 ring-white/8">
+                <label className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2 text-[14.5px] font-medium text-neutral-200">
+                    <HandHelping className="size-[18px] text-gold-400" /> Prêté à quelqu'un
+                  </span>
+                  <input type="checkbox" checked={loanOn} onChange={(e) => setLoanOn(e.target.checked)} className="toggle" />
+                </label>
+                {loanOn && (
+                  <div className="animate-rise mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,9.5rem)] gap-3">
+                    <Field label="À qui ?">
+                      <input value={loanTo} onChange={(e) => setLoanTo(e.target.value)} maxLength={60} placeholder="Prénom" className={`${field} h-11`} />
+                    </Field>
+                    <Field label="Depuis le">
+                      <input type="date" value={loanSince} onChange={(e) => setLoanSince(e.target.value)} className={`${field} h-11 appearance-none`} />
+                    </Field>
+                  </div>
+                )}
+              </div>
+            )}
+
             <Field label="Note personnelle" hint={`${note.length}/500`}>
               <textarea
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 maxLength={500}
                 rows={3}
-                placeholder={wish ? 'Ex. prix cible 25 €, édition souhaitée…' : 'Ex. édition spéciale, acheté chez…, prix payé…'}
+                placeholder={wish ? 'Ex. édition souhaitée…' : 'Ex. édition spéciale, bonus…'}
                 className={`${field} resize-none py-3 leading-relaxed`}
               />
             </Field>
 
             {isEdit && (
               <p className="text-[12.5px] text-neutral-500">
-                {item.list === 'wishlist' ? 'Dans la wishlist' : 'Dans la collection'} depuis le {formatDateLong(item.addedAt)}
+                {item.list === 'wishlist' ? 'Dans la wishlist' : 'Dans la collection'} depuis le {formatDateLong(item.addedAt)}{ean ? ` · EAN ${ean}` : ''}
               </p>
             )}
           </div>
@@ -331,6 +550,14 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
           </div>
         </div>
       </form>
+
+      {scanOpen && (
+        <div onClick={(e) => e.stopPropagation()}>
+        <Suspense fallback={<div className="fixed inset-0 z-[90] grid place-items-center bg-black"><Loader2 className="size-8 animate-spin text-gold-400" /></div>}>
+          <BarcodeScanner onCode={onCode} onClose={() => setScanOpen(false)} />
+        </Suspense>
+        </div>
+      )}
 
       <ConfirmDialog
         open={confirmDelete}

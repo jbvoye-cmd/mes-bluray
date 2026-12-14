@@ -85,9 +85,30 @@ export async function parseBackup(file) {
           list: r.list === 'wishlist' ? 'wishlist' : 'collection',
           imageUrl: typeof r.imageUrl === 'string' && /^https?:/i.test(r.imageUrl) ? r.imageUrl : null,
           hasImage: !!image,
+          imageRev: image ? Date.now() : 0,
+          ...extraFields(r),
           createdAt: Number.isFinite(r.createdAt) ? r.createdAt : Date.now() - i,
           updatedAt: Date.now(),
         },
       }
     })
+}
+
+const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '')
+const num = (v) => (Number.isFinite(v) && v >= 0 ? v : null)
+
+/** Champs ajoutés plus tard (fiche technique, achat, prêt) */
+function extraFields(r) {
+  const out = {
+    director: str(r.director, 120),
+    cast: str(r.cast, 300),
+    runtime: Number.isInteger(r.runtime) && r.runtime > 0 && r.runtime < 1000 ? r.runtime : null,
+    rating: Number.isInteger(r.rating) && r.rating >= 0 && r.rating <= 5 ? r.rating : 0,
+    price: num(r.price),
+    place: str(r.place, 80),
+    targetPrice: num(r.targetPrice),
+    ean: /^\d{8,14}$/.test(r.ean || '') ? r.ean : '',
+    loan: r.loan && typeof r.loan.to === 'string' && r.loan.to.trim() ? { to: str(r.loan.to, 60), since: isValidISODate(r.loan.since) ? r.loan.since : todayISO() } : null,
+  }
+  return out
 }

@@ -18,6 +18,12 @@ export function useLibrary() {
   const [urls, setUrls] = useState({})
   const [ready, setReady] = useState(false)
   const urlsRef = useRef({})
+  // Compteur de modifications locales (déclenche la synchro cloud + le rappel de sauvegarde)
+  const [changes, setChanges] = useState(0)
+  const touched = useCallback(() => {
+    localStorage.setItem('mb:lastChange', String(Date.now()))
+    setChanges((c) => c + 1)
+  }, [])
 
   const setUrl = useCallback((id, blob) => {
     const prev = urlsRef.current[id]
@@ -54,7 +60,7 @@ export function useLibrary() {
   }, [hydrate])
 
   /** image : Blob = nouvelle image ; null = retirer ; undefined = ne pas toucher */
-  const save = useCallback(async (data, image) => {
+  const save = useCallback(async (data, image, opts) => {
     // Fiche en mémoire, sinon relue en base (évite d'écraser une fiche lors d'une synchro en cours)
     const existing = data.id ? (items.find((i) => i.id === data.id) ?? (await db.getItem(data.id))) : null
     const now = Date.now()
@@ -62,38 +68,49 @@ export function useLibrary() {
       ...(existing ?? { id: db.newId(), createdAt: now, hasImage: false, imageUrl: null }),
       ...data,
       id: existing?.id ?? data.id ?? db.newId(),
-      updatedAt: now,
+      // Ajouts « à distance » : horodatage neutre, pour ne jamais écraser une modification faite sur un autre appareil
+      updatedAt: opts?.keepTime ? existing?.updatedAt ?? 1 : now,
     }
-    if (image instanceof Blob) { item.hasImage = true; item.imageUrl = null; item.posterPending = false }
-    if (image === null) { item.hasImage = false; item.posterPending = false }
+    if (image instanceof Blob) { item.hasImage = true; item.imageUrl = null; item.posterPending = false; item.imageRev = now }
+    if (image === null) { item.hasImage = false; item.posterPending = false; item.imageRev = 0 }
     await db.saveItem(item, image)
+    touched()
     if (image !== undefined) setUrl(item.id, image)
     setItems((list) =>
       list.some((i) => i.id === item.id) ? list.map((i) => (i.id === item.id ? item : i)) : [...list, item],
     )
     return item
-  }, [items, setUrl])
+  }, [items, setUrl, touched])
 
   const remove = useCallback(async (id) => {
     await db.deleteItem(id)
+    await db.setMeta('deleted', { ...((await db.getMeta('deleted')) ?? {}), [id]: Date.now() })
+    touched()
     setUrl(id, null)
     setItems((list) => list.filter((i) => i.id !== id))
-  }, [setUrl])
+  }, [setUrl, touched])
 
   const acquire = useCallback(async (id) => {
     const it = items.find((i) => i.id === id)
     if (!it) return null
     const item = { ...it, list: 'collection', addedAt: todayISO(), updatedAt: Date.now() }
     await db.saveItem(item)
+    touched()
     setItems((list) => list.map((i) => (i.id === id ? item : i)))
     return item
-  }, [items])
+  }, [items, touched])
 
   const restore = useCallback(async (entries) => {
+    // Les titres absents de la sauvegarde sont aussi supprimés sur les autres appareils
+    const keep = new Set(entries.map((e) => e.item.id))
+    const tomb = { ...((await db.getMeta('deleted')) ?? {}) }
+    for (const it of (await db.loadAll()).items) if (!keep.has(it.id)) tomb[it.id] = Date.now()
     await db.replaceAll(entries)
+    await db.setMeta('deleted', tomb)
     await db.setMeta('seeded', true)
     await hydrate()
-  }, [hydrate])
+    touched()
+  }, [hydrate, touched])
 
   // Films ajoutés à distance (public/ajouts.json), une fois la bibliothèque chargée
   const [remoteAdded, setRemoteAdded] = useState(null)
@@ -101,7 +118,7 @@ export function useLibrary() {
   saveRef.current = save
   const sync = useCallback(async () => {
     const existing = new Map((await db.loadAll()).items.map((i) => [i.id, i]))
-    const r = await applyRemoteAdds((d, img) => saveRef.current(d, img), existing)
+    const r = await applyRemoteAdds((d, img) => saveRef.current(d, img, { keepTime: true }), existing)
     if (r.added.length) setRemoteAdded({ titles: r.added, key: Date.now() })
     return r
   }, [])
@@ -115,5 +132,5 @@ export function useLibrary() {
     return () => document.removeEventListener('visibilitychange', onVisible)
   }, [ready, sync])
 
-  return { items, urls, ready, save, remove, acquire, restore, remoteAdded, sync }
+  return { items, urls, ready, save, remove, acquire, restore, remoteAdded, sync, hydrate, changes }
 }

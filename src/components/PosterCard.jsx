@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { CalendarDays, Check } from 'lucide-react'
+import { CalendarDays, Check, HandHelping } from 'lucide-react'
 import Poster from './Poster'
 import FormatBadge from './FormatBadge'
 import { formatDate } from '../lib/date'
@@ -25,6 +25,12 @@ function PosterCard({ item, src, index, onOpen, onAcquire }) {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/[0.06]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
         <FormatBadge format={item.format} className="absolute top-1.5 left-1.5 sm:top-2 sm:left-2" />
+        {item.loan?.to && (
+          <span className="loan-badge absolute top-1.5 right-1.5 inline-flex max-w-[70%] items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-bold sm:top-2 sm:right-2 sm:px-2 sm:text-[10.5px]" title={`Prêté à ${item.loan.to}`}>
+            <HandHelping className="size-3 shrink-0" strokeWidth={2.4} />
+            <span className="truncate">{item.loan.to}</span>
+          </span>
+        )}
         <span className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 text-[9px] font-medium text-white/75 sm:bottom-2 sm:left-2 sm:text-[10.5px]">
           <CalendarDays className="hidden size-3 sm:block" strokeWidth={2} />
           {formatDate(item.addedAt)}
@@ -34,7 +40,11 @@ function PosterCard({ item, src, index, onOpen, onAcquire }) {
 
       <div className="mt-1.5 px-0.5 sm:mt-2.5">
         <h3 className="truncate text-[12px] leading-tight font-semibold text-neutral-100 sm:text-[14px]">{item.title}</h3>
-        <p className="mt-0.5 text-[11px] text-neutral-500 tabular-nums sm:text-[12.5px]">{item.year || '—'}</p>
+        <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-neutral-500 tabular-nums sm:text-[12.5px]">
+          {item.year || '—'}
+          {item.rating > 0 && <span className="text-gold-400/90" aria-label={`${item.rating} sur 5`}>{'★'.repeat(item.rating)}</span>}
+          {wish && Number.isFinite(item.price) && Number.isFinite(item.targetPrice) && item.price <= item.targetPrice && <span className="font-semibold text-emerald-400">prix cible ✓</span>}
+        </p>
       </div>
 
       {wish && (
