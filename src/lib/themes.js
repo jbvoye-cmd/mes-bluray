@@ -265,6 +265,30 @@ export const THEMES = [
     id: 'creed', name: 'Creed', tagline: 'Ring sous les projecteurs, flashs des photographes',
     meta: '#050505', preview: { bg: 'linear-gradient(transparent 62%, #d42a2a 62% 63%, transparent 63% 72%, #d42a2a 72% 73%, transparent 73%), linear-gradient(180deg, rgba(255,255,255,.25), transparent 70%) 50% 0 / 40% 100% no-repeat, #050505', accent: '#d42a2a', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'normal' },
   },
+  {
+    id: 'massacre', name: 'Massacre à la tronçonneuse', tagline: 'Texas, 1974 · soleil de plomb, éolienne, danse à la tronçonneuse',
+    meta: '#140802', preview: { bg: 'linear-gradient(transparent 74%, #140802 74%), radial-gradient(circle at 34% 70%, #fff0b0 0, #ff9a2a 14%, transparent 30%), linear-gradient(180deg, #e8a038, #c85a14 55%, #5a1e06)', accent: '#ffb02a', text: '#fff1d6', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'interstellar', name: 'Interstellar', tagline: 'Gargantua · disque d\'accrétion courbé par la gravité, l\'Endurance en orbite',
+    meta: '#020203', preview: { bg: 'radial-gradient(circle at 50% 45%, #000 0 13%, #fff3dc 14%, transparent 18%), radial-gradient(ellipse 60% 5% at 50% 46%, #ffd9a0, transparent 70%), radial-gradient(circle at 50% 45%, rgba(255,170,90,.35), transparent 45%), #020203', accent: '#ffc98a', text: '#f4efe6', font: "'Inter Variable', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'topgun', name: 'Top Gun', tagline: 'Danger zone · porte-avions au couchant, F-14 en postcombustion, catapultes',
+    meta: '#1a0a02', preview: { bg: 'linear-gradient(transparent 70%, #120602 70%), radial-gradient(circle at 62% 58%, #fff3c8 0, #ffb040 10%, transparent 34%), linear-gradient(180deg, #f2a446, #d8641a 50%, #5a2008)', accent: '#ff9a1f', text: '#fff2de', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'goodfellas', name: 'Les Affranchis', tagline: 'Copacabana · néons, nappe à carreaux, chianti, fumée de cigarette',
+    meta: '#0c0303', preview: { bg: 'repeating-conic-gradient(#b81a1a 0 25%, #f2e8dc 0 50%) 0 75% / 22px 22px, radial-gradient(circle at 50% 22%, rgba(255,80,60,.55), transparent 40%), linear-gradient(180deg, #2a0606, #0c0303)', accent: '#e8b04a', text: '#fbe9d0', font: "'Fraunces Variable', serif", style: 'italic' },
+  },
+  {
+    id: 'legend', name: 'Je suis une légende', tagline: 'Manhattan déserte · herbes folles, cerfs, et la nuit qui tombe…',
+    meta: '#1c1408', preview: { bg: 'linear-gradient(transparent 72%, #2a2410 72%), linear-gradient(0deg, transparent 28%, #120c06 28% 60%, transparent 60%) 0 0 / 18% 100%, radial-gradient(circle at 30% 30%, #fff4d8 0, #ffcf80 10%, transparent 40%), linear-gradient(180deg, #e8c482, #ffecbe)', accent: '#e8b850', text: '#fff6e0', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'wwz', name: 'World War Z', tagline: 'La marée humaine s\'empile contre le mur, hélicoptères et projecteurs',
+    meta: '#0a0806', preview: { bg: 'linear-gradient(90deg, transparent 62%, #3a3028 62% 67%, #0a0806 67%) 0 100% / 100% 50% no-repeat, radial-gradient(ellipse 40% 30% at 52% 100%, #0d0a08 60%, transparent 62%), linear-gradient(180deg, #2a2420, #6a3a20 70%, #1a1008)', accent: '#ff3a2a', text: '#efe6dc', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]
