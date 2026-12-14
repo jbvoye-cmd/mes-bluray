@@ -1,33 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as db from './db'
-import { todayISO, daysAgoISO } from './date'
+import { todayISO } from './date'
 import { applyRemoteAdds } from './remoteAdds'
 
-const SAMPLES = () => [
-  {
-    title: 'Les Ombres de Minuit', year: 2019, format: 'uhd', list: 'collection', addedAt: daysAgoISO(3),
-    note: 'Exemple fictif — édition 4K avec livret de 40 pages. Supprimez-moi quand vous voulez.',
-  },
-  {
-    title: 'Horizon Écarlate', year: 2022, format: 'steelbook', list: 'collection', addedAt: daysAgoISO(21),
-    note: 'Exemple fictif — SteelBook numéroté, acheté à la Fnac.',
-  },
-  {
-    title: 'Le Dernier Projectionniste', year: 1987, format: 'collector', list: 'wishlist', addedAt: daysAgoISO(8),
-    note: 'Exemple fictif — coffret restauré 4K. Prix cible : 35 €.',
-  },
-]
-
-async function seedOnce() {
-  if (await db.getMeta('seeded')) return
+// Anciennes fiches d'exemple (fictives) : supprimées une fois pour toutes
+async function cleanSamples() {
+  if (await db.getMeta('exemples-supprimes')) return
   const { items } = await db.loadAll()
-  if (items.length === 0) {
-    const now = Date.now()
-    for (const [i, s] of SAMPLES().entries()) {
-      await db.saveItem({ id: db.newId(), imageUrl: null, hasImage: false, createdAt: now - i, updatedAt: now, ...s })
-    }
-  }
+  for (const it of items) if (String(it.note || '').startsWith('Exemple fictif')) await db.deleteItem(it.id)
   await db.setMeta('seeded', true)
+  await db.setMeta('exemples-supprimes', true)
 }
 
 /** État de la bibliothèque + URLs objets des affiches, synchronisés avec IndexedDB. */
@@ -62,7 +44,7 @@ export function useLibrary() {
     ;(async () => {
       try {
         navigator.storage?.persist?.() // demande à iPadOS de ne jamais purger les données
-        await seedOnce()
+        await cleanSamples()
         if (alive) await hydrate()
       } finally {
         if (alive) setReady(true)

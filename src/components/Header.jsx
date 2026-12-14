@@ -1,14 +1,15 @@
-import { Plus, Film, Heart } from 'lucide-react'
+import { Plus, Film, Heart, Layers } from 'lucide-react'
 
 const TABS = [
-  { id: 'collection', label: 'Ma Collection', icon: Film },
-  { id: 'wishlist', label: 'Ma Wishlist', icon: Heart },
+  { id: 'collection', label: 'Ma Collection', short: 'Collection', icon: Film },
+  { id: 'wishlist', label: 'Ma Wishlist', short: 'Wishlist', icon: Heart },
+  { id: 'sagas', label: 'Sagas', short: 'Sagas', icon: Layers },
 ]
 
 export default function Header({ tab, onTab, counts, onAdd, settings }) {
   const tabs = (
     <nav className="flex rounded-2xl bg-ink-900/80 p-1 ring-1 ring-white/8" aria-label="Sections">
-      {TABS.map(({ id, label, icon: Icon }) => {
+      {TABS.map(({ id, label, short, icon: Icon }) => {
         const on = tab === id
         return (
           <button
@@ -16,12 +17,13 @@ export default function Header({ tab, onTab, counts, onAdd, settings }) {
             type="button"
             onClick={() => onTab(id)}
             aria-current={on ? 'page' : undefined}
-            className={`relative flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-2 text-[14px] font-semibold sm:h-11 sm:gap-2 sm:px-5 sm:text-[15px] transition-all duration-300 sm:flex-none ${
+            className={`relative flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-1.5 text-[13.5px] font-semibold sm:h-11 sm:gap-2 sm:px-4 lg:px-5 sm:text-[15px] transition-all duration-300 sm:flex-none ${
               on ? 'bg-ink-700 text-neutral-50 shadow-[0_6px_20px_-8px_rgba(0,0,0,.8)] ring-1 ring-white/10' : 'text-neutral-500 hover:text-neutral-200'
             }`}
           >
-            <Icon className={`size-[17px] ${on ? 'text-gold-400' : ''}`} fill={on && id === 'wishlist' ? 'currentColor' : 'none'} />
-            {label}
+            <Icon className={`size-[17px] max-[380px]:hidden ${on ? 'text-gold-400' : ''}`} fill={on && id === 'wishlist' ? 'currentColor' : 'none'} />
+            <span className="lg:hidden">{short}</span>
+            <span className="hidden lg:inline">{label}</span>
             <span className={`min-w-6 rounded-full px-1.5 py-px text-[11.5px] tabular-nums ${on ? 'bg-gold-400/15 text-gold-300' : 'bg-white/5 text-neutral-500'}`}>
               {counts[id]}
             </span>

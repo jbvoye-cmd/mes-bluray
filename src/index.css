@@ -1065,3 +1065,32 @@
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.5); }
 @media (min-width: 640px) { .coffret-fx span { font-size: 10px; line-height: 19px; width: 110px; right: -28px; top: 13px; } }
 @media (prefers-reduced-motion: reduce) { .steel-fx::after, .spine-steelbook::after { animation: none; display: none; } }
+
+/* ===== Sagas ===== */
+.saga-card::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 3px;
+  background: linear-gradient(var(--saga), color-mix(in oklab, var(--saga) 30%, transparent));
+}
+.saga-card::after {
+  content: ''; position: absolute; top: -40%; right: -10%; width: 50%; height: 120%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--saga) 18%, transparent), transparent);
+}
+.saga-bar { background: linear-gradient(90deg, color-mix(in oklab, var(--saga) 70%, #fff 0%), color-mix(in oklab, var(--saga) 60%, #fff 40%)); box-shadow: 0 0 12px color-mix(in oklab, var(--saga) 60%, transparent); }
+.saga-badge { background: var(--saga); box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.4); }
+.saga-row { scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative; z-index: 1; }
+.saga-row::-webkit-scrollbar { display: none; }
+.saga-film { color: rgb(229 229 229); transition: transform 0.2s; }
+.saga-film:active { transform: scale(0.96); }
+.saga-owned .saga-poster { box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.9), 0 0 0 1px rgb(255 255 255 / 0.12); }
+.saga-wish .saga-poster img { filter: grayscale(0.55) brightness(0.8); }
+.saga-wish .saga-poster { box-shadow: 0 0 0 1.5px rgb(244 63 94 / 0.55); }
+.saga-wish { color: rgb(212 212 212); }
+.saga-missing .saga-poster img, .saga-missing .saga-poster > div { filter: grayscale(1) brightness(0.55) contrast(0.9); opacity: 0.45; transition: opacity 0.25s, filter 0.25s; }
+.saga-missing .saga-poster { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.saga-missing { color: rgb(115 115 115); }
+.saga-missing .saga-plus { opacity: 0; transition: opacity 0.2s; }
+@media (hover: hover) {
+  .saga-missing:hover .saga-poster img { opacity: 0.75; filter: grayscale(0.6) brightness(0.8); }
+  .saga-missing:hover .saga-plus { opacity: 1; }
+  .saga-film:hover { transform: translateY(-3px); }
+}

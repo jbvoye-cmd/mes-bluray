@@ -704,6 +704,46 @@
       "genre": "sf",
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Terminator_Genisys.JPG"
+    },
+    {
+      "id": "ajout-28-jours-plus-tard-2002",
+      "title": "28 jours plus tard",
+      "year": 2002,
+      "format": "bluray",
+      "genre": "horreur",
+      "list": "wishlist",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/28_days_later.jpg",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-gladiator-2000",
+      "title": "Gladiator",
+      "year": 2000,
+      "format": "bluray",
+      "genre": "action",
+      "list": "wishlist",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Gladiator_%282000_film_poster%29.png",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-seven-1995",
+      "title": "Seven",
+      "year": 1995,
+      "format": "bluray",
+      "genre": "thriller",
+      "list": "wishlist",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Seven_%28movie%29_poster.jpg",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-aliens-le-retour-1986",
+      "title": "Aliens, le retour",
+      "year": 1986,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "wishlist",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fb/Aliens_poster.jpg",
+      "addedAt": "2026-12-14"
     }
   ],
   "maj": [

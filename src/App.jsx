@@ -3,6 +3,8 @@ import { Film, Heart, Plus, SearchX } from 'lucide-react'
 import Header from './components/Header'
 import Toolbar from './components/Toolbar'
 import Shelf from './components/Shelf'
+import SagasView, { useSagas } from './components/SagasView'
+import { importFromUrl } from './lib/image'
 import { GENRES, genreLabel } from './lib/formats'
 import PosterCard from './components/PosterCard'
 import ItemModal from './components/ItemModal'
@@ -64,11 +66,14 @@ export default function App() {
     notify(n === 1 ? `« ${r.titles[0]} » ajouté à votre bibliothèque` : n <= 4 ? `${n} films ajoutés : ${r.titles.join(', ')}` : `${n} films ajoutés à votre collection`)
   }, [lib.remoteAdded, notify])
 
+  const sagas = useSagas(lib.items)
+  const [wishFilm, setWishFilm] = useState(null)
+
   const counts = useMemo(() => {
-    const c = { collection: 0, wishlist: 0 }
+    const c = { collection: 0, wishlist: 0, sagas: sagas.length }
     for (const i of lib.items) c[i.list] = (c[i.list] ?? 0) + 1
     return c
-  }, [lib.items])
+  }, [lib.items, sagas])
 
   const cmp = useMemo(() => {
     const byDate = (a, b) => a.addedAt.localeCompare(b.addedAt) || a.createdAt - b.createdAt
@@ -129,12 +134,29 @@ export default function App() {
       const created = modal?.mode === 'create'
       setModal(null)
       if (created) {
-        if (saved.list !== tab) setTab(saved.list)
+        if (saved.list !== tab && tab !== 'sagas') setTab(saved.list)
         notify(`« ${saved.title} » ajouté à ${saved.list === 'wishlist' ? 'votre wishlist' : 'votre collection'}`)
       } else notify('Modifications enregistrées')
     } catch (e) {
       notify(e?.name === 'QuotaExceededError' ? "Stockage de l'iPad plein" : "Échec de l'enregistrement", 'error')
       throw e
+    }
+  }
+
+  async function addFilmToWish() {
+    const { film, saga } = wishFilm
+    setWishFilm(null)
+    // Genre le plus fréquent parmi les films possédés de la saga
+    const freq = {}
+    for (const f of saga.films) if (f.item?.genre) freq[f.item.genre] = (freq[f.item.genre] || 0) + 1
+    const genre = Object.entries(freq).sort((a, b) => b[1] - a[1])[0]?.[0] ?? ''
+    let img
+    try { if (film.p) img = await importFromUrl(film.p) } catch { /* sans affiche */ }
+    try {
+      await lib.save({ title: film.t, year: film.y, format: 'bluray', genre, list: 'wishlist', addedAt: todayISO(), note: '', imageUrl: img?.url ?? null }, img?.blob ?? undefined)
+      notify(`« ${film.t} » ajouté à votre wishlist`)
+    } catch {
+      notify("Échec de l'enregistrement", 'error')
     }
   }
 
@@ -207,7 +229,12 @@ export default function App() {
   const editing = modal?.mode === 'edit' ? lib.items.find((i) => i.id === modal.id) : null
   const n = counts[tab]
   const isWish = tab === 'wishlist'
-  const counter = isWish
+  const isSagas = tab === 'sagas'
+  const sagaOwned = sagas.reduce((a, s) => a + s.owned, 0)
+  const sagaTotal = sagas.reduce((a, s) => a + s.total, 0)
+  const counter = isSagas
+    ? `${n} ${plural(n, 'saga entamée', 'sagas entamées')} · ${sagaOwned} films sur ${sagaTotal}`
+    : isWish
     ? `${n} ${plural(n, 'titre', 'titres')} en wishlist`
     : `${n} Blu-ray dans la collection`
 
@@ -230,18 +257,18 @@ export default function App() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <h1 className="theme-title font-title text-[30px] leading-none font-medium tracking-tight text-neutral-50 italic sm:text-[40px]">
-                {isWish ? 'Ma Wishlist' : 'Ma Collection'}
+                {isSagas ? 'Mes Sagas' : isWish ? 'Ma Wishlist' : 'Ma Collection'}
               </h1>
               <p className="mt-2 text-[14px] text-neutral-500 tabular-nums">
                 {counter}
-                {(filter !== 'all' || genre !== 'all' || q) && n > 0 && (
+                {!isSagas && (filter !== 'all' || genre !== 'all' || q) && n > 0 && (
                   <span className="text-neutral-600"> · {visible.length} {plural(visible.length, 'affiché', 'affichés')}</span>
                 )}
               </p>
             </div>
           </div>
-          {lib.ready && !isWish && <Shelf items={tabItems} urls={lib.urls} onOpen={openItem} />}
-          <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} genre={genre} onGenre={setGenre} genreCounts={genreCounts} />
+          {lib.ready && tab === 'collection' && <Shelf items={tabItems} urls={lib.urls} onOpen={openItem} />}
+          {!isSagas && <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} genre={genre} onGenre={setGenre} genreCounts={genreCounts} />}
         </div>
 
         {!lib.ready ? (
@@ -250,6 +277,8 @@ export default function App() {
               <div key={i} className="aspect-[2/3] animate-pulse rounded-xl bg-ink-800/70" />
             ))}
           </Grid>
+        ) : isSagas ? (
+          <SagasView sagas={sagas} urls={lib.urls} onOpen={openItem} onWish={(film) => setWishFilm({ film, saga: sagas.find((s) => s.films.includes(film)) })} />
         ) : visible.length > 0 && groups ? (
           <div key={`${tab}-${filter}-${genre}-g`} className="flex flex-col gap-8 sm:gap-10">
             {groups.map((g) => (
@@ -303,7 +332,7 @@ export default function App() {
           mode={modal.mode}
           item={editing}
           currentSrc={editing ? lib.urls[editing.id] || editing.imageUrl : null}
-          defaultList={tab}
+          defaultList={isSagas ? 'collection' : tab}
           onSave={handleSave}
           onDelete={handleDelete}
           onAcquire={acquire}
@@ -321,6 +350,15 @@ export default function App() {
         confirmLabel="Restaurer"
         onCancel={() => setPendingImport(null)}
         onConfirm={confirmImport}
+      />
+
+      <ConfirmDialog
+        open={!!wishFilm}
+        title="Ajouter à la wishlist ?"
+        message={wishFilm && `« ${wishFilm.film.t} » (${wishFilm.film.y}) rejoindra votre wishlist, avec son affiche.`}
+        confirmLabel="Ajouter"
+        onCancel={() => setWishFilm(null)}
+        onConfirm={addFilmToWish}
       />
 
       {themesOpen && (
