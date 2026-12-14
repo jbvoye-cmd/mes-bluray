@@ -173,6 +173,106 @@ export const THEMES = [
     id: 'dayafter', name: "Le Jour d'après", tagline: 'New York gelée · blizzard, statue de la Liberté sous la neige, −72 °C',
     meta: '#0a0e12', preview: { bg: 'radial-gradient(ellipse at center, transparent 50%, rgba(255,255,255,.55)), linear-gradient(transparent 78%, #d8e6ef 78%), linear-gradient(180deg, #8794a0, #4e5c69 40%, #1b232c)', accent: '#bfe8ff', text: '#ffffff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 800, tracking: '0.12em' },
   },
+  {
+    id: 'evildead', name: 'Evil Dead', tagline: 'Course folle de la caméra entre les arbres, cabane éclairée, brume',
+    meta: '#050604', preview: { bg: 'radial-gradient(8% 6% at 50% 22%, #f2f0d8, transparent), repeating-linear-gradient(90deg, transparent 0 14%, #0a0c08 14% 18%), radial-gradient(circle at 50% 60%, #2a3a20, #050604 75%)', accent: '#c4161c', text: '#efe9dc', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'exorcist', name: 'L\'Exorciste', tagline: 'Lampadaire dans le brouillard, fenêtre éclairée, maison qui tremble',
+    meta: '#05070a', preview: { bg: 'linear-gradient(transparent, transparent) , radial-gradient(10% 50% at 30% 70%, rgba(255,245,210,.4), transparent 70%), linear-gradient(transparent 45%, #030406 45%) 80% 100% / 30% 55% no-repeat, radial-gradient(circle at 30% 40%, #2a3036, #05070a 75%)', accent: '#d9d2b0', text: '#f3eedf', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'rec', name: '[REC]', tagline: 'Caméra en vision nocturne, voyant REC, image qui saute',
+    meta: '#020502', preview: { bg: 'radial-gradient(circle, rgba(120,255,120,.25), transparent 60%), repeating-linear-gradient(0deg, rgba(120,255,120,.08) 0 1px, transparent 1px 3px), #020502', accent: '#ff2d2d', text: '#d6ffd0', font: "ui-monospace, Menlo, monospace", style: 'normal' },
+  },
+  {
+    id: 'finaldest', name: 'Destination finale', tagline: 'Dominos qui tombent, présages, vent qui se lève',
+    meta: '#060505', preview: { bg: 'linear-gradient(transparent 80%, rgba(239,230,207,.7) 80% 90%, transparent 90%) 0 0 / 12% 100%, radial-gradient(circle at 50% 30%, #2a2116, #060505 75%)', accent: '#e6c35c', text: '#f7efd9', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'getout', name: 'Get Out', tagline: 'Chute dans le « Sunken Place », tasse et cuillère qui tourne',
+    meta: '#000000', preview: { bg: 'radial-gradient(16% 10% at 50% 18%, rgba(160,120,80,.6), transparent 70%), #000', accent: '#c9a26b', text: '#ffffff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'overlord', name: 'Overlord', tagline: 'Parachutages de nuit, balles traçantes, sérum vert',
+    meta: '#04060a', preview: { bg: 'linear-gradient(60deg, transparent 48%, rgba(255,90,60,.7) 49% 50%, transparent 51%), linear-gradient(110deg, transparent 58%, rgba(120,255,120,.6) 59% 60%, transparent 61%), linear-gradient(180deg, #0a1018, #1a2230)', accent: '#b5ff4a', text: '#eaf2ff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'transformers', name: 'Transformers', tagline: 'Plaques de métal qui bougent, cube d\'énergie bleu',
+    meta: '#04070c', preview: { bg: 'radial-gradient(12% 12% at 70% 68%, #bfe2ff, rgba(58,160,255,.5) 50%, transparent 70%), repeating-linear-gradient(90deg, #1a2230 0 22%, #0c131e 22% 25%), #04070c', accent: '#3aa0ff', text: '#e8f3ff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'apes', name: 'La Planète des singes', tagline: 'Forêt de séquoias, rayons de lumière, Golden Gate dans la brume',
+    meta: '#060604', preview: { bg: 'repeating-linear-gradient(90deg, transparent 0 16%, #0a0906 16% 22%), repeating-linear-gradient(100deg, transparent 0 8%, rgba(255,210,140,.15) 8% 12%), linear-gradient(180deg, #4a4030, #060604)', accent: '#e0a050', text: '#f6efe0', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'steel', name: 'Man of Steel', tagline: 'Rayons de soleil divins, nuages, écusson de Krypton',
+    meta: '#04070d', preview: { bg: 'conic-gradient(from 160deg at 50% 0%, transparent, rgba(255,230,180,.3), transparent 40deg), linear-gradient(180deg, #5a7090, #1f2c44 50%, #04070d)', accent: '#d22f2f', text: '#ffffff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'y2012', name: '2012', tagline: 'La terre se fend, la ville penche, le raz-de-marée monte',
+    meta: '#0a0604', preview: { bg: 'linear-gradient(170deg, transparent 72%, #ff6a20 73%, transparent 74%), linear-gradient(transparent 60%, #120a06 60%), linear-gradient(180deg, #3a2a20, #6a3a1e 45%, #0a0604)', accent: '#ff8a3d', text: '#fff1e0', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'super8', name: 'Super 8', tagline: 'Pellicule amateur, perforations, lampe torche, train dans la nuit',
+    meta: '#0a0806', preview: { bg: 'repeating-linear-gradient(180deg, #000 0 6px, rgba(255,230,190,.25) 6px 11px) 0 0 / 8% 100% no-repeat, radial-gradient(40% 50% at 10% 30%, rgba(255,120,40,.45), transparent 70%), #1a140c', accent: '#ffcc66', text: '#fff3d6', font: "'Inter Variable', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'fast', name: 'Fast & Furious', tagline: 'Traînées de lumière à pleine vitesse sur la route de nuit',
+    meta: '#040406', preview: { bg: 'conic-gradient(from 0deg at 50% 55%, rgba(255,106,26,.5), transparent 8deg, rgba(80,160,255,.4) 60deg, transparent 70deg, rgba(255,180,60,.5) 200deg, transparent 210deg, rgba(255,255,255,.3) 290deg, transparent 300deg), #040406', accent: '#ff6a1a', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'italic' },
+  },
+  {
+    id: 'phoenix', name: 'Phoenix Lights', tagline: 'The Phoenix Incident · lumières en V au-dessus du désert d\'Arizona',
+    meta: '#03040a', preview: { bg: 'radial-gradient(2% 3% at 35% 30%, #ffb347, transparent), radial-gradient(2% 3% at 45% 36%, #ffb347, transparent), radial-gradient(2% 3% at 55% 30%, #ffb347, transparent), linear-gradient(transparent 80%, #05060c 80%), linear-gradient(180deg, #03040a, #121a3a)', accent: '#ffb347', text: '#ffe9cf', font: "ui-monospace, Menlo, monospace", style: 'normal' },
+  },
+  {
+    id: 'war1917', name: '1917', tagline: 'Fusées éclairantes au-dessus d\'une ville en ruines, tranchées',
+    meta: '#070504', preview: { bg: 'radial-gradient(8% 8% at 60% 30%, #fff, rgba(255,170,80,.6) 40%, transparent 70%), linear-gradient(transparent 70%, #080504 70%), linear-gradient(180deg, #0a0806, #2a160c)', accent: '#e8a050', text: '#f7ead6', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'midway', name: 'Midway', tagline: 'Avions en piqué, tirs de DCA, porte-avions sur le Pacifique',
+    meta: '#04080d', preview: { bg: 'linear-gradient(200deg, transparent 40%, #0e1a28 40% 42%, transparent 42%) 30% 30% / 20% 10% no-repeat, linear-gradient(180deg, #2a4a6a, #6a8aa0 45%, #e8c890 62%, #14304a 63%)', accent: '#f2c94c', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'fury2014', name: 'Fury', tagline: 'Char dans la boue, traçantes rouges et vertes',
+    meta: '#070706', preview: { bg: 'linear-gradient(transparent 46%, rgba(255,60,40,.8) 46.5% 47%, transparent 47.5%), linear-gradient(transparent 56%, rgba(80,255,90,.7) 56.5% 57%, transparent 57.5%), linear-gradient(transparent 76%, #0c0c0a 76%), linear-gradient(180deg, #4a4a42, #2a2a24)', accent: '#c94a2a', text: '#ecebe2', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'sniper', name: 'American Sniper', tagline: 'Vue à travers la lunette, désert brûlant, poussière',
+    meta: '#0a0806', preview: { bg: 'radial-gradient(circle, transparent 34%, #050403 35%), linear-gradient(#000, #000) 50% 50% / 1px 70% no-repeat, linear-gradient(#000, #000) 50% 50% / 70% 1px no-repeat, linear-gradient(180deg, #c8a070, #6a5032)', accent: '#d8b46a', text: '#fbf3e2', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'lambs', name: 'Le Silence des agneaux', tagline: 'Le papillon tête de mort qui bat des ailes',
+    meta: '#060303', preview: { bg: 'radial-gradient(10% 6% at 50% 46%, rgba(230,210,170,.6), transparent 70%), radial-gradient(34% 20% at 32% 44%, rgba(80,50,30,.8), transparent 70%), radial-gradient(34% 20% at 68% 44%, rgba(80,50,30,.8), transparent 70%), radial-gradient(circle, #2a0c0c, #060303 75%)', accent: '#b3202a', text: '#f6ebe0', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'prisoners', name: 'Prisoners', tagline: 'Pluie sur la vitre, labyrinthe qui se dessine',
+    meta: '#06080a', preview: { bg: 'radial-gradient(3% 3% at 30% 30%, rgba(255,255,255,.4), transparent), radial-gradient(2% 3% at 60% 50%, rgba(255,255,255,.35), transparent), repeating-linear-gradient(0deg, transparent 0 10%, rgba(220,220,210,.15) 10% 11%), linear-gradient(180deg, #2a3138, #06080a)', accent: '#c0392b', text: '#eef1f3', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'contagion', name: 'Contagion', tagline: 'Réseau mondial qui s\'infecte, ville après ville',
+    meta: '#03070a', preview: { bg: 'radial-gradient(4% 4% at 30% 40%, #ff3b3b, transparent), radial-gradient(4% 4% at 60% 60%, #ff3b3b, transparent), radial-gradient(3% 3% at 70% 30%, #5adcd2, transparent), radial-gradient(3% 3% at 40% 70%, #5adcd2, transparent), radial-gradient(circle, #0c242c, #03070a 75%)', accent: '#ff3b3b', text: '#e6faff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'insideman', name: 'Inside Man', tagline: 'Porte de coffre-fort qui tourne, sol de banque, laser',
+    meta: '#070605', preview: { bg: 'radial-gradient(circle at 70% 40%, transparent 12%, #8a7a5a 13% 14%, #3a342c 15% 24%, #15120f 25% 27%, transparent 28%), radial-gradient(circle, #241e16, #070605 75%)', accent: '#c9a24a', text: '#f6efe0', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'surveillance', name: 'Sous surveillance', tagline: 'Mur d\'écrans de vidéosurveillance qui balaient la ville',
+    meta: '#020508', preview: { bg: 'linear-gradient(90deg, #020508 2px, transparent 2px) 0 0 / 25% 33.3%, linear-gradient(0deg, #020508 2px, transparent 2px) 0 0 / 25% 33.3%, radial-gradient(circle, #2a3a48, #0a1218 80%)', accent: '#4ad3ff', text: '#dff7ff', font: "ui-monospace, Menlo, monospace", style: 'normal' },
+  },
+  {
+    id: 'hours12', name: '12 heures', tagline: 'Horloge qui tourne, pluie sur la ville',
+    meta: '#05070a', preview: { bg: 'radial-gradient(circle at 60% 45%, transparent 22%, rgba(255,204,51,.6) 23% 24%, transparent 25%), linear-gradient(#ffcc33, #ffcc33) 60% 38% / 2px 14% no-repeat, linear-gradient(180deg, #1a222c, #0a0e13)', accent: '#ffcc33', text: '#ffffff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'macbeth', name: 'Macbeth', tagline: 'Lande en feu, les trois sorcières, couronne et braises',
+    meta: '#0a0402', preview: { bg: 'linear-gradient(transparent 70%, #120402 70%), radial-gradient(circle at 50% 50%, rgba(255,160,80,.5), transparent 50%), linear-gradient(180deg, #5a1a08, #a8340c 40%, #3a0e04)', accent: '#ff5a1f', text: '#ffe6d6', font: "'Fraunces Variable', serif", style: 'normal' },
+  },
+  {
+    id: 'creed', name: 'Creed', tagline: 'Ring sous les projecteurs, flashs des photographes',
+    meta: '#050505', preview: { bg: 'linear-gradient(transparent 62%, #d42a2a 62% 63%, transparent 63% 72%, #d42a2a 72% 73%, transparent 73%), linear-gradient(180deg, rgba(255,255,255,.25), transparent 70%) 50% 0 / 40% 100% no-repeat, #050505', accent: '#d42a2a', text: '#ffffff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

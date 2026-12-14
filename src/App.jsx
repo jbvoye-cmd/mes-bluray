@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Film, Heart, Plus, SearchX } from 'lucide-react'
 import Header from './components/Header'
 import Toolbar from './components/Toolbar'
@@ -12,12 +12,14 @@ import SettingsMenu from './components/SettingsMenu'
 import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
-import ThemeBackdrop from './components/ThemeBackdrop'
 import ThemePicker from './components/ThemePicker'
 import { applyTheme, loadThemePrefs, themeById } from './lib/themes'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
+
+// Décors animés chargés à part : l'app s'affiche sans attendre le code des 67 thèmes
+const ThemeBackdrop = lazy(() => import('./components/ThemeBackdrop'))
 
 const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 const collator = new Intl.Collator('fr', { sensitivity: 'base', numeric: true })
@@ -241,7 +243,9 @@ export default function App() {
 
   return (
     <>
-      <ThemeBackdrop key={`${theme}-${animations}`} theme={theme} animations={animations} />
+      <Suspense fallback={null}>
+        <ThemeBackdrop key={`${theme}-${animations}`} theme={theme} animations={animations} />
+      </Suspense>
 
       <Header
         peek={peek}
