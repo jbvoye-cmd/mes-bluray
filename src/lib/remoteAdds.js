@@ -1,6 +1,6 @@
 import { getMeta, setMeta } from './db'
 import { importFromUrl } from './image'
-import { FORMATS } from './formats'
+import { FORMATS, genreById } from './formats'
 import { todayISO, isValidISODate } from './date'
 
 // Fichier publié avec le site : permet d'ajouter des films « à distance ».
@@ -8,6 +8,7 @@ import { todayISO, isValidISODate } from './date'
 // Si l'affiche n'a pas pu être téléchargée (réseau, limite du serveur), elle est retentée
 // aux ouvertures suivantes, tant que vous n'avez pas mis votre propre image.
 const KEY = 'ajouts-appliques'
+const KEY_MAJ = 'maj-appliquees'
 let running = false
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -38,6 +39,7 @@ export async function applyRemoteAdds(save, existing) {
     const data = await res.json()
     const applied = new Set((await getMeta(KEY)) || [])
     const formatIds = new Set(FORMATS.map((f) => f.id))
+    const addedNow = new Set()
 
     for (const x of data?.items ?? []) {
       if (!x?.id || !x.title) continue
@@ -68,6 +70,7 @@ export async function applyRemoteAdds(save, existing) {
           year: Number.isFinite(x.year) ? x.year : null,
           addedAt: isValidISODate(x.addedAt) ? x.addedAt : todayISO(),
           format: formatIds.has(x.format) ? x.format : 'bluray',
+          genre: genreById(x.genre) ? x.genre : '',
           note: typeof x.note === 'string' ? x.note.slice(0, 500) : '',
           list: x.list === 'wishlist' ? 'wishlist' : 'collection',
           imageUrl: r?.url ?? null,
@@ -80,6 +83,34 @@ export async function applyRemoteAdds(save, existing) {
       applied.add(x.id)
       await setMeta(KEY, [...applied])
       if (x.posterUrl) await wait(250) // on reste poli avec le serveur d'images
+      addedNow.add(x.id)
+    }
+
+    // Mises à jour de fiches existantes (format, genre, titre…), appliquées une seule fois
+    const done = new Set((await getMeta(KEY_MAJ)) || [])
+    for (const m of data?.maj ?? []) {
+      if (!m?.id || done.has(m.id)) continue
+      if (existing.has(m.target) && !addedNow.has(m.target)) {
+        const s = m.set || {}
+        const patch = { id: m.target }
+        if (typeof s.title === 'string' && s.title) patch.title = s.title.slice(0, 200)
+        if (Number.isFinite(s.year)) patch.year = s.year
+        if (formatIds.has(s.format)) patch.format = s.format
+        if (genreById(s.genre)) patch.genre = s.genre
+        if (typeof s.note === 'string') patch.note = s.note.slice(0, 500)
+        let blob
+        if (m.posterUrl) {
+          const r = await fetchPoster(m.posterUrl)
+          if (!r) { result.pending++; continue } // affiche indisponible : on réessaiera
+          blob = r.blob ?? null // image distante seule : on retire l'ancienne copie locale
+          if (r.url) patch.imageUrl = r.url
+          await wait(250)
+        }
+        await save(patch, blob)
+        result.updated = (result.updated || 0) + 1
+      }
+      done.add(m.id)
+      await setMeta(KEY_MAJ, [...done])
     }
     return result
   } catch {

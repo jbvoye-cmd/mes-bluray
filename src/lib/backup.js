@@ -81,6 +81,7 @@ export async function parseBackup(file) {
           addedAt: isValidISODate(r.addedAt) ? r.addedAt : todayISO(),
           format: formatIds.has(r.format) ? r.format : 'bluray',
           note: typeof r.note === 'string' ? r.note.slice(0, 500) : '',
+          genre: typeof r.genre === 'string' ? r.genre.slice(0, 40) : '',
           list: r.list === 'wishlist' ? 'wishlist' : 'collection',
           imageUrl: typeof r.imageUrl === 'string' && /^https?:/i.test(r.imageUrl) ? r.imageUrl : null,
           hasImage: !!image,

@@ -12,4 +12,22 @@ export const SORTS = [
   { id: 'oldest', label: 'Plus anciens' },
   { id: 'alpha', label: 'Ordre alphabétique (A-Z)' },
   { id: 'year', label: 'Année de sortie' },
+  { id: 'genre', label: 'Par genre' },
 ]
+
+// Genres (« styles ») pour classer la collection
+export const GENRES = [
+  { id: 'action', label: 'Action' },
+  { id: 'sf', label: 'Science-fiction' },
+  { id: 'superheros', label: 'Super-héros' },
+  { id: 'fantastique', label: 'Fantasy & aventure' },
+  { id: 'horreur', label: 'Horreur' },
+  { id: 'thriller', label: 'Thriller' },
+  { id: 'policier', label: 'Policier & gangsters' },
+  { id: 'espionnage', label: 'Espionnage' },
+  { id: 'guerre', label: 'Guerre' },
+  { id: 'catastrophe', label: 'Catastrophe' },
+  { id: 'drame', label: 'Drame' },
+]
+export const genreById = (id) => GENRES.find((g) => g.id === id)
+export const genreLabel = (id) => genreById(id)?.label ?? 'Autres'

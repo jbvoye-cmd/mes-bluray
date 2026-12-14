@@ -2,6 +2,8 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { Film, Heart, Plus, SearchX } from 'lucide-react'
 import Header from './components/Header'
 import Toolbar from './components/Toolbar'
+import Shelf from './components/Shelf'
+import { GENRES, genreLabel } from './lib/formats'
 import PosterCard from './components/PosterCard'
 import ItemModal from './components/ItemModal'
 import SettingsMenu from './components/SettingsMenu'
@@ -31,6 +33,7 @@ export default function App() {
   const [tab, setTab] = usePref('tab', 'collection')
   const [sort, setSort] = usePref('sort', 'recent')
   const [filter, setFilter] = useState('all')
+  const [genre, setGenre] = useState('all')
   const [query, setQuery] = useState('')
   const q = useDeferredValue(query)
   const [modal, setModal] = useState(null)
@@ -67,20 +70,44 @@ export default function App() {
     return c
   }, [lib.items])
 
-  const visible = useMemo(() => {
-    const nq = norm(q)
-    const list = lib.items.filter(
-      (i) => i.list === tab && (filter === 'all' || i.format === filter) && (!nq || norm(i.title).includes(nq)),
-    )
+  const cmp = useMemo(() => {
     const byDate = (a, b) => a.addedAt.localeCompare(b.addedAt) || a.createdAt - b.createdAt
-    const cmp = {
+    const gIndex = (g) => { const k = GENRES.findIndex((x) => x.id === g); return k < 0 ? 99 : k }
+    return {
       recent: (a, b) => byDate(b, a),
       oldest: byDate,
       alpha: (a, b) => collator.compare(a.title, b.title),
       year: (a, b) => (b.year ?? -1) - (a.year ?? -1) || collator.compare(a.title, b.title),
+      genre: (a, b) => gIndex(a.genre) - gIndex(b.genre) || collator.compare(a.title, b.title),
     }[sort] ?? ((a, b) => byDate(b, a))
-    return list.sort(cmp)
-  }, [lib.items, tab, filter, q, sort])
+  }, [sort])
+
+  const tabItems = useMemo(() => lib.items.filter((i) => i.list === tab).sort(cmp), [lib.items, tab, cmp])
+
+  const genreCounts = useMemo(() => {
+    const c = {}
+    for (const i of tabItems) c[i.genre || 'none'] = (c[i.genre || 'none'] ?? 0) + 1
+    return c
+  }, [tabItems])
+
+  const visible = useMemo(() => {
+    const nq = norm(q)
+    return tabItems.filter(
+      (i) => (filter === 'all' || i.format === filter) && (genre === 'all' || (i.genre || 'none') === genre) && (!nq || norm(i.title).includes(nq)),
+    )
+  }, [tabItems, filter, genre, q])
+
+  const groups = useMemo(() => {
+    if (sort !== 'genre') return null
+    const out = []
+    for (const it of visible) {
+      const g = it.genre || 'none'
+      if (out.at(-1)?.id !== g) out.push({ id: g, label: genreLabel(it.genre), items: [] })
+      out.at(-1).items.push(it)
+    }
+    return out
+  }, [visible, sort])
+
 
   const switchTab = (t) => {
     setTab(t)
@@ -142,6 +169,7 @@ export default function App() {
       else if (r.offline) notify('Pas de connexion internet', 'error')
       else if (r.failed) notify('Synchronisation impossible pour le moment', 'error')
       else if (r.added.length) notify(`${r.added.length} ${plural(r.added.length, 'film ajouté', 'films ajoutés')}${r.pending ? ` · ${r.pending} affiche(s) en attente` : ''}`)
+      else if (r.updated) notify(`${r.updated} ${plural(r.updated, 'fiche mise à jour', 'fiches mises à jour')}`)
       else if (r.posters) notify(`${r.posters} ${plural(r.posters, 'affiche récupérée', 'affiches récupérées')}`)
       else if (r.pending) notify(`${r.pending} affiche(s) encore indisponible(s), nouvel essai plus tard`, 'error')
       else notify('Tout est à jour')
@@ -166,6 +194,7 @@ export default function App() {
     try {
       await lib.restore(entries)
       setFilter('all')
+      setGenre('all')
       setQuery('')
       notify(`Sauvegarde restaurée · ${entries.length} titres`)
     } catch {
@@ -205,13 +234,14 @@ export default function App() {
               </h1>
               <p className="mt-2 text-[14px] text-neutral-500 tabular-nums">
                 {counter}
-                {(filter !== 'all' || q) && n > 0 && (
+                {(filter !== 'all' || genre !== 'all' || q) && n > 0 && (
                   <span className="text-neutral-600"> · {visible.length} {plural(visible.length, 'affiché', 'affichés')}</span>
                 )}
               </p>
             </div>
           </div>
-          <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} />
+          {lib.ready && !isWish && <Shelf items={tabItems} urls={lib.urls} onOpen={openItem} />}
+          <Toolbar query={query} onQuery={setQuery} filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} genre={genre} onGenre={setGenre} genreCounts={genreCounts} />
         </div>
 
         {!lib.ready ? (
@@ -220,8 +250,24 @@ export default function App() {
               <div key={i} className="aspect-[2/3] animate-pulse rounded-xl bg-ink-800/70" />
             ))}
           </Grid>
+        ) : visible.length > 0 && groups ? (
+          <div key={`${tab}-${filter}-${genre}-g`} className="flex flex-col gap-8 sm:gap-10">
+            {groups.map((g) => (
+              <section key={g.id}>
+                <h2 className="theme-title font-title mb-3 flex items-baseline gap-2 text-[20px] font-medium text-neutral-100 sm:mb-4 sm:text-[24px]">
+                  {g.label}
+                  <span className="font-sans text-[13px] font-normal tracking-normal text-neutral-500 normal-case not-italic">{g.items.length}</span>
+                </h2>
+                <Grid>
+                  {g.items.map((it, i) => (
+                    <PosterCard key={it.id} item={it} src={lib.urls[it.id] || it.imageUrl} index={i} onOpen={openItem} onAcquire={acquire} />
+                  ))}
+                </Grid>
+              </section>
+            ))}
+          </div>
         ) : visible.length > 0 ? (
-          <Grid key={`${tab}-${filter}-${sort}`}>
+          <Grid key={`${tab}-${filter}-${genre}-${sort}`}>
             {visible.map((it, i) => (
               <PosterCard key={it.id} item={it} src={lib.urls[it.id] || it.imageUrl} index={i} onOpen={openItem} onAcquire={acquire} />
             ))}
@@ -243,7 +289,7 @@ export default function App() {
             title="Aucun titre ne correspond"
             text="Essayez un autre mot-clé ou un autre format."
             action={
-              <button onClick={() => { setQuery(''); setFilter('all') }} className="mt-5 h-11 rounded-xl px-5 font-medium text-gold-300 ring-1 ring-gold-400/30 hover:bg-gold-400/10">
+              <button onClick={() => { setQuery(''); setFilter('all'); setGenre('all') }} className="mt-5 h-11 rounded-xl px-5 font-medium text-gold-300 ring-1 ring-gold-400/30 hover:bg-gold-400/10">
                 Réinitialiser les filtres
               </button>
             }

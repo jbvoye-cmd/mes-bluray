@@ -42,6 +42,11 @@ export async function saveItem(item, image /* Blob | null | undefined */) {
   await tx.done
 }
 
+export async function getItem(id) {
+  const db = await dbPromise
+  return db.get('items', id)
+}
+
 export async function deleteItem(id) {
   const db = await dbPromise
   const tx = db.transaction(['items', 'images'], 'readwrite')

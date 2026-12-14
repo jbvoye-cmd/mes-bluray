@@ -1,7 +1,7 @@
-import { Search, X, ArrowUpDown } from 'lucide-react'
-import { FORMATS, SORTS } from '../lib/formats'
+import { Search, X, ArrowUpDown, Tags } from 'lucide-react'
+import { FORMATS, SORTS, GENRES } from '../lib/formats'
 
-export default function Toolbar({ query, onQuery, filter, onFilter, sort, onSort }) {
+export default function Toolbar({ query, onQuery, filter, onFilter, sort, onSort, genre, onGenre, genreCounts = {} }) {
   const chips = [{ id: 'all', filter: 'Tous', color: null }, ...FORMATS]
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -44,19 +44,36 @@ export default function Toolbar({ query, onQuery, filter, onFilter, sort, onSort
           })}
         </div>
 
-        <label className="relative shrink-0 self-start sm:self-auto">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
+        <label className="relative min-w-0 sm:shrink-0">
+          <span className="sr-only">Genre</span>
+          <Tags className={`pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 ${genre !== 'all' ? 'text-gold-400' : 'text-neutral-500'}`} />
+          <select
+            value={genre}
+            onChange={(e) => onGenre(e.target.value)}
+            className={`h-10 w-full appearance-none truncate rounded-full sm:max-w-[12rem] pr-4 pl-9 text-base font-medium ring-1 focus:ring-2 focus:ring-gold-400/60 focus:outline-none ${genre !== 'all' ? 'bg-gold-400/10 text-gold-300 ring-gold-400/40' : 'bg-ink-900 text-neutral-300 ring-white/10'}`}
+          >
+            <option value="all">Tous les genres</option>
+            {GENRES.filter((g) => genreCounts[g.id]).map((g) => (
+              <option key={g.id} value={g.id}>{g.label} ({genreCounts[g.id]})</option>
+            ))}
+            {genreCounts.none ? <option value="none">Non classés ({genreCounts.none})</option> : null}
+          </select>
+        </label>
+        <label className="relative min-w-0 sm:shrink-0">
           <span className="sr-only">Trier</span>
           <ArrowUpDown className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-neutral-500" />
           <select
             value={sort}
             onChange={(e) => onSort(e.target.value)}
-            className="h-10 appearance-none rounded-full bg-ink-900 pr-4 pl-9 text-base font-medium text-neutral-300 ring-1 ring-white/10 focus:ring-2 focus:ring-gold-400/60 focus:outline-none"
+            className="h-10 w-full appearance-none truncate rounded-full bg-ink-900 pr-4 pl-9 text-base font-medium text-neutral-300 ring-1 ring-white/10 focus:ring-2 focus:ring-gold-400/60 focus:outline-none"
           >
             {SORTS.map((s) => (
               <option key={s.id} value={s.id}>{s.label}</option>
             ))}
           </select>
         </label>
+        </div>
       </div>
     </div>
   )

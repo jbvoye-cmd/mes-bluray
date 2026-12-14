@@ -7,7 +7,8 @@
       "year": 1982,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e3/The_Thing_%281982_film%29.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e3/The_Thing_%281982_film%29.png",
+      "genre": "horreur"
     },
     {
       "id": "ajout-heat-1995",
@@ -15,7 +16,8 @@
       "year": 1995,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Heatposter.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Heatposter.jpg",
+      "genre": "policier"
     },
     {
       "id": "ajout-alien-1979",
@@ -23,7 +25,8 @@
       "year": 1979,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Alien_movie_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c3/Alien_movie_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-fast-furious-7-2015",
@@ -31,31 +34,35 @@
       "year": 2015,
       "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b8/Furious_7_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b8/Furious_7_poster.jpg",
+      "genre": "action"
     },
     {
       "id": "ajout-creed-l-heritage-de-rocky-balboa-2015",
-      "title": "Creed : L'Héritage de Rocky Balboa",
-      "year": 2015,
+      "title": "Creed II",
+      "year": 2018,
       "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/24/Creed_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/90/Creed_II_poster.png",
+      "genre": "drame"
     },
     {
       "id": "ajout-le-hobbit-la-desolation-de-smaug-2013",
       "title": "Le Hobbit : La Désolation de Smaug",
       "year": 2013,
-      "format": "bluray",
+      "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/The_Hobbit_-_The_Desolation_of_Smaug_theatrical_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/The_Hobbit_-_The_Desolation_of_Smaug_theatrical_poster.jpg",
+      "genre": "fantastique"
     },
     {
       "id": "ajout-kill-bill-volume-1-2003",
       "title": "Kill Bill : Volume 1",
       "year": 2003,
-      "format": "bluray",
+      "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Kill_Bill_Volume_1.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2c/Kill_Bill_Volume_1.png",
+      "genre": "action"
     },
     {
       "id": "ajout-2012-2009",
@@ -63,7 +70,8 @@
       "year": 2009,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/2012_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/2012_Poster.jpg",
+      "genre": "catastrophe"
     },
     {
       "id": "ajout-le-jour-d-apres-2004",
@@ -71,7 +79,8 @@
       "year": 2004,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/58/The_Day_After_Tomorrow_movie.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/58/The_Day_After_Tomorrow_movie.jpg",
+      "genre": "catastrophe"
     },
     {
       "id": "ajout-1917-2019",
@@ -79,7 +88,8 @@
       "year": 2019,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fe/1917_%282019%29_Film_Poster.jpeg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/fe/1917_%282019%29_Film_Poster.jpeg",
+      "genre": "guerre"
     },
     {
       "id": "ajout-midway-2019",
@@ -87,7 +97,8 @@
       "year": 2019,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Midway_Movie_HD_Poster.jpeg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Midway_Movie_HD_Poster.jpeg",
+      "genre": "guerre"
     },
     {
       "id": "ajout-avatar-2009",
@@ -95,7 +106,8 @@
       "year": 2009,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Avatar_%282009_film%29_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-district-9-2009",
@@ -103,7 +115,8 @@
       "year": 2009,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d7/District_nine_ver2.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d7/District_nine_ver2.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-seul-sur-mars-2015",
@@ -111,7 +124,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cd/The_Martian_film_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/cd/The_Martian_film_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-le-labyrinthe-2014",
@@ -119,7 +133,8 @@
       "year": 2014,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6b/The_Maze_Runner_poster.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6b/The_Maze_Runner_poster.png",
+      "genre": "sf"
     },
     {
       "id": "ajout-le-labyrinthe-la-terre-brulee-2015",
@@ -127,7 +142,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Maze-Runner-The-Scorch-Trials-Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Maze-Runner-The-Scorch-Trials-Poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-abyss-1989",
@@ -135,7 +151,8 @@
       "year": 1989,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/The_Abyss_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/The_Abyss_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-super-8-2011",
@@ -143,7 +160,8 @@
       "year": 2011,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/74/Super_8_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/74/Super_8_Poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-star-wars-la-saga-complete-2011",
@@ -151,7 +169,8 @@
       "year": 2011,
       "format": "collector",
       "list": "collection",
-      "note": "Coffret des 6 films"
+      "note": "Coffret des 6 films",
+      "genre": "sf"
     },
     {
       "id": "ajout-star-wars-le-reveil-de-la-force-2015",
@@ -159,7 +178,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Star_Wars_The_Force_Awakens_Theatrical_Poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-rogue-one-a-star-wars-story-2016",
@@ -167,15 +187,17 @@
       "year": 2016,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Rogue_One%2C_A_Star_Wars_Story_poster.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/d4/Rogue_One%2C_A_Star_Wars_Story_poster.png",
+      "genre": "sf"
     },
     {
       "id": "ajout-solo-a-star-wars-story-2018",
       "title": "Solo : A Star Wars Story",
       "year": 2018,
-      "format": "bluray",
+      "format": "uhd",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/54/Solo_A_Star_Wars_Story_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/54/Solo_A_Star_Wars_Story_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-iron-man-3-2013",
@@ -183,7 +205,8 @@
       "year": 2013,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Iron_Man_3_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/19/Iron_Man_3_poster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-avengers-2012",
@@ -191,7 +214,8 @@
       "year": 2012,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/The_Avengers_%282012_film%29_poster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-avengers-l-ere-d-ultron-2015",
@@ -199,7 +223,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/Avengers_Age_of_Ultron_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/ff/Avengers_Age_of_Ultron_poster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-man-of-steel-2013",
@@ -207,7 +232,8 @@
       "year": 2013,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Man_of_Steel_%28film%29_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Man_of_Steel_%28film%29_poster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-batman-v-superman-l-aube-de-la-justice-2016",
@@ -215,7 +241,8 @@
       "year": 2016,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/31/Batman_v_Superman_Dawn_of_Justice_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/3/31/Batman_v_Superman_Dawn_of_Justice_poster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-the-dark-knight-la-trilogie-2012",
@@ -223,7 +250,8 @@
       "year": 2012,
       "format": "collector",
       "list": "collection",
-      "note": "Coffret 3 films"
+      "note": "Coffret 3 films",
+      "genre": "superheros"
     },
     {
       "id": "ajout-transformers-coffret-4-films-2014",
@@ -231,7 +259,8 @@
       "year": 2014,
       "format": "collector",
       "list": "collection",
-      "note": "Coffret 4 films"
+      "note": "Coffret 4 films",
+      "genre": "sf"
     },
     {
       "id": "ajout-spectre-2015",
@@ -239,7 +268,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Spectre_2015_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/b9/Spectre_2015_poster.jpg",
+      "genre": "espionnage"
     },
     {
       "id": "ajout-skyfall-2012",
@@ -247,7 +277,8 @@
       "year": 2012,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a7/Skyfall_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a7/Skyfall_poster.jpg",
+      "genre": "espionnage"
     },
     {
       "id": "ajout-casino-royale-2006",
@@ -255,7 +286,8 @@
       "year": 2006,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/Casino_Royale_%282006_film_poster%29.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/82/Casino_Royale_%282006_film_poster%29.jpg",
+      "genre": "espionnage"
     },
     {
       "id": "ajout-quantum-of-solace-2008",
@@ -263,15 +295,17 @@
       "year": 2008,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2d/Quantum_of_Solace_-_UK_cinema_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2d/Quantum_of_Solace_-_UK_cinema_poster.jpg",
+      "genre": "espionnage"
     },
     {
       "id": "ajout-hunger-games-la-saga-2015",
-      "title": "Hunger Games : La Saga",
+      "title": "Hunger Games : Coffret 3 films",
       "year": 2015,
       "format": "collector",
       "list": "collection",
-      "note": "Coffret intégrale"
+      "note": "Hunger Games, L'Embrasement, La Révolte (partie 1)",
+      "genre": "sf"
     },
     {
       "id": "ajout-la-planete-des-singes-les-origines-2011",
@@ -279,23 +313,26 @@
       "year": 2011,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Rise_of_the_Planet_of_the_Apes_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/81/Rise_of_the_Planet_of_the_Apes_Poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-jigsaw-2017",
       "title": "Jigsaw",
       "year": 2017,
-      "format": "bluray",
+      "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Jigsaw_2017_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Jigsaw_2017_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-l-exorciste-1973",
       "title": "L'Exorciste",
       "year": 1973,
-      "format": "bluray",
+      "format": "steelbook",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7b/Exorcist_ver2.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/7b/Exorcist_ver2.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-ca-2017",
@@ -303,7 +340,8 @@
       "year": 2017,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5a/It_%282017%29_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5a/It_%282017%29_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-conjuring-les-dossiers-warren-2013",
@@ -311,7 +349,8 @@
       "year": 2013,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Conjuring_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-conjuring-2-le-cas-enfield-2016",
@@ -319,7 +358,8 @@
       "year": 2016,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/The_Conjuring_2.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/The_Conjuring_2.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-destination-finale-4-2009",
@@ -328,7 +368,8 @@
       "format": "bluray",
       "list": "collection",
       "note": "Édition Blu-ray 3D",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/99/Final_destination_09.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/99/Final_destination_09.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-destination-finale-5-2011",
@@ -337,7 +378,8 @@
       "format": "bluray",
       "list": "collection",
       "note": "Édition Blu-ray 3D",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/FD5_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a0/FD5_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-saw-v-2008",
@@ -345,7 +387,8 @@
       "year": 2008,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Saw_V_New_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Saw_V_New_Poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-evil-dead-2013",
@@ -353,7 +396,8 @@
       "year": 2013,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/EvilDead2013Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/EvilDead2013Poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-28-semaines-plus-tard-2007",
@@ -361,7 +405,8 @@
       "year": 2007,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/28_Weeks_Later_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/28_Weeks_Later_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-silent-hill-revelation-2012",
@@ -369,7 +414,8 @@
       "year": 2012,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Silenthill3Dposter.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/db/Silenthill3Dposter.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-rec-2007",
@@ -377,7 +423,8 @@
       "year": 2007,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4b/Rec_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/4b/Rec_poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-rec-2009",
@@ -385,7 +432,8 @@
       "year": 2009,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/REC2-teaser-poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/27/REC2-teaser-poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-inception-2010",
@@ -393,7 +441,8 @@
       "year": 2010,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg",
+      "genre": "sf"
     },
     {
       "id": "ajout-overlord-2018",
@@ -401,7 +450,8 @@
       "year": 2018,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e6/Overlord2018Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e6/Overlord2018Poster.jpg",
+      "genre": "horreur"
     },
     {
       "id": "ajout-get-out-2017",
@@ -409,7 +459,8 @@
       "year": 2017,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png",
+      "genre": "horreur"
     },
     {
       "id": "ajout-shutter-island-2010",
@@ -417,7 +468,8 @@
       "year": 2010,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Shutterislandposter.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/76/Shutterislandposter.jpg",
+      "genre": "thriller"
     },
     {
       "id": "ajout-blade-runner-2049-2017",
@@ -425,7 +477,8 @@
       "year": 2017,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/9b/Blade_Runner_2049_poster.png",
+      "genre": "sf"
     },
     {
       "id": "ajout-scarface-1983",
@@ -433,7 +486,8 @@
       "year": 1983,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Scarface_-_1983_film.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Scarface_-_1983_film.jpg",
+      "genre": "policier"
     },
     {
       "id": "ajout-first-man-le-premier-homme-sur-la-lune-2018",
@@ -441,7 +495,8 @@
       "year": 2018,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a8/First_Man_%28film%29.png"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a8/First_Man_%28film%29.png",
+      "genre": "drame"
     },
     {
       "id": "ajout-mad-max-fury-road-2015",
@@ -449,7 +504,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Mad_Max_Fury_Road.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6e/Mad_Max_Fury_Road.jpg",
+      "genre": "action"
     },
     {
       "id": "ajout-prisoners-2013",
@@ -457,7 +513,8 @@
       "year": 2013,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/63/Prisoners2013Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/63/Prisoners2013Poster.jpg",
+      "genre": "thriller"
     },
     {
       "id": "ajout-ghost-rider-2007",
@@ -465,7 +522,8 @@
       "year": 2007,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/GhostRiderBigPoster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/GhostRiderBigPoster.jpg",
+      "genre": "superheros"
     },
     {
       "id": "ajout-macbeth-2015",
@@ -473,7 +531,8 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/Macbeth_2015_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/79/Macbeth_2015_poster.jpg",
+      "genre": "drame"
     },
     {
       "id": "ajout-12-heures-2012",
@@ -481,7 +540,8 @@
       "year": 2012,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Gone_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/Gone_Poster.jpg",
+      "genre": "thriller"
     },
     {
       "id": "ajout-inside-man-l-homme-de-l-interieur-2006",
@@ -489,7 +549,8 @@
       "year": 2006,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Inside_Man_%28film_poster%29.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a2/Inside_Man_%28film_poster%29.jpg",
+      "genre": "policier"
     },
     {
       "id": "ajout-contagion-2011",
@@ -497,7 +558,8 @@
       "year": 2011,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Contagion_Poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/Contagion_Poster.jpg",
+      "genre": "thriller"
     },
     {
       "id": "ajout-sous-surveillance-2012",
@@ -505,7 +567,8 @@
       "year": 2012,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/The_Company_You_Keep_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dd/The_Company_You_Keep_poster.jpg",
+      "genre": "thriller"
     },
     {
       "id": "ajout-the-phoenix-incident-2015",
@@ -513,7 +576,594 @@
       "year": 2015,
       "format": "bluray",
       "list": "collection",
-      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/The_Phoenix_Incident_poster.jpg"
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/The_Phoenix_Incident_poster.jpg",
+      "genre": "sf"
+    },
+    {
+      "id": "ajout-harry-potter-et-les-reliques-de-la-mort-2e-partie-2011",
+      "title": "Harry Potter et les Reliques de la Mort : 2e partie",
+      "year": 2011,
+      "format": "steelbook",
+      "genre": "fantastique",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/df/Harry_Potter_and_the_Deathly_Hallows_%E2%80%93_Part_2.jpg"
+    },
+    {
+      "id": "ajout-american-sniper-2014",
+      "title": "American Sniper",
+      "year": 2014,
+      "format": "steelbook",
+      "genre": "guerre",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/10/American_Sniper_poster.jpg"
+    },
+    {
+      "id": "ajout-le-hobbit-la-bataille-des-cinq-armees-2014",
+      "title": "Le Hobbit : La Bataille des Cinq Armées",
+      "year": 2014,
+      "format": "bluray",
+      "genre": "fantastique",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/e7/The_Hobbit_-_The_Battle_of_the_Five_Armies.png"
+    },
+    {
+      "id": "ajout-titanic-1997",
+      "title": "Titanic",
+      "year": 1997,
+      "format": "bluray",
+      "genre": "drame",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/18/Titanic_%281997_film%29_poster.png"
+    },
+    {
+      "id": "ajout-twister-1996",
+      "title": "Twister",
+      "year": 1996,
+      "format": "bluray",
+      "genre": "catastrophe",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Twistermovieposter.jpg"
+    },
+    {
+      "id": "ajout-fury-2014",
+      "title": "Fury",
+      "year": 2014,
+      "format": "bluray",
+      "genre": "guerre",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/17/Fury_2014_poster.jpg"
+    },
+    {
+      "id": "ajout-apocalypse-now-1979",
+      "title": "Apocalypse Now",
+      "year": 1979,
+      "format": "bluray",
+      "genre": "guerre",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/c/c2/Apocalypse_Now_poster.jpg"
+    },
+    {
+      "id": "ajout-godzilla-2014",
+      "title": "Godzilla",
+      "year": 2014,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/1/10/Godzilla_%282014%29_poster.jpg"
+    },
+    {
+      "id": "ajout-rencontres-du-troisieme-type-1977",
+      "title": "Rencontres du troisième type",
+      "year": 1977,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/ba/Close_Encounters_of_the_Third_Kind_%281977%29_theatrical_poster.jpg"
+    },
+    {
+      "id": "ajout-ready-player-one-2018",
+      "title": "Ready Player One",
+      "year": 2018,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/74/Ready_Player_One_%28film%29.png"
+    },
+    {
+      "id": "ajout-iron-man-2-2010",
+      "title": "Iron Man 2",
+      "year": 2010,
+      "format": "bluray",
+      "genre": "superheros",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/Iron_Man_2_poster.jpg"
+    },
+    {
+      "id": "ajout-transformers-the-last-knight-2017",
+      "title": "Transformers : The Last Knight",
+      "year": 2017,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/26/Transformers_The_Last_Knight_poster.jpg"
+    },
+    {
+      "id": "ajout-le-silence-des-agneaux-1991",
+      "title": "Le Silence des agneaux",
+      "year": 1991,
+      "format": "bluray",
+      "genre": "thriller",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Silence_of_the_Lambs_poster.jpg"
+    },
+    {
+      "id": "ajout-terminator-genisys-2015",
+      "title": "Terminator Genisys",
+      "year": 2015,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/bc/Terminator_Genisys.JPG"
+    }
+  ],
+  "maj": [
+    {
+      "id": "maj1-the-thing-1982",
+      "target": "ajout-the-thing-1982",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-heat-1995",
+      "target": "ajout-heat-1995",
+      "set": {
+        "genre": "policier"
+      }
+    },
+    {
+      "id": "maj1-alien-1979",
+      "target": "ajout-alien-1979",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-fast-furious-7-2015",
+      "target": "ajout-fast-furious-7-2015",
+      "set": {
+        "genre": "action"
+      }
+    },
+    {
+      "id": "maj1-creed-l-heritage-de-rocky-balboa-2015",
+      "target": "ajout-creed-l-heritage-de-rocky-balboa-2015",
+      "set": {
+        "genre": "drame",
+        "title": "Creed II",
+        "year": 2018
+      },
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/9/90/Creed_II_poster.png"
+    },
+    {
+      "id": "maj1-le-hobbit-la-desolation-de-smaug-2013",
+      "target": "ajout-le-hobbit-la-desolation-de-smaug-2013",
+      "set": {
+        "genre": "fantastique",
+        "format": "steelbook"
+      }
+    },
+    {
+      "id": "maj1-kill-bill-volume-1-2003",
+      "target": "ajout-kill-bill-volume-1-2003",
+      "set": {
+        "genre": "action",
+        "format": "steelbook"
+      }
+    },
+    {
+      "id": "maj1-2012-2009",
+      "target": "ajout-2012-2009",
+      "set": {
+        "genre": "catastrophe"
+      }
+    },
+    {
+      "id": "maj1-le-jour-d-apres-2004",
+      "target": "ajout-le-jour-d-apres-2004",
+      "set": {
+        "genre": "catastrophe"
+      }
+    },
+    {
+      "id": "maj1-1917-2019",
+      "target": "ajout-1917-2019",
+      "set": {
+        "genre": "guerre"
+      }
+    },
+    {
+      "id": "maj1-midway-2019",
+      "target": "ajout-midway-2019",
+      "set": {
+        "genre": "guerre"
+      }
+    },
+    {
+      "id": "maj1-avatar-2009",
+      "target": "ajout-avatar-2009",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-district-9-2009",
+      "target": "ajout-district-9-2009",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-seul-sur-mars-2015",
+      "target": "ajout-seul-sur-mars-2015",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-le-labyrinthe-2014",
+      "target": "ajout-le-labyrinthe-2014",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-le-labyrinthe-la-terre-brulee-2015",
+      "target": "ajout-le-labyrinthe-la-terre-brulee-2015",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-abyss-1989",
+      "target": "ajout-abyss-1989",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-super-8-2011",
+      "target": "ajout-super-8-2011",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-star-wars-la-saga-complete-2011",
+      "target": "ajout-star-wars-la-saga-complete-2011",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-star-wars-le-reveil-de-la-force-2015",
+      "target": "ajout-star-wars-le-reveil-de-la-force-2015",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-rogue-one-a-star-wars-story-2016",
+      "target": "ajout-rogue-one-a-star-wars-story-2016",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-solo-a-star-wars-story-2018",
+      "target": "ajout-solo-a-star-wars-story-2018",
+      "set": {
+        "genre": "sf",
+        "format": "uhd"
+      }
+    },
+    {
+      "id": "maj1-iron-man-3-2013",
+      "target": "ajout-iron-man-3-2013",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-avengers-2012",
+      "target": "ajout-avengers-2012",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-avengers-l-ere-d-ultron-2015",
+      "target": "ajout-avengers-l-ere-d-ultron-2015",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-man-of-steel-2013",
+      "target": "ajout-man-of-steel-2013",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-batman-v-superman-l-aube-de-la-justice-2016",
+      "target": "ajout-batman-v-superman-l-aube-de-la-justice-2016",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-the-dark-knight-la-trilogie-2012",
+      "target": "ajout-the-dark-knight-la-trilogie-2012",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-transformers-coffret-4-films-2014",
+      "target": "ajout-transformers-coffret-4-films-2014",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-spectre-2015",
+      "target": "ajout-spectre-2015",
+      "set": {
+        "genre": "espionnage"
+      }
+    },
+    {
+      "id": "maj1-skyfall-2012",
+      "target": "ajout-skyfall-2012",
+      "set": {
+        "genre": "espionnage"
+      }
+    },
+    {
+      "id": "maj1-casino-royale-2006",
+      "target": "ajout-casino-royale-2006",
+      "set": {
+        "genre": "espionnage"
+      }
+    },
+    {
+      "id": "maj1-quantum-of-solace-2008",
+      "target": "ajout-quantum-of-solace-2008",
+      "set": {
+        "genre": "espionnage"
+      }
+    },
+    {
+      "id": "maj1-hunger-games-la-saga-2015",
+      "target": "ajout-hunger-games-la-saga-2015",
+      "set": {
+        "genre": "sf",
+        "title": "Hunger Games : Coffret 3 films",
+        "note": "Hunger Games, L'Embrasement, La Révolte (partie 1)"
+      }
+    },
+    {
+      "id": "maj1-la-planete-des-singes-les-origines-2011",
+      "target": "ajout-la-planete-des-singes-les-origines-2011",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-jigsaw-2017",
+      "target": "ajout-jigsaw-2017",
+      "set": {
+        "genre": "horreur",
+        "format": "steelbook"
+      }
+    },
+    {
+      "id": "maj1-l-exorciste-1973",
+      "target": "ajout-l-exorciste-1973",
+      "set": {
+        "genre": "horreur",
+        "format": "steelbook"
+      }
+    },
+    {
+      "id": "maj1-ca-2017",
+      "target": "ajout-ca-2017",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-conjuring-les-dossiers-warren-2013",
+      "target": "ajout-conjuring-les-dossiers-warren-2013",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-conjuring-2-le-cas-enfield-2016",
+      "target": "ajout-conjuring-2-le-cas-enfield-2016",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-destination-finale-4-2009",
+      "target": "ajout-destination-finale-4-2009",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-destination-finale-5-2011",
+      "target": "ajout-destination-finale-5-2011",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-saw-v-2008",
+      "target": "ajout-saw-v-2008",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-evil-dead-2013",
+      "target": "ajout-evil-dead-2013",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-28-semaines-plus-tard-2007",
+      "target": "ajout-28-semaines-plus-tard-2007",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-silent-hill-revelation-2012",
+      "target": "ajout-silent-hill-revelation-2012",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-rec-2007",
+      "target": "ajout-rec-2007",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-rec-2009",
+      "target": "ajout-rec-2009",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-inception-2010",
+      "target": "ajout-inception-2010",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-overlord-2018",
+      "target": "ajout-overlord-2018",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-get-out-2017",
+      "target": "ajout-get-out-2017",
+      "set": {
+        "genre": "horreur"
+      }
+    },
+    {
+      "id": "maj1-shutter-island-2010",
+      "target": "ajout-shutter-island-2010",
+      "set": {
+        "genre": "thriller"
+      }
+    },
+    {
+      "id": "maj1-blade-runner-2049-2017",
+      "target": "ajout-blade-runner-2049-2017",
+      "set": {
+        "genre": "sf"
+      }
+    },
+    {
+      "id": "maj1-scarface-1983",
+      "target": "ajout-scarface-1983",
+      "set": {
+        "genre": "policier"
+      }
+    },
+    {
+      "id": "maj1-first-man-le-premier-homme-sur-la-lune-2018",
+      "target": "ajout-first-man-le-premier-homme-sur-la-lune-2018",
+      "set": {
+        "genre": "drame"
+      }
+    },
+    {
+      "id": "maj1-mad-max-fury-road-2015",
+      "target": "ajout-mad-max-fury-road-2015",
+      "set": {
+        "genre": "action"
+      }
+    },
+    {
+      "id": "maj1-prisoners-2013",
+      "target": "ajout-prisoners-2013",
+      "set": {
+        "genre": "thriller"
+      }
+    },
+    {
+      "id": "maj1-ghost-rider-2007",
+      "target": "ajout-ghost-rider-2007",
+      "set": {
+        "genre": "superheros"
+      }
+    },
+    {
+      "id": "maj1-macbeth-2015",
+      "target": "ajout-macbeth-2015",
+      "set": {
+        "genre": "drame"
+      }
+    },
+    {
+      "id": "maj1-12-heures-2012",
+      "target": "ajout-12-heures-2012",
+      "set": {
+        "genre": "thriller"
+      }
+    },
+    {
+      "id": "maj1-inside-man-l-homme-de-l-interieur-2006",
+      "target": "ajout-inside-man-l-homme-de-l-interieur-2006",
+      "set": {
+        "genre": "policier"
+      }
+    },
+    {
+      "id": "maj1-contagion-2011",
+      "target": "ajout-contagion-2011",
+      "set": {
+        "genre": "thriller"
+      }
+    },
+    {
+      "id": "maj1-sous-surveillance-2012",
+      "target": "ajout-sous-surveillance-2012",
+      "set": {
+        "genre": "thriller"
+      }
+    },
+    {
+      "id": "maj1-the-phoenix-incident-2015",
+      "target": "ajout-the-phoenix-incident-2015",
+      "set": {
+        "genre": "sf"
+      }
     }
   ]
 }

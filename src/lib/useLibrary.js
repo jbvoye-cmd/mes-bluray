@@ -73,7 +73,8 @@ export function useLibrary() {
 
   /** image : Blob = nouvelle image ; null = retirer ; undefined = ne pas toucher */
   const save = useCallback(async (data, image) => {
-    const existing = data.id ? items.find((i) => i.id === data.id) : null
+    // Fiche en mémoire, sinon relue en base (évite d'écraser une fiche lors d'une synchro en cours)
+    const existing = data.id ? (items.find((i) => i.id === data.id) ?? (await db.getItem(data.id))) : null
     const now = Date.now()
     const item = {
       ...(existing ?? { id: db.newId(), createdAt: now, hasImage: false, imageUrl: null }),

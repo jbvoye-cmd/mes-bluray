@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { X, ImagePlus, Camera, Link2, Trash2, Check, Loader2, ImageOff, Film, Heart, ArrowRight } from 'lucide-react'
 import Poster from './Poster'
 import ConfirmDialog from './ConfirmDialog'
-import { FORMATS } from '../lib/formats'
+import { FORMATS, GENRES } from '../lib/formats'
 import { todayISO, isValidISODate, formatDateLong } from '../lib/date'
 import { compressFile, importFromUrl } from '../lib/image'
 
@@ -16,6 +16,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
   const [addedAt, setAddedAt] = useState(item?.addedAt ?? todayISO())
   const [format, setFormat] = useState(item?.format ?? 'bluray')
   const [note, setNote] = useState(item?.note ?? '')
+  const [genre, setGenre] = useState(item?.genre ?? '')
   const [list, setList] = useState(item?.list ?? defaultList ?? 'collection')
   const [img, setImg] = useState({ kind: 'keep' })
   const [urlOpen, setUrlOpen] = useState(false)
@@ -104,6 +105,7 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
       addedAt,
       format,
       note: note.trim(),
+      genre,
       list,
     }
     let image
@@ -278,6 +280,13 @@ export default function ItemModal({ mode, item, currentSrc, defaultList, onSave,
                   )
                 })}
               </div>
+            </Field>
+
+            <Field label="Genre">
+              <select value={genre} onChange={(e) => setGenre(e.target.value)} className={`${field} h-12 appearance-none`}>
+                <option value="">Non classé</option>
+                {GENRES.map((g) => <option key={g.id} value={g.id}>{g.label}</option>)}
+              </select>
             </Field>
 
             <Field label="Note personnelle" hint={`${note.length}/500`}>
