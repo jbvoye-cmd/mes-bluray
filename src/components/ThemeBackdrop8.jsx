@@ -1,13 +1,15 @@
 import CanvasLayer from './CanvasLayer'
 
-// Série 8 : Massacre à la tronçonneuse, Interstellar, Top Gun, Les Affranchis,
-// Je suis une légende, World War Z.
+// Série 8 (remaster cinéma) : Massacre à la tronçonneuse, Interstellar, Top Gun,
+// Les Affranchis, Je suis une légende, World War Z.
+// Principe : l'ambiance avant tout — lumière, brume, profondeur, grain — et des silhouettes
+// petites et crédibles plutôt que de gros objets dessinés.
 
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a))
 const TAU = Math.PI * 2
 
 const spriteCache = new Map()
-function glow(rgb) {
+export function glow(rgb) {
   if (spriteCache.has(rgb)) return spriteCache.get(rgb)
   const c = document.createElement('canvas')
   c.width = c.height = 64
@@ -21,210 +23,205 @@ function glow(rgb) {
   spriteCache.set(rgb, c)
   return c
 }
-const dot = (ctx, s, x, y, r) => ctx.drawImage(s, x - r, y - r, r * 2, r * 2)
+export const dot = (ctx, s, x, y, r) => ctx.drawImage(s, x - r, y - r, r * 2, r * 2)
 
-// Grain de pellicule : petite texture de bruit régénérée, étirée sur l'écran
-function makeGrain(N = 128) {
+/** Grain de pellicule discret : tuile de bruit répétée à taille réelle */
+export function grainLayer(alpha = 0.18, warm = false) {
+  const N = 128
   const off = document.createElement('canvas')
   off.width = off.height = N
   const g = off.getContext('2d')
   const img = g.createImageData(N, N)
-  return {
-    canvas: off,
-    refresh(warm) {
+  let t = 0
+  return (ctx, w, h) => {
+    if (t++ % 2 === 0) {
       const d = img.data
       for (let i = 0; i < d.length; i += 4) {
         const v = (Math.random() * 255) | 0
-        d[i] = v; d[i + 1] = warm ? v * 0.85 : v; d[i + 2] = warm ? v * 0.6 : v; d[i + 3] = Math.random() < 0.5 ? 40 : 0
+        d[i] = v; d[i + 1] = warm ? v * 0.88 : v; d[i + 2] = warm ? v * 0.7 : v; d[i + 3] = Math.random() < 0.5 ? 34 : 0
       }
       g.putImageData(img, 0, 0)
-    },
+    }
+    ctx.globalAlpha = alpha
+    const ox = (t * 37) % N, oy = (t * 53) % N
+    for (let x = -ox; x < w; x += N) for (let y = -oy; y < h; y += N) ctx.drawImage(off, x, y)
+    ctx.globalAlpha = 1
   }
 }
 
-// ═════════════ Massacre à la tronçonneuse : chaleur, mouches, grain 16 mm ═════════════
-function texasSetup(ctx, w, h) {
-  const grain = makeGrain()
-  const dust = glow('255,190,110')
-  const motes = Array.from({ length: Math.round(Math.min(90, w / 12)) }, () => ({ x: rnd(w), y: rnd(h * 0.3, h), r: rnd(1, 3.2), v: rnd(0.1, 0.45), p: rnd(TAU) }))
-  const flies = Array.from({ length: 9 }, () => ({ x: rnd(w), y: rnd(h * 0.45, h * 0.9), vx: 0, vy: 0 }))
+// ═════════════ Massacre à la tronçonneuse : l'aube sur la route du Texas ═════════════
+function texasDawnSetup(ctx, w, h) {
+  const yH = h * 0.7
+  const vx = w * 0.5
+  const grain = grainLayer(0.22, true)
+  const dust = glow('255,180,110')
+  const motes = Array.from({ length: Math.round(Math.min(110, w / 10)) }, () => ({ x: rnd(w), y: rnd(h * 0.35, h), r: rnd(0.8, 2.6), v: rnd(0.08, 0.35), p: rnd(TAU) }))
+  const tufts = Array.from({ length: Math.round(w / 5) }, () => ({ x: rnd(w), hgt: rnd(2, 9), lean: rnd(-2, 2) }))
   let t = 0
+  // Le danseur : petite silhouette à contre-jour au bout de la route
+  const dancer = (x, y, s, sw, flip) => {
+    ctx.save()
+    ctx.translate(x, y); ctx.rotate(sw * 0.08); ctx.scale(s * flip, s)
+    ctx.fillStyle = '#120504'
+    ctx.beginPath()
+    ctx.moveTo(-5, 0); ctx.lineTo(-3, -22); ctx.lineTo(3, -22); ctx.lineTo(5, 0); ctx.lineTo(2, 0); ctx.lineTo(0, -14); ctx.lineTo(-2, 0); ctx.closePath()
+    ctx.moveTo(-7, -21); ctx.quadraticCurveTo(-8, -40, 0, -42); ctx.quadraticCurveTo(8, -40, 7, -21); ctx.closePath()
+    ctx.moveTo(4.5, -46); ctx.arc(0, -46, 4.5, 0, TAU)
+    ctx.fill()
+    ctx.strokeStyle = '#120504'; ctx.lineWidth = 3; ctx.lineCap = 'round'
+    const a = sw * 0.6
+    ctx.beginPath(); ctx.moveTo(-5, -38); ctx.lineTo(-6 + a * 4, -52); ctx.moveTo(5, -38); ctx.lineTo(4 + a * 4, -53); ctx.stroke()
+    ctx.save(); ctx.translate(-1 + a * 4, -54); ctx.rotate(-0.25 + a * 0.5)
+    ctx.fillRect(-8, -3, 12, 6)
+    ctx.fillRect(4, -1.6, 20, 3.2)
+    ctx.restore()
+    ctx.restore()
+  }
   return {
     draw(ctx, w, h) {
       t++
       ctx.clearRect(0, 0, w, h)
+      const fg = ctx.createLinearGradient(0, yH, 0, h)
+      fg.addColorStop(0, '#3a1408'); fg.addColorStop(0.15, '#1c0805'); fg.addColorStop(1, '#070202')
+      ctx.fillStyle = fg
+      ctx.fillRect(0, yH, w, h - yH)
+      const rg = ctx.createLinearGradient(0, yH, 0, h)
+      rg.addColorStop(0, 'rgba(160,70,30,0.9)'); rg.addColorStop(0.1, '#2a0e07'); rg.addColorStop(1, '#0c0403')
+      ctx.fillStyle = rg
+      ctx.beginPath(); ctx.moveTo(vx - 3, yH); ctx.lineTo(vx + 3, yH); ctx.lineTo(vx + w * 0.62, h); ctx.lineTo(vx - w * 0.62, h); ctx.fill()
+      ctx.globalCompositeOperation = 'lighter'
+      const sheen = ctx.createLinearGradient(0, yH, 0, yH + (h - yH) * 0.6)
+      sheen.addColorStop(0, 'rgba(255,140,60,0.35)'); sheen.addColorStop(1, 'rgba(255,140,60,0)')
+      ctx.fillStyle = sheen
+      ctx.beginPath(); ctx.moveTo(vx - 2, yH); ctx.lineTo(vx + 2, yH); ctx.lineTo(vx + w * 0.08, h); ctx.lineTo(vx - w * 0.08, h); ctx.fill()
+      ctx.globalCompositeOperation = 'source-over'
+      for (let k = 0; k < 16; k++) {
+        const s0 = Math.pow(k / 16, 2.2), s1 = Math.pow((k + 0.45) / 16, 2.2)
+        const y0 = yH + (h - yH) * s0, y1 = yH + (h - yH) * s1
+        ctx.fillStyle = 'rgba(210,150,70,0.5)'
+        ctx.beginPath(); ctx.moveTo(vx - 0.6 - s0 * 3, y0); ctx.lineTo(vx + 0.6 + s0 * 3, y0); ctx.lineTo(vx + 0.6 + s1 * 3, y1); ctx.lineTo(vx - 0.6 - s1 * 3, y1); ctx.fill()
+      }
+      ctx.strokeStyle = '#0c0302'
+      for (let k = 1; k < 22; k++) {
+        const s = Math.pow(k / 22, 2)
+        const y = yH + (h - yH) * s, off = w * 0.66 * s + 6, ph = 3 + s * 70
+        ctx.lineWidth = 1 + s * 4
+        for (const side of [-1, 1]) { ctx.beginPath(); ctx.moveTo(vx + side * off, y); ctx.lineTo(vx + side * off, y - ph); ctx.stroke() }
+      }
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      for (const side of [-1, 1]) { ctx.moveTo(vx + side * 8, yH - 2); ctx.lineTo(vx + side * (w * 0.66 + 6), h - 50) }
+      ctx.stroke()
+      ctx.strokeStyle = '#1a0704'
+      ctx.beginPath()
+      for (const g of tufts) { ctx.moveTo(g.x, yH + 1); ctx.lineTo(g.x + g.lean, yH - g.hgt) }
+      ctx.stroke()
+      const sw = Math.sin(t * 0.09) + Math.sin(t * 0.031) * 0.5
+      const spin = Math.cos(t * 0.012)
+      dancer(vx + Math.sin(t * 0.7) * 0.6, yH + 2, Math.max(0.7, h / 900) * (0.75 + 0.25 * Math.abs(spin)), sw, spin > 0 ? 1 : -1)
       ctx.globalCompositeOperation = 'lighter'
       for (const m of motes) {
-        m.x += m.v + Math.sin(t * 0.02 + m.p) * 0.3
-        m.y += Math.cos(t * 0.015 + m.p) * 0.25
-        if (m.x > w + 10) { m.x = -10; m.y = rnd(h * 0.3, h) }
-        ctx.globalAlpha = 0.25 + 0.2 * Math.sin(t * 0.05 + m.p)
+        m.x += m.v + Math.sin(t * 0.02 + m.p) * 0.25
+        m.y += Math.cos(t * 0.015 + m.p) * 0.2
+        if (m.x > w + 10) { m.x = -10; m.y = rnd(h * 0.35, h) }
+        ctx.globalAlpha = Math.max(0, (0.22 + 0.18 * Math.sin(t * 0.05 + m.p)) * (1 - Math.abs(m.x - vx) / w))
         dot(ctx, dust, m.x, m.y, m.r * 3)
       }
+      ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-over'
-      ctx.globalAlpha = 1
-      ctx.fillStyle = '#120804'
-      for (const f of flies) {
-        f.vx = f.vx * 0.86 + rnd(-1.6, 1.6)
-        f.vy = f.vy * 0.86 + rnd(-1.6, 1.6)
-        f.x += f.vx; f.y += f.vy
-        if (f.x < 0 || f.x > w) f.vx *= -1
-        if (f.y < h * 0.35 || f.y > h) f.vy *= -1
-        ctx.fillRect(f.x, f.y, 2.2, 2.2)
-        ctx.fillStyle = 'rgba(40,30,20,0.35)'
-        ctx.fillRect(f.x - 1.5, f.y - 1.2, 1.6, 1)
-        ctx.fillRect(f.x + 2, f.y - 1.2, 1.6, 1)
-        ctx.fillStyle = '#120804'
-      }
-      // Grain 16 mm
-      if (t % 2 === 0) grain.refresh(true)
-      ctx.globalAlpha = 0.32
-      const ox = (t * 37) % 128, oy = (t * 53) % 128
-      for (let gx = -ox; gx < w; gx += 128) for (let gy = -oy; gy < h; gy += 128) ctx.drawImage(grain.canvas, gx, gy)
-      // Rayures et poussières de pellicule
-      if (Math.random() < 0.18) {
-        ctx.globalAlpha = rnd(0.12, 0.3)
-        ctx.fillStyle = Math.random() < 0.5 ? '#000' : '#fff3d0'
-        ctx.fillRect(rnd(w), 0, 1, h)
-      }
-      if (Math.random() < 0.12) {
-        ctx.globalAlpha = 0.5
-        ctx.fillStyle = '#000'
-        ctx.beginPath(); ctx.arc(rnd(w), rnd(h), rnd(1, 4), 0, TAU); ctx.fill()
-      }
-      ctx.globalAlpha = 1
+      grain(ctx, w, h)
+      if (Math.random() < 0.12) { ctx.globalAlpha = rnd(0.08, 0.2); ctx.fillStyle = Math.random() < 0.5 ? '#000' : '#ffe2b0'; ctx.fillRect(rnd(w), 0, 1, h); ctx.globalAlpha = 1 }
+      if (Math.random() < 0.06) { ctx.globalAlpha = 0.45; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(rnd(w), rnd(h), rnd(1, 3), 0, TAU); ctx.fill(); ctx.globalAlpha = 1 }
     },
   }
 }
 
-function Leatherface() {
-  return (
-    <svg className="tx-dancer" viewBox="0 0 200 260" aria-hidden="true">
-      <g className="tx-spin">
-        {/* jambes */}
-        <path d="M86 258 L92 186 L102 186 L98 258 Z M118 258 L112 186 L102 186 L108 258 Z" />
-        {/* tablier + corps massif */}
-        <path d="M76 120 C74 100 84 88 100 88 C116 88 128 100 126 120 L132 192 C120 198 84 198 70 192 Z" />
-        <path d="M84 126 L118 126 L122 196 L80 196 Z" className="apron" />
-        {/* tête, cheveux */}
-        <path d="M88 70 C86 54 94 44 102 44 C112 44 118 54 116 70 C116 82 110 90 102 90 C94 90 88 82 88 70 Z" />
-        <path d="M86 62 C84 46 96 36 104 38 C116 40 120 52 118 64 L114 58 L110 64 L106 56 L100 64 L96 56 L92 64 Z" className="hair" />
-        {/* bras levés + tronçonneuse */}
-        <g className="tx-arms">
-          <path d="M80 104 C68 90 62 70 66 48 L74 46 C74 66 80 84 90 96 Z" />
-          <path d="M122 104 C132 90 138 72 136 52 L128 50 C128 68 122 84 112 96 Z" />
-          <g className="tx-saw">
-            <rect x="58" y="22" width="86" height="26" rx="5" />
-            <path d="M144 28 H196 C200 28 200 42 196 42 H144 Z" className="bar" />
-            <path d="M146 26 h50 M146 44 h50" className="chain" />
-            <circle cx="70" cy="35" r="5" className="pull" />
-          </g>
-          <g className="tx-smoke">{[0, 1, 2].map((i) => <circle key={i} cx="62" cy="40" r="6" style={{ animationDelay: `${-i * 0.5}s` }} />)}</g>
-        </g>
-      </g>
-    </svg>
-  )
-}
-
 // ═════════════ Interstellar : Gargantua ═════════════
 function gargantuaSetup(ctx, w, h) {
-  const cx = w * 0.5, cy = h * (w > h ? 0.44 : 0.4)
-  const R = Math.min(w, h) * (w > h ? 0.14 : 0.18)
+  const cx = w * 0.5, cy = h * (w > h ? 0.42 : 0.38)
+  const R = Math.min(w, h) * (w > h ? 0.13 : 0.17)
   const stars = Array.from({ length: Math.round(Math.min(520, (w * h) / 2600)) }, () => {
     const a = rnd(TAU), r = Math.sqrt(Math.random()) * Math.hypot(w, h) * 0.6
-    return { a, r, s: rnd(0.4, 1.6), tw: rnd(TAU), c: Math.random() < 0.2 ? '#ffd9b0' : Math.random() < 0.3 ? '#bcd0ff' : '#ffffff' }
+    return { a, r, s: rnd(0.4, 1.5), tw: rnd(TAU), c: Math.random() < 0.2 ? '#ffd9b0' : Math.random() < 0.3 ? '#bcd0ff' : '#ffffff' }
   })
   const N = Math.round(Math.min(1100, w * 1.1))
-  const parts = Array.from({ length: N }, () => {
-    const rr = R * (1.35 + Math.pow(Math.random(), 1.6) * 2.4)
-    return { rr, a: rnd(TAU), s: rnd(0.6, 1.8), b: rnd(0.5, 1) }
-  })
-  const warm = glow('255,196,130')
-  const hot = glow('255,240,215')
+  const parts = Array.from({ length: N }, () => ({ rr: R * (1.35 + Math.pow(Math.random(), 1.6) * 2.4), a: rnd(TAU), s: rnd(0.6, 1.7), b: rnd(0.5, 1) }))
+  const dustP = Array.from({ length: 40 }, () => ({ x: rnd(w), y: rnd(h), v: rnd(0.08, 0.3), r: rnd(0.6, 1.8) }))
+  const warm = glow('255,196,130'), hot = glow('255,240,215'), mote = glow('255,230,200')
   let rot = 0
-  const tilt = -0.06
-  const cosT = Math.cos(tilt), sinT = Math.sin(tilt)
+  const tilt = -0.06, cosT = Math.cos(tilt), sinT = Math.sin(tilt)
   const place = (x, y) => [cx + x * cosT - y * sinT, cy + x * sinT + y * cosT]
+  const grain = grainLayer(0.1)
   return {
     draw(ctx, w, h) {
       ctx.clearRect(0, 0, w, h)
       rot += 0.00025
-      // étoiles déviées par la gravité (anneau d'Einstein)
       for (const s of stars) {
         s.tw += 0.04
-        const a = s.a + rot
-        let r = s.r
-        if (r < R * 0.9) continue
-        r = r + (R * R * 1.4) / r
+        if (s.r < R * 0.9) continue
+        const a = s.a + rot, r = s.r + (R * R * 1.4) / s.r
         const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r
         if (x < 0 || x > w || y < 0 || y > h) continue
-        ctx.globalAlpha = 0.45 + 0.4 * Math.sin(s.tw)
+        ctx.globalAlpha = 0.4 + 0.35 * Math.sin(s.tw)
         ctx.fillStyle = s.c
         ctx.fillRect(x, y, s.s, s.s)
       }
       ctx.globalAlpha = 1
-      // halo
       ctx.globalCompositeOperation = 'lighter'
-      ctx.globalAlpha = 0.5
+      ctx.globalAlpha = 0.32
       dot(ctx, warm, cx, cy, R * 4.2)
-      // disque : moitié arrière (derrière le trou)
       ctx.save()
       ctx.translate(cx, cy); ctx.rotate(tilt); ctx.scale(1, 0.13)
       const dg = ctx.createRadialGradient(0, 0, R * 1.2, 0, 0, R * 4)
-      dg.addColorStop(0, 'rgba(255,236,200,0.95)'); dg.addColorStop(0.25, 'rgba(255,170,90,0.6)'); dg.addColorStop(1, 'rgba(255,120,40,0)')
-      ctx.globalAlpha = 0.9
+      dg.addColorStop(0, 'rgba(255,236,200,0.95)'); dg.addColorStop(0.25, 'rgba(255,170,90,0.55)'); dg.addColorStop(1, 'rgba(255,120,40,0)')
+      ctx.globalAlpha = 0.8
       ctx.fillStyle = dg
       ctx.beginPath(); ctx.arc(0, 0, R * 4, Math.PI, TAU); ctx.fill()
       ctx.restore()
       for (const p of parts) {
-        p.a += (0.011 * Math.pow(R * 1.35 / p.rr, 1.5))
+        p.a += 0.011 * Math.pow((R * 1.35) / p.rr, 1.5)
         const sa = Math.sin(p.a)
         if (sa > 0) continue
         const ca = Math.cos(p.a)
         const [x, y] = place(ca * p.rr, sa * p.rr * 0.13)
-        ctx.globalAlpha = p.b * (0.55 + 0.45 * -ca) * 0.8
+        ctx.globalAlpha = p.b * (0.55 + 0.45 * -ca) * 0.7
         ctx.fillStyle = '#ffd8a8'
         ctx.fillRect(x, y, p.s, p.s * 0.7)
       }
-      // image lentillée du disque arrière : l'arc au-dessus et en dessous du trou
       ctx.save()
       ctx.translate(cx, cy); ctx.rotate(tilt)
-      for (const [scaleY, alpha] of [[1, 0.95], [-0.82, 0.45]]) {
+      for (const [scaleY, alpha] of [[1, 0.85], [-0.82, 0.38]]) {
         ctx.save(); ctx.scale(1, scaleY)
         const lg = ctx.createRadialGradient(0, 0, R * 1.02, 0, 0, R * 1.75)
-        lg.addColorStop(0, `rgba(255,246,225,${alpha})`); lg.addColorStop(0.18, `rgba(255,190,110,${alpha * 0.75})`); lg.addColorStop(1, 'rgba(255,120,40,0)')
+        lg.addColorStop(0, `rgba(255,246,225,${alpha})`); lg.addColorStop(0.18, `rgba(255,190,110,${alpha * 0.7})`); lg.addColorStop(1, 'rgba(255,120,40,0)')
         ctx.fillStyle = lg
         ctx.beginPath(); ctx.arc(0, 0, R * 1.75, Math.PI * 1.02, Math.PI * 1.98); ctx.arc(0, 0, R * 1.02, Math.PI * 1.98, Math.PI * 1.02, true); ctx.fill()
         ctx.restore()
       }
       ctx.restore()
       for (const p of parts) {
-        const ca = Math.cos(p.a)
+        if (p.b < 0.75 && Math.sin(p.a) >= 0) continue
+        const ca = Math.cos(p.a), up = Math.sin(p.a) < 0
         const rl = R * 1.06 + (p.rr - R * 1.35) * 0.2
-        const up = Math.sin(p.a) < 0
         const ang = Math.PI + ((ca + 1) / 2) * Math.PI
         const [x, y] = place(-Math.cos(ang) * rl, (up ? 1 : -0.82) * Math.sin(ang) * rl)
-        if (!up && p.b < 0.75) continue
-        ctx.globalAlpha = p.b * (up ? 0.6 : 0.3) * (0.5 + 0.5 * -ca)
+        ctx.globalAlpha = p.b * (up ? 0.55 : 0.28) * (0.5 + 0.5 * -ca)
         ctx.fillStyle = '#fff0d8'
         ctx.fillRect(x, y, p.s * 0.8, p.s * 0.8)
       }
-      // l'ombre du trou noir
       ctx.globalCompositeOperation = 'source-over'
       ctx.globalAlpha = 1
       const sh = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.04)
       sh.addColorStop(0, '#000'); sh.addColorStop(1, 'rgba(0,0,0,0)')
       ctx.fillStyle = sh
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.04, 0, TAU); ctx.fill()
-      // anneau de photons
       ctx.globalCompositeOperation = 'lighter'
-      ctx.strokeStyle = 'rgba(255,240,215,0.85)'
-      ctx.lineWidth = 1.4
+      ctx.strokeStyle = 'rgba(255,240,215,0.75)'
+      ctx.lineWidth = 1.2
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.035, 0, TAU); ctx.stroke()
-      // disque : moitié avant (devant le trou)
       ctx.save()
       ctx.translate(cx, cy); ctx.rotate(tilt); ctx.scale(1, 0.13)
-      ctx.globalAlpha = 0.95
+      ctx.globalAlpha = 0.85
       ctx.fillStyle = dg
       ctx.beginPath(); ctx.arc(0, 0, R * 4, 0, Math.PI); ctx.arc(0, 0, R * 1.25, Math.PI, 0, true); ctx.fill()
       ctx.restore()
@@ -233,15 +230,21 @@ function gargantuaSetup(ctx, w, h) {
         if (sa <= 0) continue
         const ca = Math.cos(p.a)
         const [x, y] = place(ca * p.rr, sa * p.rr * 0.13)
-        // effet Doppler : le côté qui s'approche est plus brillant
         ctx.globalAlpha = p.b * (0.55 + 0.45 * -ca)
         ctx.fillStyle = ca < 0 ? '#fff4e0' : '#ffb070'
         ctx.fillRect(x, y, p.s, p.s * 0.7)
       }
-      ctx.globalAlpha = 0.35
-      dot(ctx, hot, place(-R * 1.6, 0)[0], place(-R * 1.6, 0)[1], R * 0.9)
+      const [hx, hy] = place(-R * 1.6, 0)
+      ctx.globalAlpha = 0.3
+      dot(ctx, hot, hx, hy, R * 0.9)
+      for (const d of dustP) {
+        d.y += d.v; if (d.y > h) { d.y = -4; d.x = rnd(w) }
+        ctx.globalAlpha = 0.16
+        dot(ctx, mote, d.x, d.y, d.r * 3)
+      }
       ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-over'
+      grain(ctx, w, h)
     },
   }
 }
@@ -263,10 +266,10 @@ function Endurance() {
   )
 }
 
-// ═════════════ Top Gun : décollages au coucher du soleil ═════════════
-function drawJet(ctx, x, y, s, ang, burner, t) {
+// ═════════════ Top Gun : pont d'envol au crépuscule ═════════════
+function drawJet(ctx, x, y, s, burner, t) {
   ctx.save()
-  ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s)
+  ctx.translate(x, y); ctx.scale(s, s)
   if (burner > 0) {
     ctx.globalCompositeOperation = 'lighter'
     const len = 26 + Math.sin(t * 0.9) * 4
@@ -276,64 +279,95 @@ function drawJet(ctx, x, y, s, ang, burner, t) {
     ctx.beginPath(); ctx.moveTo(-30, -3.5); ctx.lineTo(-30 - len, 0); ctx.lineTo(-30, 3.5); ctx.fill()
     ctx.globalCompositeOperation = 'source-over'
   }
-  ctx.fillStyle = '#140904'
+  ctx.fillStyle = '#0e0603'
   ctx.beginPath()
   ctx.moveTo(40, 0)
-  ctx.lineTo(26, -3.2); ctx.lineTo(14, -4.6); ctx.lineTo(8, -8); ctx.lineTo(0, -8.5); // verrière
-  ctx.lineTo(-10, -6); ctx.lineTo(-22, -7); ctx.lineTo(-28, -20); ctx.lineTo(-34, -20); ctx.lineTo(-33, -6) // dérive
+  ctx.lineTo(26, -3.2); ctx.lineTo(14, -4.6); ctx.lineTo(8, -8); ctx.lineTo(0, -8.5)
+  ctx.lineTo(-10, -6); ctx.lineTo(-22, -7); ctx.lineTo(-28, -20); ctx.lineTo(-34, -20); ctx.lineTo(-33, -6)
   ctx.lineTo(-31, -4); ctx.lineTo(-31, 4); ctx.lineTo(-18, 5); ctx.lineTo(10, 4.5); ctx.lineTo(28, 3)
   ctx.closePath(); ctx.fill()
-  // aile en flèche
   ctx.beginPath(); ctx.moveTo(6, 1); ctx.lineTo(-16, 15); ctx.lineTo(-22, 15); ctx.lineTo(-12, 1); ctx.fill()
-  // stabilisateur
   ctx.beginPath(); ctx.moveTo(-22, 3); ctx.lineTo(-34, 9); ctx.lineTo(-37, 9); ctx.lineTo(-30, 2); ctx.fill()
   ctx.restore()
 }
 
-function topgunSetup(ctx, w, h) {
-  const deckY = h - 80 * Math.max(w / 1000, (h * 0.3) / 220) // pont du porte-avions (SVG en bas)
-  const sea = h * 0.66
-  const sparkle = glow('255,220,150')
-  const steamS = glow('255,225,200')
-  const glints = Array.from({ length: 70 }, () => ({ x: rnd(-0.12, 0.12), y: rnd(0, 1), p: rnd(TAU) }))
-  const steam = []
-  const jets = []
-  let t = 0, nextLaunch = 60, nextPass = 10
-  const sunX = w * 0.62
+function flightDeckSetup(ctx, w, h) {
+  const sea = h * 0.62
+  const deckTop = h * 0.74
+  const vx = w * 0.62
+  const sparkle = glow('255,210,140')
+  const steamS = glow('255,220,200')
+  const glints = Array.from({ length: 70 }, () => ({ x: rnd(-1, 1), y: rnd(0, 1), p: rnd(TAU) }))
+  const steam = [], jets = []
+  const crew = Array.from({ length: 6 }, (_, i) => ({ s: rnd(0.15, 0.9), side: i % 2 ? 1 : -1, ph: rnd(TAU), c: ['255,210,60', '255,60,40', '80,200,120'][i % 3] }))
+  const grain = grainLayer(0.12, true)
+  let t = 0, nextLaunch = 50, nextPass = 20
+  const deckPt = (u, s) => [vx + u * (w * 0.08 + w * 1.1 * s * s), deckTop + (h - deckTop) * s * s]
   return {
     draw(ctx, w, h) {
       t++
       ctx.clearRect(0, 0, w, h)
-      // reflets du soleil sur la mer
       ctx.globalCompositeOperation = 'lighter'
       for (const g of glints) {
-        const yy = sea + g.y * (h - sea)
-        const spread = 0.04 + g.y * 0.22
-        const xx = sunX + g.x / 0.12 * spread * w
-        ctx.globalAlpha = Math.max(0, Math.sin(t * 0.08 + g.p)) * (0.7 - g.y * 0.4)
-        ctx.drawImage(sparkle, xx - 10 - g.y * 14, yy - 2, 20 + g.y * 28, 4)
+        const yy = sea + g.y * (deckTop - sea)
+        const xx = vx + g.x * (20 + g.y * w * 0.12)
+        ctx.globalAlpha = Math.max(0, Math.sin(t * 0.08 + g.p)) * 0.6
+        ctx.drawImage(sparkle, xx - 8 - g.y * 12, yy - 1.5, 16 + g.y * 24, 3)
       }
       ctx.globalAlpha = 1
-      // catapulte : décollage
-      if (--nextLaunch <= 0) {
-        nextLaunch = rnd(200, 300)
-        jets.push({ kind: 'launch', x: w * 0.04, y: deckY - 6, v: 0.6, a: 0, s: Math.max(0.9, w / 900), life: 0 })
-        for (let k = 0; k < 26; k++) steam.push({ x: w * 0.04 + rnd(0, w * 0.22), y: deckY - rnd(0, 6), r: rnd(6, 18), vx: rnd(-0.2, 0.4), vy: rnd(-0.6, -0.2), life: 1 })
-      }
-      // patrouille qui passe au loin
-      if (--nextPass <= 0) {
-        nextPass = rnd(260, 400)
-        const dir = Math.random() < 0.5 ? 1 : -1
-        const y0 = rnd(h * 0.14, h * 0.34), s = Math.max(0.45, w / 2200)
-        for (let k = 0; k < 4; k++) jets.push({ kind: 'pass', x: dir > 0 ? -80 - k * 40 * s * 2 : w + 80 + k * 40 * s * 2, y: y0 + k * 12 * s * 2 * (k % 2 ? 1 : -0.4), v: dir * rnd(4.2, 4.6), a: 0, s, dir, life: 0 })
-      }
-      // vapeur
       ctx.globalCompositeOperation = 'source-over'
+      const dg = ctx.createLinearGradient(0, deckTop, 0, h)
+      dg.addColorStop(0, '#2a1208'); dg.addColorStop(0.3, '#140805'); dg.addColorStop(1, '#070302')
+      ctx.fillStyle = dg
+      const [a1x] = deckPt(-1, 0), [a2x] = deckPt(1, 0), [b1x] = deckPt(-1, 1), [b2x] = deckPt(1, 1)
+      ctx.beginPath(); ctx.moveTo(a1x, deckTop); ctx.lineTo(a2x, deckTop); ctx.lineTo(b2x, h); ctx.lineTo(b1x, h); ctx.fill()
+      ctx.strokeStyle = 'rgba(255,190,120,0.28)'
+      ctx.lineWidth = 1.2
+      ctx.beginPath()
+      for (const u of [-0.55, 0, 0.45]) { const [x0, y0] = deckPt(u, 0), [x1, y1] = deckPt(u, 1); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1) }
+      ctx.stroke()
+      ctx.setLineDash([10, 14])
+      ctx.strokeStyle = 'rgba(255,230,190,0.22)'
+      ctx.beginPath(); { const [x0, y0] = deckPt(-0.2, 0), [x1, y1] = deckPt(-0.2, 1); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1) } ctx.stroke()
+      ctx.setLineDash([])
+      ctx.globalCompositeOperation = 'lighter'
+      for (let k = 0; k < 14; k++) {
+        const s = (k + 0.5) / 14
+        for (const u of [-1, 1]) {
+          const [x, y] = deckPt(u * 0.98, s)
+          ctx.globalAlpha = 0.7
+          dot(ctx, glow(u < 0 ? '255,170,60' : '90,150,255'), x, y, 2 + s * 5)
+        }
+      }
+      for (const c of crew) {
+        c.ph += 0.08
+        const [x, y] = deckPt(c.side * 0.75, c.s)
+        const sc = 0.4 + c.s * 1.6
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.globalAlpha = 1
+        ctx.fillStyle = '#080302'
+        ctx.fillRect(x - 2 * sc, y - 12 * sc, 4 * sc, 12 * sc)
+        ctx.beginPath(); ctx.arc(x, y - 14 * sc, 2 * sc, 0, TAU); ctx.fill()
+        ctx.globalCompositeOperation = 'lighter'
+        const ax = Math.cos(c.ph) * 7 * sc, ay = -Math.abs(Math.sin(c.ph)) * 8 * sc
+        ctx.globalAlpha = 0.9
+        dot(ctx, glow(c.c), x + ax, y - 10 * sc + ay, 3 * sc + 2)
+        dot(ctx, glow(c.c), x - ax, y - 10 * sc + ay * 0.6, 3 * sc + 2)
+      }
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+      if (--nextLaunch <= 0) { nextLaunch = rnd(220, 320); jets.push({ kind: 'launch', life: 0 }) }
+      if (--nextPass <= 0) {
+        nextPass = rnd(300, 460)
+        const dir = Math.random() < 0.5 ? 1 : -1
+        const y0 = rnd(h * 0.12, h * 0.3), sc = Math.max(0.45, w / 2200)
+        for (let k = 0; k < 4; k++) jets.push({ kind: 'pass', x: dir > 0 ? -80 - k * 80 * sc : w + 80 + k * 80 * sc, y: y0 + k * 22 * sc * (k % 2 ? 1 : -0.4), v: dir * rnd(4.2, 4.6), s: sc, dir, life: 0 })
+      }
       for (let i = steam.length - 1; i >= 0; i--) {
         const p = steam[i]
-        p.x += p.vx; p.y += p.vy; p.r += 0.35; p.life -= 0.008
+        p.x += p.vx; p.y += p.vy; p.r += 0.5; p.life -= 0.01
         if (p.life <= 0) { steam.splice(i, 1); continue }
-        ctx.globalAlpha = p.life * 0.4
+        ctx.globalAlpha = p.life * 0.3
         dot(ctx, steamS, p.x, p.y, p.r)
       }
       ctx.globalAlpha = 1
@@ -341,135 +375,156 @@ function topgunSetup(ctx, w, h) {
         const j = jets[i]
         j.life++
         if (j.kind === 'launch') {
-          if (j.x < w * 0.3) { j.v = Math.min(14, j.v * 1.11 + 0.25) } else { j.a = Math.max(-0.42, j.a - 0.012); j.v = Math.min(16, j.v + 0.08) }
-          j.x += Math.cos(j.a) * j.v; j.y += Math.sin(j.a) * j.v
-          drawJet(ctx, j.x, j.y, j.s, j.a, 1, t)
-          // traînée de chaleur
+          const k = j.life / 90
+          const s = Math.max(0, 1 - k)
+          const [x, y0] = deckPt(-0.2, s)
+          const lift = k > 0.75 ? (k - 0.75) * h * 0.9 : 0
+          const sc = (0.3 + s * s * 2.6) * Math.max(0.8, w / 1200)
+          if (j.life % 2 === 0 && s > 0.2) steam.push({ x: x + rnd(-10, 10) * sc, y: y0, r: 6 * sc, vx: rnd(-0.5, 0.5), vy: -rnd(0.2, 0.8), life: 1 })
+          const yy = y0 - lift - 6 * sc
           ctx.globalCompositeOperation = 'lighter'
-          ctx.globalAlpha = 0.25
-          dot(ctx, sparkle, j.x - Math.cos(j.a) * 50 * j.s, j.y - Math.sin(j.a) * 50 * j.s, 20 * j.s)
+          ctx.globalAlpha = 0.9
+          for (const dx of [-6, 6]) { dot(ctx, glow('255,170,70'), x + dx * sc, yy, 9 * sc); dot(ctx, glow('255,240,210'), x + dx * sc, yy, 3.5 * sc) }
           ctx.globalCompositeOperation = 'source-over'
           ctx.globalAlpha = 1
+          ctx.fillStyle = '#0a0402'
+          ctx.save(); ctx.translate(x, yy); ctx.scale(sc, sc)
+          ctx.beginPath(); ctx.moveTo(-26, 2); ctx.lineTo(-8, -2); ctx.lineTo(-4, -10); ctx.lineTo(-3, -18); ctx.lineTo(0, -6); ctx.lineTo(3, -18); ctx.lineTo(4, -10); ctx.lineTo(8, -2); ctx.lineTo(26, 2); ctx.lineTo(8, 4); ctx.lineTo(-8, 4); ctx.fill()
+          ctx.restore()
+          if (j.life > 120) jets.splice(i, 1)
         } else {
           j.x += j.v
           ctx.save()
           if (j.dir < 0) { ctx.translate(j.x, j.y); ctx.scale(-1, 1); ctx.translate(-j.x, -j.y) }
-          // traînées de condensation
-          ctx.strokeStyle = 'rgba(255,230,200,0.22)'
+          ctx.strokeStyle = 'rgba(255,225,190,0.18)'
           ctx.lineWidth = 1.2
           ctx.beginPath(); ctx.moveTo(j.x - 32 * j.s, j.y); ctx.lineTo(j.x - 32 * j.s - Math.min(j.life * 4, 260), j.y); ctx.stroke()
-          drawJet(ctx, j.x, j.y, j.s, 0, 0.5, t)
+          drawJet(ctx, j.x, j.y, j.s, 0.5, t)
           ctx.restore()
+          if (j.x < -500 || j.x > w + 500) jets.splice(i, 1)
         }
-        if (j.x < -400 || j.x > w + 400 || j.y < -200) jets.splice(i, 1)
       }
+      grain(ctx, w, h)
     },
   }
 }
 
-// ═════════════ Les Affranchis : fumée de cigarette et lumières floues ═════════════
-function smokeSetup(ctx, w, h) {
-  const bokeh = Array.from({ length: Math.round(Math.min(26, w / 50)) }, () => ({
-    x: rnd(w), y: rnd(h * 0.05, h * 0.6), r: rnd(12, 42), v: rnd(0.05, 0.2) * (Math.random() < 0.5 ? -1 : 1), p: rnd(TAU),
-    c: Math.random() < 0.6 ? '255,170,80' : Math.random() < 0.5 ? '255,60,50' : '255,230,170',
-  }))
-  const puff = glow('210,205,200')
+// ═════════════ Les Affranchis : le Copacabana, lampes de table et fumée ═════════════
+function copaSetup(ctx, w, h) {
+  const rows = [{ y: 0.5, s: 0.35, n: 9 }, { y: 0.58, s: 0.5, n: 7 }, { y: 0.69, s: 0.72, n: 5 }, { y: 0.86, s: 1.05, n: 4 }]
+  const lamps = rows.flatMap((r, ri) => Array.from({ length: r.n }, (_, i) => ({ x: (i + 0.5 + (ri % 2) * 0.5) / r.n, y: r.y, s: r.s, p: rnd(TAU) })))
+  const haze = Array.from({ length: 16 }, () => ({ x: rnd(w), y: rnd(h * 0.2, h * 0.8), r: rnd(120, 280), v: rnd(0.05, 0.18), p: rnd(TAU) }))
+  const smoke = glow('200,180,170')
+  const lampG = glow('255,150,80')
+  const cloth = glow('255,225,190')
   const wisps = []
-  const src = () => [w * (w > h ? 0.78 : 0.74), h * (w > h ? 0.74 : 0.8)]
+  const grain = grainLayer(0.14, true)
   let t = 0
   return {
     draw(ctx, w, h) {
       t++
       ctx.clearRect(0, 0, w, h)
+      const sc = Math.max(0.7, Math.min(w, h) / 800)
+      for (const L of lamps) {
+        const x = L.x * w, y = L.y * h, s = L.s * sc
+        const flick = 0.92 + 0.08 * Math.sin(t * 0.07 + L.p)
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.globalAlpha = 1
+        ctx.fillStyle = 'rgb(60,24,20)'
+        ctx.beginPath(); ctx.ellipse(x, y + 10 * s, 46 * s, 12 * s, 0, 0, TAU); ctx.fill()
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalAlpha = 0.5 * flick
+        ctx.save(); ctx.translate(x, y + 9 * s); ctx.scale(1, 0.28); dot(ctx, cloth, 0, 0, 44 * s); ctx.restore()
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.globalAlpha = 1
+        ctx.fillStyle = '#1a0806'
+        ctx.fillRect(x - 1.2 * s, y - 6 * s, 2.4 * s, 14 * s)
+        const sg = ctx.createLinearGradient(0, y - 18 * s, 0, y - 6 * s)
+        sg.addColorStop(0, '#ff8a5a'); sg.addColorStop(1, '#a8241a')
+        ctx.fillStyle = sg
+        ctx.beginPath(); ctx.moveTo(x - 5 * s, y - 18 * s); ctx.lineTo(x + 5 * s, y - 18 * s); ctx.lineTo(x + 9 * s, y - 6 * s); ctx.lineTo(x - 9 * s, y - 6 * s); ctx.fill()
+        ctx.globalCompositeOperation = 'lighter'
+        ctx.globalAlpha = 0.55 * flick
+        dot(ctx, lampG, x, y - 10 * s, 34 * s)
+      }
       ctx.globalCompositeOperation = 'lighter'
-      for (const b of bokeh) {
-        b.x += b.v; b.p += 0.02
-        if (b.x < -60) b.x = w + 60
-        if (b.x > w + 60) b.x = -60
-        ctx.globalAlpha = 0.16 + 0.08 * Math.sin(b.p)
-        dot(ctx, glow(b.c), b.x, b.y, b.r)
+      for (const z of haze) {
+        z.x += z.v; z.p += 0.004
+        if (z.x - z.r > w) z.x = -z.r
+        ctx.globalAlpha = 0.035 + 0.015 * Math.sin(z.p)
+        dot(ctx, smoke, z.x, z.y, z.r)
       }
       ctx.globalCompositeOperation = 'source-over'
-      // fumée qui ondule
-      const [sx, sy] = src()
-      if (t % 2 === 0) wisps.push({ x: sx, y: sy, r: 3, life: 1, ph: t * 0.05, sway: rnd(0.6, 1.4) })
+      const sx = w * 0.86, sy = h * 0.95
+      if (t % 2 === 0) wisps.push({ x: sx, y: sy, r: 2, life: 1, ph: t * 0.05, sway: rnd(0.6, 1.4) })
       for (let i = wisps.length - 1; i >= 0; i--) {
         const p = wisps[i]
         const age = 1 - p.life
-        p.y -= 0.9 + age * 0.6
-        p.x = sx + Math.sin(p.ph + age * 7) * age * 60 * p.sway + age * age * 40
-        p.r += 0.12 + age * 0.22
-        p.life -= 0.0045
+        p.y -= 1 + age * 0.6
+        p.x = sx + Math.sin(p.ph + age * 7) * age * 50 * p.sway - age * age * 60
+        p.r += 0.1 + age * 0.2
+        p.life -= 0.004
         if (p.life <= 0) { wisps.splice(i, 1); continue }
-        ctx.globalAlpha = Math.min(0.07, p.life * 0.1) * (age < 0.05 ? age * 20 : 1)
-        dot(ctx, puff, p.x, p.y, p.r * 1.6)
+        ctx.globalAlpha = Math.min(0.06, p.life * 0.09) * (age < 0.05 ? age * 20 : 1)
+        dot(ctx, smoke, p.x, p.y, p.r * 1.6)
       }
-      // braise de la cigarette
       ctx.globalCompositeOperation = 'lighter'
-      ctx.globalAlpha = 0.7 + 0.3 * Math.sin(t * 0.07)
-      dot(ctx, glow('255,110,40'), sx, sy + 3, 7)
+      ctx.globalAlpha = 0.6 + 0.3 * Math.sin(t * 0.06)
+      dot(ctx, glow('255,110,40'), sx, sy, 6)
       ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-over'
+      grain(ctx, w, h)
     },
   }
 }
 
 // ═════════════ Je suis une légende : Manhattan abandonnée, du jour à la nuit ═════════════
 function legendSetup(ctx, w, h) {
-  const PERIOD = 2700 // ≈ 90 s à 30 i/s
+  const PERIOD = 2700
   const horizon = h * 0.72
-  // Skyline dessinée une fois (silhouette + végétation)
   const bld = new Path2D()
-  const g = {
-    set fillStyle(_) {},
-    fillRect: (x, y, a, b) => bld.rect(x, y, a, b),
-    beginPath() {},
-    arc: (x, y, r) => { bld.moveTo(x + r, y); bld.arc(x, y, r, 0, TAU) },
-    fill() {},
-  }
-  const windows = []
+  const windows = [], boards = []
   let x = -10
   while (x < w + 10) {
     const bw = rnd(28, 70) * (w > h ? 1 : 0.7)
     const bh = rnd(0.18, 0.62) * horizon * (Math.random() < 0.15 ? 1.25 : 1)
     const top = horizon - bh
-    g.fillStyle = '#000'
-    g.fillRect(x, top, bw, bh)
-    if (Math.random() < 0.3) { g.fillRect(x + bw * 0.3, top - bh * 0.12, bw * 0.4, bh * 0.12); g.fillRect(x + bw * 0.48, top - bh * 0.2, 2, bh * 0.08) }
-    // lierre et arbres sur les toits
-    g.fillStyle = '#000'
-    for (let k = 0; k < bw / 7; k++) { g.beginPath(); g.arc(x + rnd(bw), top + rnd(-4, 6), rnd(3, 9), 0, TAU); g.fill() }
-    for (let k = 0; k < 3; k++) { const vx = x + rnd(bw); g.fillRect(vx, top, rnd(1.5, 3), rnd(10, bh * 0.5)) }
+    bld.rect(x, top, bw, bh)
+    if (Math.random() < 0.3) { bld.rect(x + bw * 0.3, top - bh * 0.12, bw * 0.4, bh * 0.12); bld.rect(x + bw * 0.48, top - bh * 0.2, 2, bh * 0.08) }
+    for (let k = 0; k < bw / 7; k++) { const cx = x + rnd(bw), cy = top + rnd(-4, 6), r = rnd(3, 9); bld.moveTo(cx + r, cy); bld.arc(cx, cy, r, 0, TAU) }
+    for (let k = 0; k < 3; k++) bld.rect(x + rnd(bw), top, rnd(1.5, 3), rnd(10, bh * 0.5))
+    if (Math.random() < 0.35 && bh > horizon * 0.3) boards.push({ x: x + bw * 0.12, y: top + bh * rnd(0.25, 0.55), w: bw * 0.76, h: bh * 0.16, c: `${rnd(120, 200) | 0},${rnd(60, 120) | 0},${rnd(40, 90) | 0}` })
     for (let wy = top + 8; wy < horizon - 6; wy += 11) for (let wx = x + 5; wx < x + bw - 6; wx += 9) if (Math.random() < 0.05) windows.push({ x: wx, y: wy, p: rnd(TAU), on: rnd(0.25, 1) })
     x += bw + rnd(0, 6)
   }
-  const mkSky = (color) => {
+  const cars = Array.from({ length: 5 }, () => ({ x: rnd(w), y: horizon + rnd(6, (h - horizon) * 0.5), s: rnd(0.8, 1.3) }))
+  const mkSky = (color, signs) => {
     const c = document.createElement('canvas')
     c.width = Math.ceil(w); c.height = Math.ceil(horizon)
     const cg = c.getContext('2d')
     cg.fillStyle = color
     cg.fill(bld)
+    if (signs) for (const b of boards) { cg.fillStyle = `rgba(${b.c},0.35)`; cg.fillRect(b.x, b.y, b.w, b.h); cg.fillStyle = 'rgba(0,0,0,0.3)'; cg.fillRect(b.x, b.y + b.h * 0.6, b.w, b.h * 0.1) }
     return c
   }
-  const sky = mkSky('#3a2814'), skyDark = mkSky('#04060a')
+  const sky = mkSky('#2e2010', true), skyDark = mkSky('#04060a', false)
   const blades = Array.from({ length: Math.round(w / 3.2) }, () => ({ x: rnd(w), hgt: rnd(h * 0.06, h * 0.2), p: rnd(TAU), c: rnd(0.6, 1) }))
   const pollen = Array.from({ length: 60 }, () => ({ x: rnd(w), y: rnd(h * 0.3, h), p: rnd(TAU), r: rnd(1, 2.4) }))
   const birds = Array.from({ length: 7 }, (_, i) => ({ x: -40 - i * 18, y: h * 0.22 + (i % 3) * 10, p: rnd(TAU) }))
   const deer = []
-  const mote = glow('255,225,160')
-  const eye = glow('255,250,240')
+  const mote = glow('255,225,160'), eye = glow('255,250,240')
+  const grain = grainLayer(0.12, true)
   let t = rnd(PERIOD * 0.05, PERIOD * 0.3) | 0
   const lerp = (a, b, k) => a + (b - a) * k
   const mix = (c1, c2, k) => c1.map((v, i) => Math.round(lerp(v, c2[i], k)))
-  // jour → couchant → nuit → aube
   const KEYS = [
-    [0, [232, 196, 130], [255, 236, 190], 0],
-    [0.3, [214, 120, 60], [255, 190, 120], 0.15],
-    [0.45, [40, 40, 80], [120, 70, 90], 0.75],
-    [0.55, [8, 12, 26], [24, 30, 56], 1],
-    [0.82, [8, 12, 26], [24, 30, 56], 1],
-    [0.92, [120, 110, 150], [255, 170, 130], 0.35],
-    [1, [232, 196, 130], [255, 236, 190], 0],
+    [0, [120, 88, 52], [210, 160, 96], 0],
+    [0.3, [120, 58, 30], [220, 124, 60], 0.15],
+    [0.45, [30, 30, 62], [100, 56, 76], 0.75],
+    [0.55, [6, 9, 20], [20, 26, 48], 1],
+    [0.82, [6, 9, 20], [20, 26, 48], 1],
+    [0.92, [80, 70, 110], [200, 128, 100], 0.35],
+    [1, [120, 88, 52], [210, 160, 96], 0],
   ]
   const phaseAt = (u) => {
     for (let i = 0; i < KEYS.length - 1; i++) {
@@ -487,34 +542,39 @@ function legendSetup(ctx, w, h) {
       sg.addColorStop(0, `rgb(${top})`); sg.addColorStop(1, `rgb(${low})`)
       ctx.fillStyle = sg
       ctx.fillRect(0, 0, w, h)
-      // soleil qui descend puis remonte
       const sunU = u < 0.5 ? u / 0.5 : u > 0.9 ? (u - 0.9) / 0.1 - 1 : 2
       if (sunU < 1.2) {
-        const sy = lerp(h * 0.2, horizon + 40, Math.max(0, sunU))
+        const sy = lerp(h * 0.24, horizon + 40, Math.max(0, sunU))
         ctx.globalCompositeOperation = 'lighter'
-        ctx.globalAlpha = 0.9 * (1 - night)
-        dot(ctx, glow('255,210,140'), w * 0.3, sy, Math.min(w, h) * 0.32)
+        ctx.globalAlpha = 0.7 * (1 - night)
+        dot(ctx, glow('255,200,130'), w * 0.3, sy, Math.min(w, h) * 0.34)
         ctx.globalAlpha = 1 - night * 0.8
-        dot(ctx, glow('255,245,220'), w * 0.3, sy, Math.min(w, h) * 0.07)
+        dot(ctx, glow('255,240,210'), w * 0.3, sy, Math.min(w, h) * 0.06)
         ctx.globalCompositeOperation = 'source-over'
       }
-      // étoiles la nuit
       if (night > 0.3) {
         ctx.fillStyle = '#fff'
-        for (let i = 0; i < 80; i++) { ctx.globalAlpha = (night - 0.3) * (0.4 + 0.4 * Math.sin(i * 7.3 + t * 0.03)); ctx.fillRect((i * 97.3) % w, (i * 53.7) % (horizon * 0.7), 1.2, 1.2) }
+        for (let i = 0; i < 80; i++) { ctx.globalAlpha = Math.max(0, (night - 0.3) * (0.4 + 0.4 * Math.sin(i * 7.3 + t * 0.03))); ctx.fillRect((i * 97.3) % w, (i * 53.7) % (horizon * 0.7), 1.2, 1.2) }
         ctx.globalAlpha = 1
       }
-      // skyline teintée selon l'heure
       ctx.drawImage(sky, 0, 0)
       ctx.globalAlpha = night * 0.92
       ctx.drawImage(skyDark, 0, 0)
       ctx.globalAlpha = 1
-      // rue : asphalte envahi d'herbe
+      const mg = ctx.createLinearGradient(0, horizon - h * 0.14, 0, horizon)
+      mg.addColorStop(0, `rgba(${low},0)`); mg.addColorStop(1, `rgba(${low},${0.5 * (1 - night) + 0.15})`)
+      ctx.fillStyle = mg
+      ctx.fillRect(0, horizon - h * 0.14, w, h * 0.14)
       const rg = ctx.createLinearGradient(0, horizon, 0, h)
-      rg.addColorStop(0, `rgba(${mix([60, 52, 30], [6, 8, 12], night)},1)`); rg.addColorStop(1, `rgba(${mix([22, 20, 10], [2, 3, 6], night)},1)`)
+      rg.addColorStop(0, `rgb(${mix([52, 44, 24], [6, 8, 12], night)})`); rg.addColorStop(1, `rgb(${mix([16, 14, 8], [2, 3, 6], night)})`)
       ctx.fillStyle = rg
       ctx.fillRect(0, horizon, w, h - horizon)
-      // yeux des infectés aux fenêtres, la nuit
+      ctx.fillStyle = `rgb(${mix([22, 16, 8], [2, 2, 4], night)})`
+      for (const c of cars) {
+        ctx.save(); ctx.translate(c.x, c.y); ctx.scale(c.s, c.s)
+        ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-24, -9); ctx.lineTo(-12, -11); ctx.lineTo(-6, -18); ctx.lineTo(12, -18); ctx.lineTo(18, -11); ctx.lineTo(26, -9); ctx.lineTo(27, 0); ctx.fill()
+        ctx.restore()
+      }
       if (night > 0.6) {
         ctx.globalCompositeOperation = 'lighter'
         for (const wd of windows) {
@@ -527,9 +587,8 @@ function legendSetup(ctx, w, h) {
         ctx.globalCompositeOperation = 'source-over'
         ctx.globalAlpha = 1
       }
-      // oiseaux (le jour)
       if (night < 0.5) {
-        ctx.strokeStyle = 'rgba(20,14,8,0.75)'; ctx.lineWidth = 1.3
+        ctx.strokeStyle = 'rgba(20,14,8,0.7)'; ctx.lineWidth = 1.3
         for (const b of birds) {
           b.x += 1.3; b.p += 0.25
           if (b.x > w + 40) b.x = -40 - rnd(300)
@@ -537,12 +596,11 @@ function legendSetup(ctx, w, h) {
           ctx.beginPath(); ctx.moveTo(b.x - 6, b.y - f); ctx.lineTo(b.x, b.y); ctx.lineTo(b.x + 6, b.y - f); ctx.stroke()
         }
       }
-      // cerfs qui traversent Times Square
       if (night < 0.4 && deer.length === 0 && Math.random() < 0.004) {
         const s = Math.max(0.7, w / 1100)
         for (let k = 0; k < 4; k++) deer.push({ x: -60 - k * rnd(40, 70) * s, y: horizon + rnd(8, 30) * s, s: s * rnd(0.85, 1.1), p: rnd(TAU) })
       }
-      ctx.fillStyle = `rgba(${mix([30, 20, 10], [2, 2, 4], night)},1)`
+      ctx.fillStyle = `rgb(${mix([26, 18, 8], [2, 2, 4], night)})`
       for (let i = deer.length - 1; i >= 0; i--) {
         const d = deer[i]
         d.x += 3.4 * d.s; d.p += 0.32
@@ -558,8 +616,7 @@ function legendSetup(ctx, w, h) {
         ctx.restore()
         if (d.x > w + 80) deer.splice(i, 1)
       }
-      // herbes hautes au premier plan
-      ctx.strokeStyle = `rgba(${mix([58, 50, 18], [4, 6, 8], night)},1)`
+      ctx.strokeStyle = `rgb(${mix([48, 42, 16], [4, 6, 8], night)})`
       ctx.lineWidth = 1.6
       ctx.beginPath()
       for (const b of blades) {
@@ -568,18 +625,18 @@ function legendSetup(ctx, w, h) {
         ctx.quadraticCurveTo(b.x + sway * 0.3, h - b.hgt * 0.5, b.x + sway, h - b.hgt)
       }
       ctx.stroke()
-      // pollen dans la lumière
       if (night < 0.7) {
         ctx.globalCompositeOperation = 'lighter'
         for (const p of pollen) {
           p.x += 0.25 + Math.sin(t * 0.01 + p.p) * 0.3; p.y += Math.cos(t * 0.013 + p.p) * 0.2
           if (p.x > w) p.x = 0
-          ctx.globalAlpha = (0.35 + 0.3 * Math.sin(t * 0.05 + p.p)) * (1 - night)
+          ctx.globalAlpha = (0.3 + 0.25 * Math.sin(t * 0.05 + p.p)) * (1 - night)
           dot(ctx, mote, p.x, p.y, p.r * 3)
         }
         ctx.globalCompositeOperation = 'source-over'
         ctx.globalAlpha = 1
       }
+      grain(ctx, w, h)
     },
     destroy() { sky.width = sky.height = skyDark.width = skyDark.height = 0 },
   }
@@ -591,14 +648,15 @@ function wwzSetup(ctx, w, h) {
   const wallX = w * (w > h ? 0.64 : 0.6)
   const wallW = Math.max(26, w * 0.045)
   const wallH = h * 0.42
-  const CYCLE = 1500 // ≈ 50 s
+  const CYCLE = 1500
   const N = Math.round(Math.min(900, w * 0.9))
   const spread = w * 0.28
   const mk = (cold) => ({ x: cold ? rnd(-w * 0.2, wallX) : rnd(-w * 0.25, -10), v: rnd(1.4, 3.2), ph: rnd(TAU), over: false, oy: 0, ovy: 0, ox: 0 })
   const zs = Array.from({ length: N }, () => mk(true))
-  const lightS = glow('255,240,210')
-  const fire = glow('255,120,40')
+  const ash = Array.from({ length: 70 }, () => ({ x: rnd(w), y: rnd(h), v: rnd(0.3, 0.9), p: rnd(TAU) }))
+  const lightS = glow('255,240,210'), fire = glow('255,120,40'), smokeS = glow('34,28,24')
   const helis = [0, 1].map((i) => ({ x: w * (0.25 + i * 0.45), y: h * (0.14 + i * 0.07), p: rnd(TAU), sp: rnd(0.004, 0.007) }))
+  const grain = grainLayer(0.12)
   let t = rnd(500, 950) | 0
   const pileAt = (x, H) => {
     if (x > wallX) return 0
@@ -612,55 +670,57 @@ function wwzSetup(ctx, w, h) {
       const u = (t % CYCLE) / CYCLE
       const H = Math.min(wallH * 1.06, wallH * 1.06 * Math.pow(Math.min(1, u / 0.7), 1.3))
       const spilling = H >= wallH * 0.98
-      // lueurs d'incendies à l'horizon
+      // colonnes de fumée des incendies
+      for (let k = 0; k < 3; k++) {
+        const fx = w * (0.1 + k * 0.18)
+        for (let j = 0; j < 8; j++) {
+          const yy = ground - 20 - j * h * 0.08 - ((t * 0.6 + j * 30) % (h * 0.08))
+          ctx.globalAlpha = 0.3 * (1 - j / 8)
+          dot(ctx, smokeS, fx + Math.sin(t * 0.01 + j) * 20 + j * 12, yy, 40 + j * 16)
+        }
+      }
+      ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'lighter'
-      for (let k = 0; k < 5; k++) { ctx.globalAlpha = 0.18 + 0.08 * Math.sin(t * 0.05 + k * 2); dot(ctx, fire, w * (0.08 + k * 0.11), ground - 10, 90 + k * 12) }
+      for (let k = 0; k < 5; k++) { ctx.globalAlpha = 0.16 + 0.08 * Math.sin(t * 0.05 + k * 2); dot(ctx, fire, w * (0.08 + k * 0.11), ground - 10, 90 + k * 12) }
       ctx.globalCompositeOperation = 'source-over'
       ctx.globalAlpha = 1
-      // projecteurs des hélicoptères
       for (const hl of helis) {
         hl.p += hl.sp
         hl.x += Math.sin(hl.p) * 0.6
         hl.y += Math.cos(hl.p * 1.3) * 0.15
         const tx = wallX - spread * 0.4 + Math.sin(hl.p * 3) * spread * 0.6
         const beam = ctx.createLinearGradient(hl.x, hl.y, tx, ground)
-        beam.addColorStop(0, 'rgba(255,245,220,0.32)'); beam.addColorStop(1, 'rgba(255,245,220,0.04)')
+        beam.addColorStop(0, 'rgba(230,240,255,0.28)'); beam.addColorStop(1, 'rgba(230,240,255,0.03)')
         ctx.fillStyle = beam
         ctx.beginPath(); ctx.moveTo(hl.x - 2, hl.y + 6); ctx.lineTo(tx - 60, ground); ctx.lineTo(tx + 60, ground); ctx.lineTo(hl.x + 2, hl.y + 6); ctx.fill()
       }
-      // le mur
       const wallTop = ground - wallH
+      const cw = w - wallX - wallW
+      for (let k = 0; k < 9; k++) {
+        const bx = wallX + wallW + (k * cw) / 9, bw = cw / 9 - 3, bt = wallTop + wallH * 0.25 - ((k * 53) % 70)
+        ctx.fillStyle = '#121010'
+        ctx.fillRect(bx, bt, bw, ground - bt)
+        if (k === 4) { ctx.beginPath(); ctx.arc(bx + bw / 2, bt, bw / 2, Math.PI, 0); ctx.fill() }
+        ctx.fillStyle = 'rgba(255,190,110,0.3)'
+        for (let wy = bt + 8; wy < ground - 8; wy += 12) for (let wx = bx + 4; wx < bx + bw - 4; wx += 9) if (((wx * 7 + wy * 3) | 0) % 5 === 0) ctx.fillRect(wx, wy, 3, 4)
+      }
       const wg = ctx.createLinearGradient(wallX, 0, wallX + wallW, 0)
-      wg.addColorStop(0, '#5a4c3e'); wg.addColorStop(0.35, '#3a3028'); wg.addColorStop(1, '#14100c')
+      wg.addColorStop(0, '#4c4640'); wg.addColorStop(0.35, '#302c28'); wg.addColorStop(1, '#100e0c')
       ctx.fillStyle = wg
       ctx.fillRect(wallX, wallTop, wallW, wallH)
       ctx.fillStyle = 'rgba(0,0,0,0.35)'
       for (let y = wallTop + 14; y < ground; y += 14) ctx.fillRect(wallX, y, wallW, 1.5)
-      for (let k = 0; k < wallW / 12; k++) ctx.fillRect(wallX + k * 12, wallTop - 7, 7, 7) // créneaux
-      // Jérusalem derrière le mur
-      const cw = w - wallX - wallW
-      for (let k = 0; k < 9; k++) {
-        const bx = wallX + wallW + (k * cw) / 9, bw = cw / 9 - 3, bt = wallTop + wallH * 0.25 - ((k * 53) % 70)
-        ctx.fillStyle = '#16110d'
-        ctx.fillRect(bx, bt, bw, ground - bt)
-        if (k === 4) { ctx.beginPath(); ctx.arc(bx + bw / 2, bt, bw / 2, Math.PI, 0); ctx.fill() }
-        ctx.fillStyle = 'rgba(255,190,110,0.35)'
-        for (let wy = bt + 8; wy < ground - 8; wy += 12) for (let wx = bx + 4; wx < bx + bw - 4; wx += 9) if (((wx * 7 + wy * 3) | 0) % 5 === 0) ctx.fillRect(wx, wy, 3, 4)
-      }
-      // la pile
-      ctx.fillStyle = '#0d0a08'
+      for (let k = 0; k < wallW / 12; k++) ctx.fillRect(wallX + k * 12, wallTop - 7, 7, 7)
+      ctx.fillStyle = '#0b0908'
       ctx.beginPath(); ctx.moveTo(wallX - spread * 1.6, ground)
       for (let x = wallX - spread * 1.6; x <= wallX; x += 6) ctx.lineTo(x, ground - pileAt(x, H) + Math.sin(x * 0.3 + t * 0.4) * 1.5)
       ctx.lineTo(wallX, ground); ctx.fill()
-      // texture grouillante de la pile
-      ctx.fillStyle = '#2a2018'
+      ctx.fillStyle = '#26201c'
       for (let k = 0; k < 260; k++) {
         const x = wallX - Math.abs(rnd(-1, 1) * rnd()) * spread * 1.3
-        const y = ground - rnd() * pileAt(x, H)
-        ctx.fillRect(x, y, 1.6, 2.6)
+        ctx.fillRect(x, ground - rnd() * pileAt(x, H), 1.6, 2.6)
       }
-      // la foule qui court
-      ctx.fillStyle = '#070504'
+      ctx.fillStyle = '#060504'
       for (const z of zs) {
         if (z.over) {
           z.ovy += 0.35; z.oy += z.ovy; z.ox += 1.2
@@ -671,7 +731,7 @@ function wwzSetup(ctx, w, h) {
         }
         z.ph += 0.4
         const surf = pileAt(z.x, H)
-        z.x += z.v * (1 - Math.min(0.6, surf / wallH * 0.6))
+        z.x += z.v * (1 - Math.min(0.6, (surf / wallH) * 0.6))
         if (z.x >= wallX - 2) {
           if (spilling && Math.random() < 0.5) { z.over = true; z.oy = 0; z.ovy = rnd(-2, 0); z.ox = rnd(0, 6); continue }
           z.x = wallX - rnd(4, spread * 0.6)
@@ -682,10 +742,8 @@ function wwzSetup(ctx, w, h) {
         ctx.fillRect(z.x + 0.4 + sway, y - 10, 2.2, 2.4)
         ctx.fillRect(z.x + 2.4, y - 7 + sway, 3, 1.4)
       }
-      // fin de cycle : le mur cède à la marée, fondu
       if (u > 0.94) { ctx.globalAlpha = (u - 0.94) / 0.06; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1 }
       if (u < 0.02) for (const z of zs) { z.over = false; if (z.x > wallX - spread) z.x = rnd(-w * 0.2, wallX - spread) }
-      // hélicoptères
       for (const hl of helis) {
         ctx.fillStyle = '#050403'
         ctx.beginPath(); ctx.ellipse(hl.x, hl.y, 16, 6, 0, 0, TAU); ctx.fill()
@@ -703,35 +761,34 @@ function wwzSetup(ctx, w, h) {
         ctx.globalCompositeOperation = 'source-over'
         ctx.globalAlpha = 1
       }
+      ctx.fillStyle = 'rgba(200,190,180,0.5)'
+      for (const a of ash) {
+        a.y += a.v; a.x += Math.sin(t * 0.02 + a.p) * 0.4 + 0.2
+        if (a.y > h) { a.y = -4; a.x = rnd(w) }
+        ctx.fillRect(a.x, a.y, 1.4, 1.4)
+      }
+      grain(ctx, w, h)
     },
   }
 }
 
 export function renderSeries8(theme, animations) {
-  const L = (setup, props = {}) => <CanvasLayer animate={animations} setup={setup} {...props} />
+  const L = (setup) => <CanvasLayer animate={animations} setup={setup} />
   switch (theme) {
     case 'massacre':
       return (
         <div className="backdrop-layer" aria-hidden="true">
+          <div className="tx-sky" />
           <div className="tx-sun" />
-          <div className="tx-haze" />
-          <svg className="tx-farm" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
-            <path d="M0 300 V262 C200 256 400 266 600 258 C800 252 1000 262 1200 256 C1400 252 1500 258 1600 254 V300 Z" />
-            <g className="house">
-              <path d="M1020 262 V176 L1110 120 L1200 176 V262 Z" />
-              <path d="M1000 262 V206 H1220 V262 Z" />
-              <path d="M996 206 L1110 186 L1224 206 Z" />
-              <rect x="1150" y="132" width="14" height="40" />
-              {[1040, 1080, 1140, 1180].map((x) => <rect key={x} x={x} y="216" width="2" height="46" className="post" />)}
-              <rect x="1096" y="150" width="26" height="22" className="win" />
-            </g>
-            <path d="M1330 262 L1350 110 h6 l20 152 Z M1338 200 h32 M1342 160 h22" stroke="currentColor" strokeWidth="3" />
-            <g className="tx-mill"><g className="blades">{Array.from({ length: 12 }, (_, i) => <rect key={i} x="-3" y="-48" width="6" height="44" transform={`rotate(${i * 30})`} />)}<circle r="6" /></g></g>
-            <path d="M200 262 h4 v-30 h-4 Z M420 262 h3 v-24 h-3 Z M120 236 h340" stroke="currentColor" strokeWidth="2" />
+          <svg className="tx-far" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+            <path d="M1180 300 V250 L1218 226 L1256 250 V300 Z M1172 300 V262 H1270 V300 Z M1236 232 h6 v-14 h-6 Z" />
+            <rect x="1206" y="270" width="8" height="8" className="win" />
+            <path d="M1330 300 L1338 222 h3 l8 78 Z" />
+            <g className="tx-mill"><g className="blades">{Array.from({ length: 12 }, (_, i) => <rect key={i} x="-1.4" y="-20" width="2.8" height="18" transform={`rotate(${i * 30})`} />)}<circle r="3" /></g></g>
+            <path d="M260 300 C262 260 258 240 250 214 M250 214 C236 200 230 190 226 176 M252 230 C270 214 286 206 300 186 M262 250 C276 246 292 236 304 222 M248 222 C240 214 228 212 214 208 M286 206 C292 196 292 188 288 178" className="tree" />
           </svg>
-          <Leatherface />
-          <div className="tx-hooks">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ animationDelay: `${-i * 0.7}s` }} />)}</div>
-          {L(texasSetup)}
+          {L(texasDawnSetup)}
+          <div className="tx-leak" />
           <div className="tx-flash" />
           <div className="tx-vignette" />
         </div>
@@ -741,6 +798,7 @@ export function renderSeries8(theme, animations) {
         <div className="backdrop-layer" aria-hidden="true">
           <div className="is-nebula" />
           {L(gargantuaSetup)}
+          <div className="is-flare" />
           <Endurance />
           <div className="is-vignette" />
         </div>
@@ -751,20 +809,13 @@ export function renderSeries8(theme, animations) {
           <div className="tg-sun" />
           <div className="tg-flare" />
           <div className="tg-sea" />
-          {L(topgunSetup)}
-          <svg className="tg-carrier" viewBox="0 0 1000 220" preserveAspectRatio="xMinYMax slice">
-            <path d="M0 150 H1000 V160 L960 220 H0 Z" />
-            <path d="M0 140 H1000 V150 H0 Z" className="deck" />
-            <path d="M640 140 V70 h30 V50 h12 V30 h4 V50 h16 V70 h26 V140 Z" />
-            <path d="M684 30 V6 M676 14 h18 M698 40 l20 -6" stroke="currentColor" strokeWidth="2.5" />
-            {[30, 220, 520, 860].map((x, i) => (
-              <g key={x} className="crew" style={{ animationDelay: `${-i * 0.45}s` }} transform={`translate(${x} 140)`}>
-                <rect x="-3" y="-22" width="6" height="14" /><circle cy="-26" r="3.5" /><rect x="-3" y="-8" width="2.4" height="8" /><rect x="0.6" y="-8" width="2.4" height="8" />
-                <g className="arm"><rect x="2" y="-21" width="12" height="2.4" /><circle cx="15" cy="-20" r="2.2" className="wand" /></g>
-              </g>
-            ))}
-            <path d="M0 146 H300" className="cat" />
+          <svg className="tg-island" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet">
+            <path d="M120 300 V150 h40 V110 h24 V70 h8 V40 h4 V70 h20 V110 h30 V150 h60 V300 Z" />
+            <path d="M194 40 V8 M184 20 h22 M216 60 l34 -10 M150 120 h-40" className="mast" />
+            <rect x="170" y="126" width="80" height="6" className="lit" />
+            <circle cx="196" cy="8" r="3" className="beacon" />
           </svg>
+          {L(flightDeckSetup)}
           <div className="tg-grade" />
         </div>
       )
@@ -772,27 +823,12 @@ export function renderSeries8(theme, animations) {
       return (
         <div className="backdrop-layer" aria-hidden="true">
           <div className="gf-wall" />
-          {L(smokeSetup)}
+          <div className="gf-sconces"><i /><i /><i /><i /><i /><i /></div>
           <div className="gf-sign">
             <span className="bulbs" />
             <span className="word">Copacabana</span>
           </div>
-          <div className="gf-table" />
-          <svg className="gf-props" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">
-            <g className="bottle">
-              <path d="M70 250 C40 250 34 214 40 190 C46 168 60 160 64 140 V96 H82 V140 C86 160 100 168 106 190 C112 214 106 250 76 250 Z" className="glass" />
-              <path d="M38 196 C48 236 60 248 74 250 C92 248 104 236 108 196 Z" className="straw" />
-              <path d="M62 84 H84 V100 H62 Z" className="wax" /><path d="M62 98 C58 110 60 118 64 122 M84 96 C90 108 86 116 82 120" className="drip" />
-              <rect x="69" y="52" width="8" height="34" rx="2" className="candle" />
-              <path d="M73 50 C66 42 68 30 73 20 C78 30 80 42 73 50 Z" className="flame" />
-            </g>
-            <g className="wine">
-              <path d="M190 250 H230 M210 250 V196 M188 140 C188 172 198 196 210 196 C222 196 232 172 232 140 Z" className="glass" />
-              <path d="M190 160 C192 180 200 192 210 192 C220 192 228 180 230 160 Z" className="red" />
-            </g>
-            <ellipse cx="320" cy="244" rx="40" ry="10" className="tray" />
-            <path d="M296 240 L338 222" className="cig" />
-          </svg>
+          {L(copaSetup)}
           <div className="gf-vignette" />
         </div>
       )
