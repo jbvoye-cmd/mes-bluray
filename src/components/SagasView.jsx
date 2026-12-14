@@ -83,8 +83,8 @@ function SagaCard({ saga: s, urls, onOpen, onWish, index }) {
     >
       <div className="flex items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
         <div className="min-w-0 flex-1">
-          <h2 className="theme-title flex items-center gap-2 font-title text-[20px] leading-tight font-medium text-neutral-50 sm:text-[24px]">
-            <span className="truncate pr-1">{s.name}</span>
+          <h2 className="theme-title flex flex-wrap items-center gap-x-2 gap-y-1 font-title text-[20px] leading-tight font-medium text-neutral-50 sm:text-[24px]">
+            <span className="min-w-0 pr-1 [overflow-wrap:anywhere]">{s.name}</span>
             {complete && (
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold-400/15 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-normal text-gold-300 not-italic ring-1 ring-gold-400/30">
                 <Trophy className="size-3" /> Complète

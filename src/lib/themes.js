@@ -93,6 +93,62 @@ export const THEMES = [
     id: 'maze', name: 'Le Labyrinthe', tagline: 'Les murs bougent, un coureur cherche la sortie',
     meta: '#070906', preview: { bg: 'radial-gradient(circle at 50% 50%, rgba(163,227,91,.35), transparent 30%), repeating-linear-gradient(90deg, #545a50 0 3px, transparent 3px 22px), repeating-linear-gradient(0deg, #545a50 0 3px, transparent 3px 26px), #0c0f0a', accent: '#a3e35b', text: '#eef6e2', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: '0.12em' },
   },
+  {
+    id: 'stark', name: 'Stark', tagline: 'Iron Man · HUD de J.A.R.V.I.S., réacteur ARK, réseau holographique',
+    meta: '#02060c', preview: { bg: 'radial-gradient(circle at 75% 72%, #fff 0 4%, #4fd1ff 8%, rgba(79,209,255,.2) 16%, transparent 30%), repeating-radial-gradient(circle at 75% 72%, transparent 0 18%, rgba(79,209,255,.35) 18.5% 19%), #02060c', accent: '#4fd1ff', text: '#e6f8ff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: '0.2em' },
+  },
+  {
+    id: 'bond', name: '007', tagline: 'Skyfall · le canon du pistolet, fumée dorée, rideau de sang',
+    meta: '#050505', preview: { bg: 'radial-gradient(circle, #f6ecd0 0 9%, transparent 10%), repeating-conic-gradient(#2a2620 0 6deg, #0c0b09 6deg 22.5deg), #050505', accent: '#d4af37', text: '#f6ecd0', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: '0.3em' },
+  },
+  {
+    id: 'silenthill', name: 'Silent Hill', tagline: 'Brouillard, cendres qui tombent… et l\'Autre Monde rouillé',
+    meta: '#121211', preview: { bg: 'radial-gradient(60% 40% at 40% 60%, rgba(220,218,210,.6), transparent), linear-gradient(180deg, #5a5853, #121211)', accent: '#c0563a', text: '#ecebe6', font: "'Fraunces Variable', serif", style: 'normal', tracking: '0.14em' },
+  },
+  {
+    id: 'derry', name: 'Derry', tagline: 'Ça · pluie, ballon rouge, bateau en papier, yeux dans l\'égout',
+    meta: '#0b0f12', preview: { bg: 'radial-gradient(10% 7% at 70% 35%, #e0242c 0 80%, transparent 90%), linear-gradient(transparent 46%, rgba(230,230,230,.5) 46.5% 47%, transparent 47.5%) 70% 0 / 2px 100% no-repeat, linear-gradient(180deg, #1a2228, #0b0f12)', accent: '#e0242c', text: '#f1eee6', font: "'Fraunces Variable', serif", style: 'italic' },
+  },
+  {
+    id: 'killbill', name: 'Kill Bill', tagline: 'Combinaison jaune, coup de katana, pétales de cerisier',
+    meta: '#0a0906', preview: { bg: 'linear-gradient(100deg, transparent 72%, #ffd400 72% 76%, #000 76% 78%, #ffd400 78% 82%, transparent 82%), radial-gradient(40% 30% at 30% 40%, rgba(200,10,20,.35), transparent), #0a0906', accent: '#ffd400', text: '#ffd400', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'panem', name: 'Panem', tagline: 'Hunger Games · geai moqueur, braises, la fille du feu',
+    meta: '#080605', preview: { bg: 'radial-gradient(circle, transparent 38%, rgba(227,164,59,.6) 39% 41%, transparent 42%), radial-gradient(70% 40% at 50% 110%, rgba(255,110,20,.7), transparent), #080605', accent: '#e3a43b', text: '#ffe9c4', font: "'Fraunces Variable', serif", style: 'normal', tracking: '0.2em' },
+  },
+  {
+    id: 'titanic', name: 'Titanic', tagline: 'Atlantique Nord, 1912 · nuit étoilée, iceberg, paquebot illuminé',
+    meta: '#02050b', preview: { bg: 'linear-gradient(170deg, transparent 52%, rgba(185,203,226,.5) 52% 60%, transparent 60%) 0 0 / 50% 68% no-repeat, linear-gradient(180deg, #01030a 0%, #0a1a33 66%, #02050b 68%, #040a16)', accent: '#c9a96e', text: '#f3ead6', font: "'Fraunces Variable', serif", style: 'italic' },
+  },
+  {
+    id: 'twister', name: 'Twister', tagline: 'Tornade EF5, débris, éclairs et radar Doppler',
+    meta: '#0d100e', preview: { bg: 'linear-gradient(80deg, transparent 52%, rgba(160,170,150,.6) 55% 60%, transparent 63%), linear-gradient(180deg, #2c3a33, #3b4a3d 45%, #0d100e)', accent: '#f2b134', text: '#f3f5ee', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'apocalypse', name: 'Apocalypse Now', tagline: 'Soleil de napalm, hélicoptères, jungle en ombres chinoises',
+    meta: '#0d0502', preview: { bg: 'linear-gradient(transparent 78%, #0d0502 78%), radial-gradient(circle at 50% 58%, #fff1c8 0, #ffb347 14%, #ff6a10 26%, transparent 32%), linear-gradient(180deg, #2a0e05, #8a3010 45%, #d9691e 70%)', accent: '#ff7a1a', text: '#ffe6c8', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'encounters', name: 'Rencontres', tagline: 'Rencontres du 3e type · vaisseau mère, Devils Tower, les cinq notes',
+    meta: '#02040c', preview: { bg: 'radial-gradient(50% 14% at 50% 22%, #fff 0, rgba(200,230,255,.6) 30%, transparent 70%), linear-gradient(transparent 70%, #01020a 70%), linear-gradient(180deg, #050a1f, #0b1838)', accent: '#7fd8ff', text: '#f0faff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: '0.24em' },
+  },
+  {
+    id: 'oasis', name: 'OASIS', tagline: 'Ready Player One · les Piles en pixel art, clé de cristal',
+    meta: '#0a0418', preview: { bg: 'linear-gradient(transparent 62%, #2e1860 62% 66%, #3a2550 66% 70%, #24304a 70% 74%, #0a0418 74%), radial-gradient(1px 1px at 30% 20%, #fff, transparent), #0a0418', accent: '#36e0ff', text: '#ffffff', font: 'ui-monospace, Menlo, monospace', style: 'normal', weight: 800 },
+  },
+  {
+    id: 'hogwarts', name: 'Poudlard', tagline: 'Harry Potter · plafond enchanté, bougies flottantes, Vif d\'or',
+    meta: '#07060b', preview: { bg: 'radial-gradient(4% 4% at 30% 30%, #ffd890, transparent), radial-gradient(4% 4% at 65% 45%, #ffd890, transparent), radial-gradient(5% 5% at 50% 70%, #ffd34d, transparent), linear-gradient(180deg, #0b0a1e, #15102a 50%, #07060b)', accent: '#d3a625', text: '#f6e7b6', font: "'Fraunces Variable', serif", style: 'italic' },
+  },
+  {
+    id: 'skynet', name: 'Skynet', tagline: 'Terminator · vision du T-800, verrouillage de cible',
+    meta: '#080202', preview: { bg: 'linear-gradient(#ff3b30, #ff3b30) 30% 30% / 14% 2px no-repeat, linear-gradient(#ff3b30, #ff3b30) 30% 30% / 2px 14% no-repeat, radial-gradient(circle at 50% 50%, #3a0808, #080202 75%)', accent: '#ff3b30', text: '#ffd6d2', font: 'ui-monospace, Menlo, monospace', style: 'normal', tracking: '0.14em' },
+  },
+  {
+    id: 'erebor', name: 'Erebor', tagline: 'Le Hobbit · l\'œil de Smaug, trésor scintillant, braises',
+    meta: '#070402', preview: { bg: 'radial-gradient(22% 9% at 50% 32%, #fff3b0 0, #ffb21a 30%, #d45a00 60%, transparent 70%), radial-gradient(90% 40% at 50% 110%, #8a5010, transparent), #070402', accent: '#ffb547', text: '#ffe6b0', font: "'Fraunces Variable', serif", style: 'normal', tracking: '0.18em' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]
