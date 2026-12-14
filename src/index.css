@@ -2001,3 +2001,8 @@
 @keyframes et-fog { to { opacity: 0.6; transform: translateX(4%); } }
 .et-pines { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 30vh; fill: #01030a; }
 .et-pines.back { height: 38vh; fill: #08122a; opacity: 0.85; }
+
+/* Musique des thèmes */
+.music-pulse { animation: music-pulse 1.6s ease-in-out infinite; }
+@keyframes music-pulse { 50% { transform: scale(1.12); opacity: 0.75; } }
+@media (prefers-reduced-motion: reduce) { .music-pulse { animation: none; } }

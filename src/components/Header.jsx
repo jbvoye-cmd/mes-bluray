@@ -1,4 +1,5 @@
-import { Plus, Film, Heart, Layers, Eye, EyeOff } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Plus, Film, Heart, Layers, Eye, EyeOff, Music, VolumeX } from 'lucide-react'
 
 const TABS = [
   { id: 'collection', label: 'Ma Collection', short: 'Collection', icon: Film },
@@ -6,7 +7,15 @@ const TABS = [
   { id: 'sagas', label: 'Sagas', short: 'Sagas', icon: Layers },
 ]
 
-export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPeek }) {
+export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPeek, music, onMusic, nowPlaying }) {
+  // Titre en cours affiché quelques secondes sous le bouton
+  const [chip, setChip] = useState(null)
+  useEffect(() => {
+    if (!nowPlaying) return setChip(null)
+    setChip(nowPlaying)
+    const t = setTimeout(() => setChip(null), 5000)
+    return () => clearTimeout(t)
+  }, [nowPlaying])
   const tabs = (
     <nav className="flex rounded-2xl bg-ink-900/80 p-1 ring-1 ring-white/8" aria-label="Sections">
       {TABS.map(({ id, label, short, icon: Icon }) => {
@@ -58,6 +67,24 @@ export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPe
           >
             {peek ? <EyeOff className="size-[19px]" /> : <Eye className="size-[19px]" />}
           </button>
+          <div className="peek-keep relative">
+            <button
+              type="button"
+              onClick={onMusic}
+              aria-pressed={music}
+              aria-label={music ? 'Couper la musique du thème' : 'Activer la musique du thème'}
+              title={nowPlaying ? `${nowPlaying.title} — ${nowPlaying.artist}` : music ? 'Couper la musique' : 'Musique du thème'}
+              className={`grid size-11 shrink-0 place-items-center rounded-xl bg-ink-900/80 ring-1 ring-white/10 transition active:scale-95 hover:text-neutral-50 ${music ? 'text-gold-300' : 'text-neutral-500'}`}
+            >
+              {music ? <Music className={`size-[18px] ${nowPlaying ? 'music-pulse' : ''}`} /> : <VolumeX className="size-[19px]" />}
+            </button>
+            {chip && music && (
+              <div className="music-chip animate-pop-in pointer-events-none fixed top-[calc(env(safe-area-inset-top)+4.25rem)] right-3 z-50 w-max max-w-[min(80vw,360px)] rounded-xl bg-ink-850/95 px-3 py-2 text-[12px] leading-tight shadow-xl ring-1 ring-white/10 backdrop-blur">
+                <span className="block truncate font-semibold text-neutral-100">♪ {chip.title}</span>
+                <span className="block truncate text-neutral-400">{chip.artist}</span>
+              </div>
+            )}
+          </div>
           {settings}
           <button
             type="button"

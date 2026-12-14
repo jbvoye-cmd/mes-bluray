@@ -14,6 +14,7 @@ import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
 import ThemePicker from './components/ThemePicker'
 import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn } from './lib/themes'
+import { playTheme, stopMusic, onNowPlaying } from './lib/themeMusic'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
@@ -56,6 +57,8 @@ export default function App() {
   const [animations, setAnimations] = useState(() => loadThemePrefs().animations)
   const [themesOpen, setThemesOpen] = useState(false)
   const [randomOn, setRandomOn] = useState(randomThemeOn)
+  const [musicOn, setMusicOn] = useState(() => localStorage.getItem('mb:music') !== 'off')
+  const [nowPlaying, setNowPlaying] = useState(null)
   const [peek, setPeek] = useState(false)
   const cloud = useCloud(lib)
   const [panel, setPanel] = useState(null) // 'stats' | 'tonight' | 'cloud'
@@ -70,6 +73,14 @@ export default function App() {
   }, [theme, animations])
 
   useEffect(() => localStorage.setItem('mb:themeRandom', randomOn ? 'on' : 'off'), [randomOn])
+
+  // Musique du film (extrait Apple de 30 s en boucle), démarre au premier toucher
+  useEffect(() => onNowPlaying(setNowPlaying), [])
+  useEffect(() => {
+    localStorage.setItem('mb:music', musicOn ? 'on' : 'off')
+    if (musicOn) playTheme(theme)
+    else stopMusic()
+  }, [theme, musicOn])
 
   // iOS garde souvent l'app en mémoire : si on y revient après 10 min, c'est un « nouveau lancement »
   useEffect(() => {
@@ -310,6 +321,9 @@ export default function App() {
       <Header
         peek={peek}
         onPeek={() => setPeek((p) => !p)}
+        music={musicOn}
+        onMusic={() => setMusicOn((m) => !m)}
+        nowPlaying={nowPlaying}
         tab={tab}
         onTab={switchTab}
         counts={counts}
@@ -452,7 +466,7 @@ export default function App() {
       />
 
       {themesOpen && (
-        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} onClose={() => setThemesOpen(false)} />
+        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} music={musicOn} onMusic={setMusicOn} nowPlaying={nowPlaying} onClose={() => setThemesOpen(false)} />
       )}
 
       <Suspense fallback={null}>

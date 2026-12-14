@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Check, X, Sparkles } from 'lucide-react'
 import { THEMES, themeById } from '../lib/themes'
 
-export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, onClose }) {
+export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, music, onMusic, nowPlaying, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -63,6 +63,26 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
           })}
         </div>
 
+        <div className="flex items-center gap-4 border-t border-white/5 px-5 py-3 sm:px-6">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[15px] font-medium text-neutral-100">Musique du film</span>
+            <span className="block truncate text-[12.5px] text-neutral-500">
+              {music && nowPlaying ? (
+                <>♪ {nowPlaying.title} — {nowPlaying.artist}{nowPlaying.link && <> · <a href={nowPlaying.link} target="_blank" rel="noreferrer" className="text-gold-300 underline-offset-2 hover:underline">écouter en entier</a></>}</>
+              ) : 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'}
+            </span>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Musique du film"
+            aria-checked={music}
+            onClick={() => onMusic(!music)}
+            className={`relative h-8 w-14 shrink-0 rounded-full transition ${music ? 'bg-gold-400' : 'bg-ink-600'}`}
+          >
+            <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${music ? 'left-7' : 'left-1'}`} />
+          </button>
+        </div>
         <label className="flex items-center gap-4 border-t border-white/5 px-5 py-3 sm:px-6">
           <span className="flex-1">
             <span className="block text-[15px] font-medium text-neutral-100">Thème surprise</span>
