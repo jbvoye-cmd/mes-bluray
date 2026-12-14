@@ -36,16 +36,16 @@ export default function Header({ tab, onTab, counts, onAdd, settings, peek, onPe
   return (
     <header className={`pt-safe sticky top-0 z-40 border-b transition-colors duration-500 ${peek ? "peek-header border-transparent bg-transparent" : "border-white/5 bg-ink-950/75 backdrop-blur-xl backdrop-saturate-150"}`}>
       <div className="px-safe mx-auto flex max-w-[1500px] items-center gap-3 py-3 sm:gap-4 lg:px-8">
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <img src="./favicon.svg" alt="" className="size-9 rounded-[10px] ring-1 ring-white/10" />
-          <span className="theme-title hidden font-title text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic min-[360px]:inline">
+          <span className="theme-title header-title hidden min-w-0 truncate font-title text-[19px] sm:text-[21px] leading-none font-medium tracking-tight text-neutral-50 italic min-[360px]:inline">
             Mes Blu-ray
           </span>
         </div>
 
         <div className="hidden flex-1 justify-center sm:flex">{tabs}</div>
 
-        <div className="ml-auto flex items-center gap-2.5 sm:ml-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2 sm:ml-0 sm:gap-2.5">
           <button
             type="button"
             onClick={onPeek}
