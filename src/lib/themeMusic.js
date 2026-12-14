@@ -24,7 +24,7 @@ export const TRACKS = {
   mars: { ids: [2173385477, 107471926, 481113662], q: 'Starman David Bowie' },
   gotham: { ids: [904628, 4091744, 4091768], q: 'Why so Serious? Hans Zimmer' },
   shutter: { ids: [497150662, 3069014731, 493883952], q: 'Richter: On the Nature of Daylight Max Richter' },
-  abyss: { ids: [944804432, 109704852, 111778004], q: 'The Abyss Main Title Alan Silvestri' },
+  abyss: { ids: [944804552, 944804522, 944804512], q: 'The Abyss Finale Alan Silvestri' },
   ghostrider: { ids: [2637743052], q: 'Ghost Rider Christopher Young' },
   vegas: { ids: [413733002], q: '2049 Hans Zimmer Blade Runner' },
   maze: { ids: [83740062], q: 'The Maze Runner John Paesano' },
@@ -110,13 +110,13 @@ export async function findTrack(theme) {
   const t = TRACKS[theme]
   if (!t) return null
   const hit = await getMeta(`music-blob:${theme}`)
-  if (hit?.blob) return { ...hit.info, id: hit.id, blob: hit.blob } // déjà en local : pas besoin du réseau
+  if (hit?.blob && (t.ids.includes(hit.id) || hit.q === t.q)) return { ...hit.info, id: hit.id, blob: hit.blob } // déjà en local : pas besoin du réseau
   if (!navigator.onLine) return null
   let lastErr = null
   for (const id of t.ids) {
     try {
       const d = await jsonp(`https://api.deezer.com/track/${id}?output=jsonp`)
-      if (d?.preview && d.readable !== false) return pack(d)
+      if (d?.preview && d.readable !== false) return pack(d, t.q)
       lastErr = new Error(d?.error?.message || 'extrait indisponible')
     } catch (e) { lastErr = new Error(`Deezer injoignable (${e.message})`) }
   }
@@ -124,11 +124,11 @@ export async function findTrack(theme) {
   try {
     const r = await jsonp(`https://api.deezer.com/search?q=${encodeURIComponent(t.q)}&limit=10&output=jsonp`)
     const d = (r?.data || []).find((x) => x.preview && x.readable !== false)
-    if (d) return pack(d)
+    if (d) return pack(d, t.q)
   } catch (e) { lastErr = lastErr || new Error(`Deezer injoignable (${e.message})`) }
   throw lastErr || new Error('extrait indisponible')
 }
-const pack = (d) => ({ id: d.id, url: d.preview, title: d.title_short || d.title, artist: d.artist?.name, link: d.link })
+const pack = (d, q) => ({ id: d.id, q, url: d.preview, title: d.title_short || d.title, artist: d.artist?.name, link: d.link })
 
 // ── Copie locale des extraits (LRU de 10) ──
 async function cachedAudio(theme, track) {
@@ -137,7 +137,7 @@ async function cachedAudio(theme, track) {
   if (!res.ok) throw new Error('extrait indisponible')
   const blob = await res.blob()
   const info = { title: track.title, artist: track.artist, link: track.link }
-  await setMeta(`music-blob:${theme}`, { id: track.id, blob, info })
+  await setMeta(`music-blob:${theme}`, { id: track.id, q: track.q, blob, info })
   const lru = ((await getMeta('music-lru')) || []).filter((t) => t !== theme)
   lru.unshift(theme)
   for (const old of lru.splice(MAX_CACHED)) await setMeta(`music-blob:${old}`, null)
