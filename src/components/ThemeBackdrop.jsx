@@ -3,6 +3,7 @@ import CanvasLayer from './CanvasLayer'
 import { renderMoreBackdrops } from './ThemeBackdrop2'
 import { renderRemastered } from './ThemeBackdrop3'
 import { renderCollectionThemes } from './ThemeBackdrop4'
+import { renderMoreCollectionThemes } from './ThemeBackdrop5'
 
 // ── L'Odyssée : voyage lent dans les étoiles ──
 function starsSetup(ctx, w, h) {
@@ -247,7 +248,7 @@ const Pumpkin = () => (
 )
 
 export default function ThemeBackdrop({ theme, animations }) {
-  const remastered = renderRemastered(theme, animations) ?? renderCollectionThemes(theme, animations)
+  const remastered = renderRemastered(theme, animations) ?? renderCollectionThemes(theme, animations) ?? renderMoreCollectionThemes(theme, animations)
   if (remastered) return remastered
   switch (theme) {
     case 'space2001':

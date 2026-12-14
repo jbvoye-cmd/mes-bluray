@@ -149,6 +149,30 @@ export const THEMES = [
     id: 'erebor', name: 'Erebor', tagline: 'Le Hobbit · l\'œil de Smaug, trésor scintillant, braises',
     meta: '#070402', preview: { bg: 'radial-gradient(22% 9% at 50% 32%, #fff3b0 0, #ffb21a 30%, #d45a00 60%, transparent 70%), radial-gradient(90% 40% at 50% 110%, #8a5010, transparent), #070402', accent: '#ffb547', text: '#ffe6b0', font: "'Fraunces Variable', serif", style: 'normal', tracking: '0.18em' },
   },
+  {
+    id: 'godzilla', name: 'Godzilla', tagline: 'Plaques dorsales qui s\'illuminent, ville en ruines, projecteurs, cendres',
+    meta: '#03060a', preview: { bg: 'linear-gradient(transparent 74%, #020407 74%), radial-gradient(18% 22% at 55% 55%, rgba(155,230,255,.7), transparent 70%), linear-gradient(180deg, #0a1520, #1b2b3a)', accent: '#4cc9ff', text: '#e4f7ff', font: "'Bebas Neue', sans-serif", style: 'normal' },
+  },
+  {
+    id: 'district9', name: 'District 9', tagline: 'Vaisseau immobile au-dessus de Johannesburg, poussière, panneau « Réservé aux humains »',
+    meta: '#0d0905', preview: { bg: 'radial-gradient(48% 12% at 50% 22%, #1d1712 0 90%, transparent 100%), linear-gradient(transparent 84%, #0b0805 84%), linear-gradient(180deg, #6b4a2c, #3c2a18 45%, #0d0905)', accent: '#5ad1a0', text: '#fbf2e4', font: "'Inter Variable', sans-serif", style: 'normal', weight: 800, tracking: '0.14em' },
+  },
+  {
+    id: 'jigsaw', name: 'Saw', tagline: 'Salle de bain crasseuse, ampoule qui grésille, Billy, « Je veux jouer à un jeu »',
+    meta: '#0c0f09', preview: { bg: 'radial-gradient(12% 14% at 70% 65%, #efeae0 0 70%, transparent 75%), linear-gradient(90deg, rgba(0,0,0,.5) 2px, transparent 2px) 0 0 / 18px 18px, linear-gradient(0deg, rgba(0,0,0,.5) 2px, transparent 2px) 0 0 / 18px 18px, #4a5638', accent: '#d8202a', text: '#e8f0d0', font: 'ui-monospace, monospace', style: 'normal' },
+  },
+  {
+    id: 'conjuring', name: 'Conjuring', tagline: 'Maison hantée des années 70, boîte à musique, cache-cache…',
+    meta: '#070605', preview: { bg: 'linear-gradient(90deg, rgba(255,220,160,.35) 0 6%, transparent 14%) 10% 20% / 30% 60% no-repeat, radial-gradient(ellipse at center, #2a2219, #070605 75%)', accent: '#c8b48a', text: '#efe6d2', font: "'Fraunces Variable', serif", style: 'normal', weight: 300 },
+  },
+  {
+    id: 'scarface', name: 'Scarface', tagline: 'Miami 1983 · « The World Is Yours », globe néon, coucher de soleil rose',
+    meta: '#0d0510', preview: { bg: 'radial-gradient(circle at 72% 35%, transparent 15%, #36e6dc 16% 17.5%, transparent 18.5%), linear-gradient(180deg, #1a0a2a, #6a1a5a 45%, #ff7a6a 66%, #10303a 67%, #0d0510)', accent: '#ff4fa0', text: '#ffffff', font: "'Fraunces Variable', serif", style: 'italic', weight: 700 },
+  },
+  {
+    id: 'dayafter', name: "Le Jour d'après", tagline: 'New York gelée · blizzard, statue de la Liberté sous la neige, −72 °C',
+    meta: '#0a0e12', preview: { bg: 'radial-gradient(ellipse at center, transparent 50%, rgba(255,255,255,.55)), linear-gradient(transparent 78%, #d8e6ef 78%), linear-gradient(180deg, #8794a0, #4e5c69 40%, #1b232c)', accent: '#bfe8ff', text: '#ffffff', font: "'Inter Variable', sans-serif", style: 'normal', weight: 800, tracking: '0.12em' },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]
