@@ -108,12 +108,19 @@ export async function findTrack(theme) {
   const key = `mb:music:${theme}`
   try {
     const c = JSON.parse(localStorage.getItem(key) || 'null')
-    if (c && Date.now() - c.at < 30 * 86400e3) return c.none ? null : c
+    if (c && Date.now() - c.at < (c.none ? 86400e3 : 30 * 86400e3)) return c.none ? null : c
   } catch { /* cache illisible */ }
   if (!navigator.onLine) return null
   const [term, artist] = spec
   const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=15&country=FR`
-  const data = await jsonp(url)
+  let data
+  try {
+    const res = await fetch(url) // l'API répond avec Access-Control-Allow-Origin: *
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    data = await res.json()
+  } catch (e) {
+    try { data = await jsonp(url) } catch { throw new Error(`recherche Apple impossible (${e.message})`) }
+  }
   const words = norm(term).split(/\s+/).filter((w) => w.length > 3)
   const ok = (data?.results ?? []).filter((r) => r.previewUrl && norm(r.artistName).includes(artist))
   ok.sort((a, b) => score(b) - score(a))
@@ -143,33 +150,44 @@ async function cachedAudio(theme, url) {
 }
 
 // ── Lecture ──
+// Sur iPhone, le son n'est autorisé qu'après un toucher : le contexte audio est créé
+// et démarré pendant ce geste, puis la musique voulue est lancée.
 let ctx = null
+let unlocked = false
 let current = null // { theme, out, stop }
 let wanted = null
-let listeners = new Set()
-let nowPlaying = null
+let starting = null
+const listeners = new Set()
+let state = { status: 'off' } // off | search | waiting | loading | playing | none | error
 
-const emit = () => listeners.forEach((f) => f(nowPlaying))
-export const onNowPlaying = (f) => { listeners.add(f); f(nowPlaying); return () => listeners.delete(f) }
+const emit = (patch) => { state = patch; listeners.forEach((f) => f(state)) }
+export const onMusicState = (f) => { listeners.add(f); f(state); return () => listeners.delete(f) }
+export const onNowPlaying = (f) => onMusicState((s) => f(s.status === 'playing' ? s.track : null))
 
-function audioCtx() {
-  if (ctx) return ctx
-  const AC = window.AudioContext || window.webkitAudioContext
-  if (!AC) return null
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch { /* Safari < 17 */ }
-  ctx = new AC()
+let armed = false
+function armUnlock() {
+  if (armed) return
+  armed = true
   const unlock = () => {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch { /* Safari < 17 */ }
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return
+    if (!ctx) ctx = new AC()
     if (ctx.state !== 'running') ctx.resume().catch(() => {})
-    // Safari iOS : un son vide joué pendant le geste déverrouille l'audio
-    const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource()
-    s.buffer = b; s.connect(ctx.destination); s.start(0)
+    try { // son vide joué pendant le geste : déverrouille l'audio sur iOS
+      const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource()
+      src.buffer = b; src.connect(ctx.destination); src.start(0)
+    } catch { /* rien */ }
+    if (current?.audio) current.audio.play().catch(() => {})
+    unlocked = true
+    if (wanted && !current) start(wanted)
   }
-  for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, unlock, { capture: true, passive: true })
+  for (const ev of ['touchend', 'pointerup', 'click', 'keydown']) document.addEventListener(ev, unlock, { capture: true, passive: true })
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) ctx.suspend().catch(() => {})
-    else if (wanted) ctx.resume().catch(() => {})
+    if (!ctx) return
+    if (document.hidden) { ctx.suspend().catch(() => {}); current?.audio?.pause() }
+    else if (wanted) { ctx.resume().catch(() => {}); current?.audio?.play().catch(() => {}) }
   })
-  return ctx
 }
 
 /** Boucle d'un AudioBuffer avec fondu enchaîné entre chaque tour */
@@ -200,66 +218,66 @@ function loop(ac, buffer, out) {
 
 function fadeOutCurrent() {
   if (!current) return
-  const { out, stop } = current
+  const c = current
   current = null
+  if (c.audio) { c.stop(); return }
   const t = ctx.currentTime
-  out.gain.cancelScheduledValues(t)
-  out.gain.setValueAtTime(out.gain.value, t)
-  out.gain.linearRampToValueAtTime(0, t + 1.2)
-  setTimeout(() => { stop(); out.disconnect() }, 1400)
+  c.out.gain.cancelScheduledValues(t)
+  c.out.gain.setValueAtTime(c.out.gain.value, t)
+  c.out.gain.linearRampToValueAtTime(0, t + 1.2)
+  setTimeout(() => { c.stop(); c.out.disconnect() }, 1400)
 }
 
-/** Secours sans Web Audio : simple <audio> en boucle (pas de fondu) */
+/** Secours : simple <audio> en boucle (pas de fondu) */
 function playElement(theme, track) {
-  if (wanted !== theme || current) return
   const a = new Audio(track.url)
   a.loop = true
-  a.volume = VOLUME
-  const tryPlay = () => a.play().catch(() => {})
-  tryPlay()
-  const unlock = () => { if (current?.audio === a) tryPlay() }
-  document.addEventListener('touchend', unlock, { capture: true, passive: true })
-  document.addEventListener('click', unlock, { capture: true, passive: true })
-  const onVis = () => (document.hidden ? a.pause() : wanted === theme && tryPlay())
-  document.addEventListener('visibilitychange', onVis)
-  const out = ctx.createGain()
-  current = { theme, out, audio: a, stop: () => {
-    a.pause(); a.src = ''
-    document.removeEventListener('touchend', unlock, true); document.removeEventListener('click', unlock, true)
-    document.removeEventListener('visibilitychange', onVis)
-  } }
-  nowPlaying = { theme, title: track.title, artist: track.artist, link: track.link }
-  emit()
+  a.playsInline = true
+  current = { theme, audio: a, stop: () => { a.pause(); a.removeAttribute('src'); a.load() } }
+  a.play().then(() => emit({ status: 'playing', track: { ...track, theme }, mode: 'simple' }))
+    .catch((e) => emit({ status: 'waiting', track, detail: `lecture bloquée (${e.name})` }))
+  a.addEventListener('playing', () => emit({ status: 'playing', track: { ...track, theme }, mode: 'simple' }))
+}
+
+async function start(theme) {
+  if (starting === theme) return
+  starting = theme
+  try {
+    emit({ status: 'search' })
+    const track = await findTrack(theme)
+    if (wanted !== theme) return
+    if (!track) return emit({ status: 'none' })
+    if (!unlocked) return emit({ status: 'waiting', track })
+    emit({ status: 'loading', track })
+    let buffer = null
+    try {
+      const blob = await cachedAudio(theme, track.url)
+      buffer = await new Promise((res, rej) => blob.arrayBuffer().then((ab) => ctx.decodeAudioData(ab, res, rej), rej))
+    } catch { /* pas de copie possible (CORS) ou format non décodable : lecture simple */ }
+    if (wanted !== theme || current) return
+    if (!buffer) return playElement(theme, track)
+    if (ctx.state !== 'running') ctx.resume().catch(() => {})
+    const out = ctx.createGain()
+    out.gain.setValueAtTime(0, ctx.currentTime)
+    out.gain.linearRampToValueAtTime(VOLUME, ctx.currentTime + 2.5)
+    out.connect(ctx.destination)
+    current = { theme, out, stop: loop(ctx, buffer, out) }
+    emit({ status: 'playing', track: { ...track, theme }, mode: 'webaudio', ctx: ctx.state })
+  } catch (e) {
+    if (wanted === theme) emit({ status: 'error', detail: e.message })
+  } finally {
+    if (starting === theme) starting = null
+  }
 }
 
 /** Joue la musique du thème (ou coupe si theme est null) */
-export async function playTheme(theme) {
+export function playTheme(theme) {
+  armUnlock()
+  if (wanted === theme && (current?.theme === theme || starting === theme)) return
   wanted = theme
-  if (current?.theme === theme) return
-  const ac = audioCtx()
-  if (!ac) return
-  if (theme && ac.state === 'suspended' && !document.hidden) ac.resume().catch(() => {})
   fadeOutCurrent()
-  nowPlaying = null
-  emit()
-  if (!theme) return
-  try {
-    const track = await findTrack(theme)
-    if (!track || wanted !== theme) return
-    let blob
-    try { blob = await cachedAudio(theme, track.url) } catch { return playElement(theme, track) } // pas de CORS : lecture simple
-    const buffer = await new Promise((res, rej) => blob.arrayBuffer().then((ab) => ac.decodeAudioData(ab, res, rej), rej))
-    if (wanted !== theme || current) return
-    const out = ac.createGain()
-    out.gain.setValueAtTime(0, ac.currentTime)
-    out.gain.linearRampToValueAtTime(VOLUME, ac.currentTime + 2.5)
-    out.connect(ac.destination)
-    current = { theme, out, stop: loop(ac, buffer, out) }
-    nowPlaying = { theme, title: track.title, artist: track.artist, link: track.link }
-    emit()
-  } catch {
-    /* hors ligne ou extrait introuvable : pas de musique pour ce thème */
-  }
+  if (!theme) return emit({ status: 'off' })
+  start(theme)
 }
 
 export const stopMusic = () => playTheme(null)

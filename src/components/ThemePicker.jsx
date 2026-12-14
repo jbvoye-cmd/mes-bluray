@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Check, X, Sparkles } from 'lucide-react'
 import { THEMES, themeById } from '../lib/themes'
 
-export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, music, onMusic, nowPlaying, onClose }) {
+export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, music, onMusic, musicState, onClose }) {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -66,10 +66,8 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
         <div className="flex items-center gap-4 border-t border-white/5 px-5 py-3 sm:px-6">
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-medium text-neutral-100">Musique du film</span>
-            <span className="block truncate text-[12.5px] text-neutral-500">
-              {music && nowPlaying ? (
-                <>♪ {nowPlaying.title} — {nowPlaying.artist}{nowPlaying.link && <> · <a href={nowPlaying.link} target="_blank" rel="noreferrer" className="text-gold-300 underline-offset-2 hover:underline">écouter en entier</a></>}</>
-              ) : 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'}
+            <span className="block text-[12.5px] leading-snug text-neutral-500">
+              <MusicStatus on={music} st={musicState} />
             </span>
           </span>
           <button
@@ -118,4 +116,18 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
       </div>
     </div>
   )
+}
+
+function MusicStatus({ on, st = {} }) {
+  if (!on) return 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'
+  const t = st.track
+  switch (st.status) {
+    case 'search': return 'Recherche de l\'extrait…'
+    case 'loading': return `Chargement de « ${t?.title} »…`
+    case 'waiting': return <>♪ {t?.title} — touchez l'écran pour lancer{st.detail ? ` (${st.detail})` : ''}</>
+    case 'playing': return <>♪ {t.title} — {t.artist}{t.link && <> · <a href={t.link} target="_blank" rel="noreferrer" className="text-gold-300 underline-offset-2 hover:underline">écouter en entier</a></>}</>
+    case 'none': return 'Pas d\'extrait trouvé pour ce thème'
+    case 'error': return <span className="text-rose-300">Problème : {st.detail}</span>
+    default: return 'Extrait de 30 s en boucle (Apple Music), dès le premier toucher'
+  }
 }

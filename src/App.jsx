@@ -14,7 +14,7 @@ import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
 import ThemePicker from './components/ThemePicker'
 import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn } from './lib/themes'
-import { playTheme, stopMusic, onNowPlaying } from './lib/themeMusic'
+import { playTheme, stopMusic, onMusicState } from './lib/themeMusic'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
 import { todayISO } from './lib/date'
@@ -58,7 +58,8 @@ export default function App() {
   const [themesOpen, setThemesOpen] = useState(false)
   const [randomOn, setRandomOn] = useState(randomThemeOn)
   const [musicOn, setMusicOn] = useState(() => localStorage.getItem('mb:music') !== 'off')
-  const [nowPlaying, setNowPlaying] = useState(null)
+  const [musicState, setMusicState] = useState({ status: 'off' })
+  const nowPlaying = musicState.status === 'playing' ? musicState.track : null
   const [peek, setPeek] = useState(false)
   const cloud = useCloud(lib)
   const [panel, setPanel] = useState(null) // 'stats' | 'tonight' | 'cloud'
@@ -75,7 +76,7 @@ export default function App() {
   useEffect(() => localStorage.setItem('mb:themeRandom', randomOn ? 'on' : 'off'), [randomOn])
 
   // Musique du film (extrait Apple de 30 s en boucle), démarre au premier toucher
-  useEffect(() => onNowPlaying(setNowPlaying), [])
+  useEffect(() => onMusicState(setMusicState), [])
   useEffect(() => {
     localStorage.setItem('mb:music', musicOn ? 'on' : 'off')
     if (musicOn) playTheme(theme)
@@ -466,7 +467,7 @@ export default function App() {
       />
 
       {themesOpen && (
-        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} music={musicOn} onMusic={setMusicOn} nowPlaying={nowPlaying} onClose={() => setThemesOpen(false)} />
+        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} music={musicOn} onMusic={setMusicOn} musicState={musicState} onClose={() => setThemesOpen(false)} />
       )}
 
       <Suspense fallback={null}>
