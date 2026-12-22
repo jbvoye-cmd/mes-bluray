@@ -317,6 +317,14 @@ export const THEMES = [
     id: 'sunshine', name: 'Sunshine', tagline: 'Le Soleil remplit l\'écran, l\'Icarus II à contre-jour derrière son bouclier d\'or',
     meta: '#0a0401', preview: { bg: 'radial-gradient(circle at 66% 34%, #fffbe6 0, #ffd070 14%, #ff9a24 26%, #c84a08 31%, rgba(255,140,40,.35) 33%, transparent 52%), linear-gradient(200deg, #3a1404, #0a0401 70%)', accent: '#ffb648', text: '#fff4dc', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: '0.3em' },
   },
+  {
+    id: 'kong', name: 'King Kong', tagline: 'L\'aube sur Manhattan, Kong au sommet de l\'Empire State, les biplans qui l\'encerclent',
+    meta: '#140c18', preview: { bg: 'linear-gradient(transparent 74%, #140e1c 74%), linear-gradient(90deg, transparent 66%, #0e0a14 66% 74%, transparent 74%) 0 30% / 100% 70% no-repeat, radial-gradient(circle at 22% 68%, #ffe0a8 0, rgba(255,170,130,.5) 18%, transparent 45%), linear-gradient(180deg, #2a2a52, #a8607a 60%, #f0a888)', accent: '#ffb48a', text: '#fff0e6', font: "'Fraunces Variable', serif", style: 'normal', weight: 700 },
+  },
+  {
+    id: 'queen', name: 'Bohemian Rhapsody', tagline: 'Live Aid, Wembley 1985 · projecteurs, et 72 000 mains qui frappent ensemble',
+    meta: '#07040a', preview: { bg: 'linear-gradient(transparent 70%, #0e0a14 70%), conic-gradient(from 160deg at 30% 6%, transparent 0 8deg, rgba(255,210,90,.45) 8deg 14deg, transparent 14deg), conic-gradient(from 170deg at 70% 6%, transparent 0 8deg, rgba(255,90,160,.45) 8deg 14deg, transparent 14deg), radial-gradient(ellipse 40% 18% at 50% 66%, rgba(255,220,170,.4), transparent 70%), #07040a', accent: '#ffd23a', text: '#fff6e0', font: "'Fraunces Variable', serif", style: 'italic', weight: 700 },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

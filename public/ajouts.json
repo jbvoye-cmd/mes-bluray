@@ -798,6 +798,26 @@
       "list": "wishlist",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/68/Sunshine_poster.jpg",
       "addedAt": "2026-12-14"
+    },
+    {
+      "id": "ajout-king-kong-2005",
+      "title": "King Kong",
+      "year": 2005,
+      "format": "bluray",
+      "genre": "fantastique",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/6/6a/Kingkong_bigfinal1.jpg",
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "ajout-bohemian-rhapsody-2018",
+      "title": "Bohemian Rhapsody",
+      "year": 2018,
+      "format": "bluray",
+      "genre": "drame",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Bohemian_Rhapsody_poster.png",
+      "addedAt": "2026-12-22"
     }
   ],
   "maj": [

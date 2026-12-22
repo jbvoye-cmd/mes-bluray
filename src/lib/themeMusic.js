@@ -6,6 +6,8 @@ import { getMeta, setMeta } from './db'
 
 // thème → morceaux Deezer (le 1er, puis des versions de secours) + recherche de dernier recours
 export const TRACKS = {
+  kong: { ids: [2295972, 2295968, 2295973], q: 'King Kong Central Park James Newton Howard' },
+  queen: { ids: [4091936671, 4091936771, 4091937401], q: 'Bohemian Rhapsody Queen' },
   sunshine: { ids: [74263678, 944805362, 71693447, 2044048387], q: 'Adagio in D Minor John Murphy Sunshine' },
   cinema: { ids: [135875764], q: 'Morricone: Nuovo Cinema Paradiso Ennio Morricone' },
   matrix: { ids: [37211521, 37211611], q: 'Clubbed to Death Rob Dougan' },

@@ -1,8 +1,7 @@
 import CanvasLayer from './CanvasLayer'
 import { glow, dot, grainLayer } from './ThemeBackdrop8'
 
-// Série 10 : Sunshine (Danny Boyle, 2007) — le Soleil qui remplit l'écran,
-// l'Icarus II à contre-jour derrière son immense bouclier doré.
+// Série 10 : Sunshine (2007), King Kong (2005), Bohemian Rhapsody (2018)
 
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a))
 const TAU = Math.PI * 2
@@ -166,6 +165,248 @@ function sunshineSetup(ctx, w, h) {
   }
 }
 
+
+// ── King Kong (2005) : l'aube sur Manhattan, Kong au sommet de l'Empire State, les biplans ──
+function skylineSprite(w, h) {
+  const c = document.createElement('canvas')
+  c.width = w; c.height = h
+  const g = c.getContext('2d')
+  const base = h
+  for (const [layer, col, hMin, hMax, win] of [[0, '#4a3a52', 0.12, 0.3, 0.05], [1, '#2a2034', 0.18, 0.42, 0.1], [2, '#140e1c', 0.1, 0.34, 0.16]]) {
+    let x = -10
+    g.fillStyle = col
+    while (x < w) {
+      const bw = rnd(18, 46) * (1 + layer * 0.3), bh = h * rnd(hMin, hMax)
+      g.fillRect(x, base - bh, bw, bh)
+      if (Math.random() < 0.35) g.fillRect(x + bw * 0.2, base - bh - bh * 0.12, bw * 0.6, bh * 0.12) // gradin art déco
+      if (Math.random() < 0.15) { g.beginPath(); g.moveTo(x + bw * 0.4, base - bh - bh * 0.12); g.lineTo(x + bw * 0.5, base - bh - bh * 0.3); g.lineTo(x + bw * 0.6, base - bh - bh * 0.12); g.fill() }
+      g.fillStyle = `rgba(255,200,120,${win})`
+      for (let i = 0; i < bh / 9; i++) if (Math.random() < 0.25) g.fillRect(x + rnd(2, bw - 4), base - rnd(4, bh - 4), 2, 2)
+      g.fillStyle = col
+      x += bw + rnd(0, 6)
+    }
+  }
+  return c
+}
+
+function empireSprite(H) {
+  const W = H * 0.36
+  const c = document.createElement('canvas')
+  c.width = W; c.height = H
+  const g = c.getContext('2d')
+  const cx = W / 2
+  const tiers = [[0.62, 1.0, 0.98], [0.46, 0.62, 0.8], [0.34, 0.46, 0.62], [0.27, 0.34, 0.48], [0.2, 0.27, 0.36], [0.155, 0.2, 0.26]]
+  const grd = g.createLinearGradient(0, 0, W, 0)
+  grd.addColorStop(0, '#0a0610'); grd.addColorStop(0.5, '#15101c'); grd.addColorStop(0.78, '#2a1e2a'); grd.addColorStop(1, '#0c0812')
+  g.fillStyle = grd
+  for (const [top, bot, wd] of tiers) g.fillRect(cx - (W * wd) / 2, H * top, W * wd, H * (bot - top) + 1)
+  // mât
+  g.beginPath(); g.moveTo(cx - W * 0.09, H * 0.156); g.lineTo(cx - W * 0.05, H * 0.08); g.lineTo(cx - W * 0.02, H * 0.02); g.lineTo(cx, 0); g.lineTo(cx + W * 0.02, H * 0.02); g.lineTo(cx + W * 0.05, H * 0.08); g.lineTo(cx + W * 0.09, H * 0.156); g.fill()
+  // nervures verticales éclairées par l'aube (côté droit)
+  g.fillStyle = 'rgba(255,170,130,0.12)'
+  for (const [top, bot, wd] of tiers) for (let i = 1; i < 6; i++) g.fillRect(cx - (W * wd) / 2 + (W * wd * i) / 6, H * top, 1.2, H * (bot - top))
+  g.fillStyle = 'rgba(255,190,150,0.35)'
+  for (const [top, bot, wd] of tiers) g.fillRect(cx + (W * wd) / 2 - 2, H * top, 2, H * (bot - top))
+  return { c, W, H }
+}
+
+// Kong : silhouette de gorille debout (contour sur 100×100), poing levé vers les avions
+const KONG = [[52, 6], [58, 9], [61, 15], [64, 21], [61, 26], [56, 27], [62, 29], [70, 28], [78, 33], [84, 45], [86, 62], [87, 72], [88, 77], [83, 80], [78, 78], [77, 70], [76, 56], [72, 46], [68, 52], [65, 63], [68, 72], [72, 86], [77, 96], [77, 100], [62, 100], [61, 94], [58, 84], [55, 77], [50, 75], [45, 77], [42, 84], [39, 94], [38, 100], [23, 100], [23, 96], [28, 86], [32, 72], [35, 63], [32, 52], [30, 44], [20, 30], [11, 16], [7, 10], [8, 4], [13, 1], [18, 3], [21, 9], [28, 19], [35, 28], [42, 25], [44, 18], [46, 10]]
+function drawKong(g, x, y, s, breath) {
+  const k = (s * 2) / 100
+  g.save()
+  g.translate(x - 50 * k, y - 100 * k)
+  g.beginPath()
+  KONG.forEach(([px, py], i) => {
+    const yy = py < 60 ? py - breath * (60 - py) * 0.02 : py
+    i ? g.lineTo(px * k, yy * k) : g.moveTo(px * k, yy * k)
+  })
+  g.closePath()
+  g.fillStyle = '#07040a'
+  g.fill()
+  // liseré de l'aube sur le dos et le bras levé
+  g.save(); g.clip()
+  g.strokeStyle = 'rgba(255,175,130,0.45)'; g.lineWidth = 1.6 * k
+  g.stroke()
+  g.restore()
+  g.restore()
+}
+
+function drawBiplane(g, x, y, s, dir, tilt) {
+  g.save(); g.translate(x, y); g.scale(dir, 1); g.rotate(tilt)
+  g.fillStyle = '#0d0810'
+  g.fillRect(-s, -s * 0.12, s * 2, s * 0.24) // fuselage
+  g.fillRect(-s * 0.15, -s * 0.55, s * 0.5, s * 0.12) // aile haute
+  g.fillRect(-s * 0.15, s * 0.1, s * 0.5, s * 0.12) // aile basse
+  g.beginPath(); g.moveTo(-s, -s * 0.1); g.lineTo(-s * 1.15, -s * 0.5); g.lineTo(-s * 0.8, -s * 0.1); g.fill() // dérive
+  g.restore()
+}
+
+function kongSetup(ctx, w, h) {
+  const sky = skylineSprite(w, Math.round(h * 0.42))
+  const tower = empireSprite(Math.round(h * (w > h ? 0.78 : 0.68)))
+  const tx = w * (w > h ? 0.74 : 0.7) - tower.W / 2, ty = h - tower.H
+  const cloud = glow('255,170,150'), gold = glow('255,215,160'), flash = glow('255,240,200')
+  const clouds = Array.from({ length: 16 }, () => ({ x: rnd(w), y: h * rnd(0.08, 0.5), r: rnd(90, 220), v: rnd(0.05, 0.18), a: rnd(0.05, 0.12) }))
+  const planes = Array.from({ length: 4 }, (_, i) => ({ ph: (i / 4) * TAU, r: rnd(0.8, 1.3), dy: rnd(-0.08, 0.06), v: rnd(0.006, 0.01) }))
+  const grain = grainLayer(0.06, true)
+  let t = 0, swing = 0, flashes = []
+  return {
+    draw(ctx, w, h) {
+      t++
+      ctx.clearRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'lighter'
+      ctx.globalAlpha = 0.55
+      dot(ctx, gold, w * 0.22, h * 0.66, h * 0.5) // soleil levant derrière la ville
+      for (const c of clouds) {
+        c.x += c.v
+        if (c.x - c.r > w) c.x = -c.r
+        ctx.globalAlpha = c.a
+        dot(ctx, cloud, c.x, c.y, c.r)
+      }
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.globalAlpha = 1
+      ctx.drawImage(sky, 0, h - sky.height)
+      // brume au pied des tours
+      const hz = ctx.createLinearGradient(0, h * 0.75, 0, h)
+      hz.addColorStop(0, 'rgba(200,130,140,0)'); hz.addColorStop(1, 'rgba(120,70,90,0.35)')
+      ctx.fillStyle = hz; ctx.fillRect(0, h * 0.75, w, h * 0.25)
+      const topX = tx + tower.W / 2, topY = ty + tower.H * 0.16
+      const R = tower.W * 2.2
+      // avions derrière la tour
+      const plane = (p, front) => {
+        const a = p.ph + t * p.v
+        const z = Math.sin(a)
+        if ((z > 0) !== front) return
+        const px = topX + Math.cos(a) * R * p.r, py = topY + h * p.dy + z * 18
+        const sc = (6 + 4 * (z + 1)) * (h / 900) * 1.6
+        drawBiplane(ctx, px, py, sc, Math.sin(a + Math.PI / 2) > 0 ? -1 : 1, Math.cos(a) * 0.15)
+        if (Math.random() < 0.02) flashes.push({ x: px, y: py, l: 6 })
+      }
+      for (const p of planes) plane(p, false)
+      ctx.drawImage(tower.c, tx, ty)
+      swing = 0.5 + 0.5 * Math.sin(t * 0.05)
+      drawKong(ctx, topX - tower.W * 0.04, ty + tower.H * 0.158, tower.W * 0.34, swing)
+      for (const p of planes) plane(p, true)
+      ctx.globalCompositeOperation = 'lighter'
+      flashes = flashes.filter((f) => f.l-- > 0)
+      for (const f of flashes) { ctx.globalAlpha = f.l / 6; dot(ctx, flash, f.x, f.y, 10) }
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+      grain(ctx, w, h)
+    },
+  }
+}
+
+// ── Bohemian Rhapsody : Live Aid, Wembley 1985 ──
+function crowdSprite(w, h) {
+  const c = document.createElement('canvas')
+  c.width = w; c.height = h
+  const g = c.getContext('2d')
+  for (let row = 0; row < 9; row++) {
+    const y = h * (0.12 + row * 0.11), r = 3 + row * 1.6
+    g.fillStyle = `rgb(${8 + row * 2},${5 + row},${12 + row * 2})`
+    for (let x = -r; x < w + r; x += r * rnd(1.6, 2.1)) {
+      const yy = y + rnd(-r * 0.4, r * 0.4)
+      g.beginPath(); g.arc(x, yy, r, 0, TAU); g.fill()
+      g.fillRect(x - r * 1.3, yy + r * 0.6, r * 2.6, h)
+    }
+  }
+  return c
+}
+
+function liveAidSetup(ctx, w, h) {
+  const crowdH = Math.round(h * 0.34)
+  const crowd = crowdSprite(w, crowdH)
+  const cy = h - crowdH
+  const hands = Array.from({ length: Math.round(w / 9) }, () => ({ x: rnd(w), row: Math.floor(rnd(9)), p: rnd(TAU) }))
+  const colors = ['255,210,90', '255,90,160', '120,160,255', '255,255,255']
+  const beams = Array.from({ length: 6 }, (_, i) => ({ x: w * (0.1 + i * 0.16), c: colors[i % colors.length], p: rnd(TAU), v: rnd(0.008, 0.016) }))
+  const spark = glow('255,250,235'), haze = glow('255,200,150'), stageG = glow('255,220,170')
+  const stageY = cy - h * 0.06
+  const grain = grainLayer(0.07)
+  let t = 0, clap = 0
+  return {
+    draw(ctx, w, h) {
+      t++
+      ctx.clearRect(0, 0, w, h)
+      // structure de la scène
+      ctx.strokeStyle = 'rgba(60,50,70,0.9)'; ctx.lineWidth = 2
+      const trussY = h * 0.08
+      ctx.beginPath(); ctx.moveTo(0, trussY); ctx.lineTo(w, trussY); ctx.moveTo(0, trussY + 14); ctx.lineTo(w, trussY + 14); ctx.stroke()
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      for (let x = 0; x < w; x += 14) { ctx.moveTo(x, trussY); ctx.lineTo(x + 14, trussY + 14) }
+      ctx.stroke()
+      // faisceaux
+      ctx.globalCompositeOperation = 'lighter'
+      for (const b of beams) {
+        const a = Math.PI / 2 + Math.sin(t * b.v + b.p) * 0.55
+        const len = h * 1.1, spread = 0.07
+        const g = ctx.createLinearGradient(b.x, trussY, b.x + Math.cos(a) * len, trussY + Math.sin(a) * len)
+        g.addColorStop(0, `rgba(${b.c},0.35)`); g.addColorStop(1, `rgba(${b.c},0)`)
+        ctx.fillStyle = g
+        ctx.beginPath(); ctx.moveTo(b.x, trussY + 14)
+        ctx.lineTo(b.x + Math.cos(a - spread) * len, trussY + Math.sin(a - spread) * len)
+        ctx.lineTo(b.x + Math.cos(a + spread) * len, trussY + Math.sin(a + spread) * len)
+        ctx.fill()
+        ctx.globalAlpha = 0.9; dot(ctx, spark, b.x, trussY + 16, 14); ctx.globalAlpha = 1
+      }
+      ctx.globalAlpha = 0.2
+      dot(ctx, haze, w * 0.5, stageY, w * 0.45)
+      ctx.globalAlpha = 0.5
+      dot(ctx, stageG, w * 0.5, stageY - h * 0.05, h * 0.16)
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+      // bord de scène éclairé
+      ctx.fillStyle = '#0c0810'; ctx.fillRect(w * 0.2, stageY, w * 0.6, h * 0.025)
+      ctx.globalCompositeOperation = 'lighter'
+      for (let i = 0; i < 9; i++) { ctx.globalAlpha = 0.6; dot(ctx, spark, w * (0.22 + i * 0.07), stageY + h * 0.012, 6) }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
+      // le chanteur, poing levé, demi pied de micro
+      const fx = w * 0.5, fy = stageY, s = h * 0.045
+      const up = 0.5 + 0.5 * Math.sin(t * 0.03)
+      ctx.fillStyle = '#08050c'
+      ctx.beginPath() // jambes écartées (jean)
+      ctx.moveTo(fx - s * 0.3, fy - s * 1.0); ctx.lineTo(fx - s * 0.62, fy); ctx.lineTo(fx - s * 0.42, fy); ctx.lineTo(fx, fy - s * 0.7)
+      ctx.lineTo(fx + s * 0.42, fy); ctx.lineTo(fx + s * 0.62, fy); ctx.lineTo(fx + s * 0.3, fy - s * 1.0); ctx.fill()
+      ctx.fillStyle = '#d8d2c8' // débardeur blanc
+      ctx.beginPath(); ctx.moveTo(fx - s * 0.32, fy - s * 1.0); ctx.lineTo(fx - s * 0.36, fy - s * 1.75); ctx.lineTo(fx + s * 0.36, fy - s * 1.75); ctx.lineTo(fx + s * 0.32, fy - s * 1.0); ctx.fill()
+      ctx.fillStyle = '#08050c'
+      ctx.beginPath(); ctx.arc(fx, fy - s * 2.02, s * 0.22, 0, TAU); ctx.fill() // tête
+      ctx.fillRect(fx - s * 0.08, fy - s * 1.85, s * 0.16, s * 0.12) // cou
+      ctx.strokeStyle = '#08050c'; ctx.lineCap = 'round'; ctx.lineWidth = s * 0.15
+      const hx = fx + s * 0.55, hy = fy - s * (2.6 + up * 0.3)
+      ctx.beginPath(); ctx.moveTo(fx + s * 0.3, fy - s * 1.7); ctx.lineTo(fx + s * 0.5, fy - s * 2.15); ctx.lineTo(hx, hy); ctx.stroke() // bras levé
+      ctx.beginPath(); ctx.moveTo(fx - s * 0.3, fy - s * 1.7); ctx.lineTo(fx - s * 0.6, fy - s * 1.35); ctx.lineTo(fx - s * 0.5, fy - s * 1.05); ctx.stroke() // main sur la hanche
+      ctx.lineWidth = s * 0.07; ctx.strokeStyle = '#2a2530'
+      ctx.beginPath(); ctx.moveTo(hx - s * 0.25, hy + s * 0.75); ctx.lineTo(hx + s * 0.1, hy - s * 0.5); ctx.stroke() // demi pied de micro
+      // foule
+      ctx.drawImage(crowd, 0, cy)
+      // mains levées, qui frappent ensemble (« Radio Ga Ga »)
+      const ph = (t % 90) / 90
+      clap = ph < 0.06 || (ph > 0.12 && ph < 0.18) ? 1 : 0
+      ctx.strokeStyle = 'rgba(14,10,18,1)'
+      for (const hd of hands) {
+        const ry = cy + crowdH * (0.12 + hd.row * 0.11), r = 3 + hd.row * 1.6
+        const lift = r * (2.6 + Math.sin(t * 0.06 + hd.p) * 0.4)
+        ctx.lineWidth = Math.max(1.5, r * 0.45)
+        const sp = clap ? r * 0.15 : r * 0.9
+        ctx.beginPath()
+        ctx.moveTo(hd.x - r * 0.8, ry); ctx.lineTo(hd.x - sp, ry - lift)
+        ctx.moveTo(hd.x + r * 0.8, ry); ctx.lineTo(hd.x + sp, ry - lift)
+        ctx.stroke()
+      }
+      // flashs d'appareils photo
+      ctx.globalCompositeOperation = 'lighter'
+      for (let i = 0; i < 2; i++) if (Math.random() < 0.25) { ctx.globalAlpha = rnd(0.4, 0.9); dot(ctx, spark, rnd(w), cy + rnd(crowdH * 0.1, crowdH), rnd(4, 9)) }
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+      grain(ctx, w, h)
+    },
+  }
+}
+
 export function renderSeries10(theme, animations) {
   switch (theme) {
     case 'sunshine':
@@ -175,6 +416,22 @@ export function renderSeries10(theme, animations) {
           <CanvasLayer animate={animations} setup={sunshineSetup} />
           <div className="sun-flare" />
           <div className="sun-vignette" />
+        </div>
+      )
+    case 'kong':
+      return (
+        <div className="backdrop-layer" aria-hidden="true">
+          <div className="kk-sky" />
+          <CanvasLayer animate={animations} setup={kongSetup} />
+          <div className="kk-vignette" />
+        </div>
+      )
+    case 'queen':
+      return (
+        <div className="backdrop-layer" aria-hidden="true">
+          <div className="qn-sky" />
+          <CanvasLayer animate={animations} setup={liveAidSetup} />
+          <div className="qn-vignette" />
         </div>
       )
     default:

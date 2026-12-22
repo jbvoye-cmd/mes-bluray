@@ -2068,3 +2068,15 @@
 .ff-steel::before { content: ''; position: absolute; inset: 9px; border-radius: 3px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fa) 75%, #000), 0 0 0 1px rgb(255 255 255 / 0.4); }
 .ff-steel .ff-c { width: 9px; height: 9px; margin: 4px; border-radius: 50%; background: linear-gradient(45deg, transparent 42%, rgb(0 0 0 / 0.6) 43% 57%, transparent 58%), radial-gradient(circle at 35% 35%, #fff, #8a9098 60%, #3a3e44); box-shadow: 0 1px 1px rgb(0 0 0 / 0.6); }
 .fs-bar { padding-top: max(env(safe-area-inset-top), 12px); padding-bottom: 22px; margin-bottom: -10px; background: linear-gradient(180deg, rgb(5 5 7 / 0.96) 62%, rgb(5 5 7 / 0)); }
+
+/* ── King Kong ── */
+[data-theme='kong'] { --color-ink-950: #0e0812; --color-ink-900: #160e1a; --color-ink-850: #1e1422; --color-ink-800: #281a2c; --color-ink-700: #3a2640; --color-ink-600: #523856; --color-gold-300: #ffd2b4; --color-gold-400: #ffb48a; --color-gold-500: #ee9468; --color-gold-600: #b8684a; --color-on-accent: #1e0c06; --font-title: 'Fraunces Variable', serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.06em; --accent-glow: rgb(255 180 138 / 0.45); --app-bg: linear-gradient(180deg, #1a1a36 0%, #4a2a48 45%, #6a3a4a 70%, #1a1018 100%); }
+[data-theme='kong'] .theme-title { color: #fff0e6; text-shadow: 0 2px 0 #3a1a20, 0 0 26px rgb(255 160 120 / 0.45); }
+.kk-sky { position: absolute; inset: 0; background: radial-gradient(70% 45% at 22% 72%, rgb(255 210 150 / 0.55), transparent 70%), linear-gradient(180deg, #1c1c3e 0%, #4a2e58 32%, #a8607a 62%, #f0a888 86%, #ffcf9a 100%); }
+.kk-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(10 6 14 / 0.6)), linear-gradient(180deg, rgb(10 6 14 / 0.35), transparent 30%, transparent 60%, rgb(10 6 14 / 0.55)); }
+
+/* ── Bohemian Rhapsody ── */
+[data-theme='queen'] { --color-ink-950: #07040a; --color-ink-900: #0e0a14; --color-ink-850: #15101c; --color-ink-800: #1e1726; --color-ink-700: #2e2438; --color-ink-600: #45384f; --color-gold-300: #ffe48a; --color-gold-400: #ffd23a; --color-gold-500: #eeb420; --color-gold-600: #b88412; --color-on-accent: #1a1000; --font-title: 'Fraunces Variable', serif; --title-style: italic; --title-case: none; --title-tracking: 0; --accent-glow: rgb(255 210 58 / 0.45); --app-bg: radial-gradient(120% 70% at 50% 100%, #2a1a30 0%, #0e0a14 55%, #07040a 100%); }
+[data-theme='queen'] .theme-title { color: #fff6e0; text-shadow: 0 0 22px rgb(255 210 58 / 0.5), 0 0 60px rgb(255 90 160 / 0.25); }
+.qn-sky { position: absolute; inset: 0; background: radial-gradient(60% 35% at 50% 62%, rgb(255 200 140 / 0.18), transparent 70%), linear-gradient(180deg, #050308, #120a18 60%, #1a1020); }
+.qn-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(5 3 8 / 0.7)); }
