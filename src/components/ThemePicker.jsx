@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
-import { Check, X, Sparkles } from 'lucide-react'
+import { Check, X, Sparkles, Lock } from 'lucide-react'
 import { THEMES, themeById } from '../lib/themes'
 
-export default function ThemePicker({ theme, animations, onTheme, onAnimations, random, onRandom, music, onMusic, musicState, onClose }) {
+export default function ThemePicker({ owned, theme, animations, onTheme, onAnimations, random, onRandom, music, onMusic, musicState, onClose }) {
+  const list = owned ? THEMES.filter((t) => owned.includes(t.id)) : THEMES
+  const locked = THEMES.length - list.length
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -29,9 +31,15 @@ export default function ThemePicker({ theme, animations, onTheme, onAnimations, 
         <p className="border-b border-white/5 px-5 py-2.5 text-[13px] leading-snug text-neutral-400 sm:px-6">
           <span className="font-medium text-gold-300">{themeById(theme).name}</span> · {themeById(theme).tagline}
         </p>
+        {locked > 0 && (
+          <p className="flex items-center gap-2 border-b border-white/5 px-5 py-2 text-[12.5px] leading-snug text-neutral-500 sm:px-6">
+            <Lock className="size-3.5 shrink-0 text-gold-400/70" />
+            {list.length} thèmes débloqués · chaque nouveau Blu-ray de la collection débloque le thème de son film
+          </p>
+        )}
 
         <div className="grid min-h-0 auto-rows-max grid-cols-4 gap-2 overflow-y-auto overscroll-contain p-3 sm:grid-cols-5 sm:gap-3 sm:p-5 lg:grid-cols-8">
-          {THEMES.map((t) => {
+          {list.map((t) => {
             const on = t.id === theme
             return (
               <button

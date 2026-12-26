@@ -73,6 +73,7 @@ export const TRACKS = {
   topgun: { ids: [91018591, 7675051, 4208400], q: 'Danger Zone Kenny Loggins' },
   goodfellas: { ids: [70594966], q: 'Rags to Riches (with Percy Faith & His Orchestra) Tony Bennett' },
   legend: { ids: [530300641, 1768222527, 538655212], q: 'Three Little Birds Bob Marley & The Wailers' },
+  wotw: { ids: [4181102, 4181116, 4181107], q: 'War of the Worlds Prologue John Williams' },
   wwz: { ids: [60946218, 60946217], q: 'The 2nd Law: Isolated System Muse' },
   percy: { ids: [2585564522], q: 'Percy Jackson Lightning Thief Bear McCreary' },
   thebatman: { ids: [13693508, 13693495, 1105741], q: 'Something In The Way Nirvana' },

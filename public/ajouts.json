@@ -818,6 +818,26 @@
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/2e/Bohemian_Rhapsody_poster.png",
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "ajout-world-war-z-2013",
+      "title": "World War Z",
+      "year": 2013,
+      "format": "bluray",
+      "genre": "horreur",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/d/dc/World_War_Z_poster.jpg",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-la-guerre-des-mondes-2005",
+      "title": "La Guerre des mondes",
+      "year": 2005,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/83/War_of_the_Worlds_2005_poster.jpg",
+      "addedAt": "2026-12-26"
     }
   ],
   "maj": [

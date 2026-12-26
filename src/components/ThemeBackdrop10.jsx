@@ -1,7 +1,7 @@
 import CanvasLayer from './CanvasLayer'
 import { glow, dot, grainLayer } from './ThemeBackdrop8'
 
-// Série 10 : Sunshine (2007), King Kong (2005), Bohemian Rhapsody (2018)
+// Série 10 : Sunshine (2007), King Kong (2005), Bohemian Rhapsody (2018), La Guerre des mondes (2005)
 
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a))
 const TAU = Math.PI * 2
@@ -407,6 +407,156 @@ function liveAidSetup(ctx, w, h) {
   }
 }
 
+// ── La Guerre des mondes (2005) : tripodes dans la fumée, rayon ardent, cendres ──
+function ruinsSprite(w, h) {
+  const c = document.createElement('canvas')
+  c.width = w; c.height = h
+  const g = c.getContext('2d')
+  g.fillStyle = '#0b0809'
+  let x = -10
+  while (x < w) {
+    const bw = rnd(30, 70), bh = h * rnd(0.25, 0.55), roof = bh * rnd(0.25, 0.45)
+    if (Math.random() < 0.18) { // arbre mort
+      g.strokeStyle = '#0b0809'; g.lineWidth = 3; g.lineCap = 'round'
+      const tx = x + bw / 2
+      g.beginPath(); g.moveTo(tx, h); g.lineTo(tx, h - bh * 1.3)
+      for (let i = 0; i < 5; i++) { const yy = h - bh * rnd(0.6, 1.25); g.moveTo(tx, yy); g.lineTo(tx + rnd(-22, 22), yy - rnd(8, 26)) }
+      g.stroke()
+    } else if (Math.random() < 0.1) { // clocher
+      g.fillRect(x, h - bh * 1.2, bw * 0.5, bh * 1.2)
+      g.beginPath(); g.moveTo(x, h - bh * 1.2); g.lineTo(x + bw * 0.25, h - bh * 2.1); g.lineTo(x + bw * 0.5, h - bh * 1.2); g.fill()
+    } else { // maison au toit pointu, parfois éventrée
+      g.fillRect(x, h - bh, bw, bh)
+      g.beginPath(); g.moveTo(x - 3, h - bh); g.lineTo(x + bw / 2, h - bh - roof); g.lineTo(x + bw + 3, h - bh)
+      if (Math.random() < 0.4) { g.lineTo(x + bw * 0.7, h - bh - roof * 0.2); g.lineTo(x + bw * 0.55, h - bh - roof * 0.6) }
+      g.fill()
+      g.fillStyle = 'rgba(255,120,40,0.35)'
+      if (Math.random() < 0.3) g.fillRect(x + bw * 0.25, h - bh * 0.6, 4, 5)
+      g.fillStyle = '#0b0809'
+    }
+    if (Math.random() < 0.2) { g.fillRect(x + bw + 4, h - bh * 1.5, 3, bh * 1.5); g.fillRect(x + bw - 4, h - bh * 1.45, 18, 2) } // poteau électrique
+    x += bw + rnd(4, 26)
+  }
+  return c
+}
+
+function drawTripod(g, T, t, col, ray) {
+  const { x, y, s } = T
+  // jambes : trois appuis qui avancent à tour de rôle
+  g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round'; g.lineJoin = 'round'
+  for (let i = 0; i < 3; i++) {
+    const ph = t * T.v + (i * TAU) / 3
+    const lift = Math.max(0, Math.sin(ph))
+    const fx = x + (i - 1) * s * 0.9 + Math.cos(ph) * s * 0.35, fy = T.ground - lift * s * 0.15
+    const hx = x + (i - 1) * s * 0.18, hy = y + s * 0.2
+    const kx = (hx + fx) / 2 + (i - 1) * s * 0.35, ky = hy + (fy - hy) * 0.32 - s * 0.25
+    g.lineWidth = s * 0.07
+    g.beginPath(); g.moveTo(hx, hy); g.lineTo(kx, ky); g.stroke()
+    g.lineWidth = s * 0.05
+    g.beginPath(); g.moveTo(kx, ky); g.lineTo(fx, fy); g.stroke()
+    g.beginPath(); g.arc(kx, ky, s * 0.05, 0, TAU); g.fill()
+  }
+  // tentacules qui pendent sous la tête
+  g.lineWidth = s * 0.012
+  for (let i = 0; i < 5; i++) {
+    const ox = x + (i - 2) * s * 0.08
+    g.beginPath(); g.moveTo(ox, y + s * 0.18)
+    g.bezierCurveTo(ox + Math.sin(t * 0.04 + i) * s * 0.12, y + s * 0.45, ox + Math.sin(t * 0.03 + i * 2) * s * 0.2, y + s * 0.6, ox + Math.sin(t * 0.05 + i) * s * 0.1, y + s * (0.7 + i * 0.04))
+    g.stroke()
+  }
+  // tête : carapace aplatie, mufle vers l'avant
+  const d = T.dir
+  g.beginPath()
+  g.moveTo(x - d * s * 0.55, y + s * 0.05)
+  g.bezierCurveTo(x - d * s * 0.5, y - s * 0.22, x + d * s * 0.2, y - s * 0.3, x + d * s * 0.62, y - s * 0.02)
+  g.lineTo(x + d * s * 0.5, y + s * 0.12)
+  g.bezierCurveTo(x + d * s * 0.2, y + s * 0.24, x - d * s * 0.3, y + s * 0.24, x - d * s * 0.55, y + s * 0.05)
+  g.fill()
+  // l'œil du rayon
+  const ex = x + d * s * 0.5, ey = y + s * 0.03
+  g.globalCompositeOperation = 'lighter'
+  g.globalAlpha = 0.35 + (ray ? 0.65 : 0.25 * Math.sin(t * 0.08) ** 2)
+  dot(g, T.eye, ex, ey, s * (ray ? 0.25 : 0.1))
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'
+  return { ex, ey }
+}
+
+function wotwSetup(ctx, w, h) {
+  const ground = h * 0.86
+  const ruins = ruinsSprite(w, Math.round(h * 0.16))
+  const fire = glow('255,110,30'), smoke = glow('70,60,60'), ash = glow('220,200,190'), white = glow('235,245,255'), red = glow('255,60,40')
+  const land = w > h
+  const tripods = [
+    { x: w * (land ? 0.78 : 0.7), s: h * (land ? 0.34 : 0.26), lift: 0.62, v: 0.018, dx: -0.06, col: '#090607', far: false },
+    { x: w * 0.22, s: h * 0.16, lift: 0.4, v: 0.024, dx: 0.04, col: '#3a2f30', far: true },
+    { x: w * 0.5, s: h * 0.1, lift: 0.3, v: 0.03, dx: -0.03, col: '#5a4644', far: true },
+  ].map((T) => ({ ...T, ground: T.far ? ground - h * 0.02 : ground + h * 0.02, dir: T.dx < 0 ? -1 : 1, eye: T.far ? red : white }))
+  const fires = Array.from({ length: 14 }, () => ({ x: rnd(w), r: rnd(40, 110), p: rnd(TAU) }))
+  const puffs = Array.from({ length: 22 }, () => ({ x: rnd(w), y: rnd(h * 0.2, ground), r: rnd(100, 240), v: rnd(0.1, 0.3), a: rnd(0.15, 0.3) }))
+  const flakes = Array.from({ length: 90 }, () => ({ x: rnd(w), y: rnd(h), v: rnd(0.3, 1), r: rnd(0.8, 2.2), p: rnd(TAU) }))
+  const grain = grainLayer(0.07, true)
+  let t = 0, ray = null, blasts = [], next = 90
+  return {
+    draw(ctx, w, h) {
+      t++
+      ctx.clearRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'lighter'
+      for (const f of fires) { ctx.globalAlpha = 0.25 + 0.12 * Math.sin(t * 0.07 + f.p); dot(ctx, fire, f.x, ground, f.r) }
+      ctx.globalCompositeOperation = 'source-over'
+      for (const p of puffs) {
+        p.x += p.v; if (p.x - p.r > w) { p.x = -p.r; p.y = rnd(h * 0.2, ground) }
+        ctx.globalAlpha = p.a; dot(ctx, smoke, p.x, p.y, p.r)
+      }
+      ctx.globalAlpha = 1
+      // tripodes du plus lointain au plus proche
+      let eyePos = null
+      for (const T of [tripods[2], tripods[1], tripods[0]]) {
+        T.x += T.dx * 0.25
+        if (T.x < -T.s * 2) T.x = w + T.s * 1.5
+        if (T.x > w + T.s * 2) T.x = -T.s * 1.5
+        T.y = T.ground - T.s * 2.2 * T.lift * 1.4 + Math.sin(t * T.v * 2) * T.s * 0.03
+        const on = ray && !T.far
+        const e = drawTripod(ctx, T, t, T.col, on)
+        if (!T.far) eyePos = e
+        if (T.far) { // voile de brume sur les lointains
+          ctx.globalAlpha = 0.18; dot(ctx, smoke, T.x, T.y + T.s * 0.6, T.s * 1.4); ctx.globalAlpha = 1
+        }
+      }
+      ctx.drawImage(ruins, 0, ground - ruins.height + h * 0.02)
+      ctx.fillStyle = '#0b0809'; ctx.fillRect(0, ground + h * 0.02 - 1, w, h)
+      // rayon ardent
+      if (!ray && --next <= 0) ray = { tx: rnd(w * 0.05, w * 0.6), life: 34 }
+      if (ray && eyePos) {
+        const k = ray.life / 34
+        ray.tx += 2.2
+        const ty = ground + h * 0.01
+        ctx.globalCompositeOperation = 'lighter'
+        for (const [lw, a] of [[18, 0.12], [8, 0.3], [2.5, 0.95]]) {
+          ctx.strokeStyle = `rgba(220,235,255,${a * Math.min(1, k * 3)})`; ctx.lineWidth = lw * (h / 900)
+          ctx.beginPath(); ctx.moveTo(eyePos.ex, eyePos.ey); ctx.lineTo(ray.tx, ty); ctx.stroke()
+        }
+        ctx.globalAlpha = 0.8; dot(ctx, white, ray.tx, ty, 50 + Math.random() * 30)
+        ctx.globalAlpha = 0.7; dot(ctx, fire, ray.tx, ty, 120)
+        ctx.globalAlpha = 0.05 * k; ctx.fillStyle = '#ffe8d0'; ctx.fillRect(0, 0, w, h) // éclair sur la scène
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
+        if (t % 5 === 0) blasts.push({ x: ray.tx, l: 70 })
+        if (--ray.life <= 0) { ray = null; next = Math.round(rnd(150, 260)) }
+      }
+      ctx.globalCompositeOperation = 'lighter'
+      blasts = blasts.filter((b) => b.l-- > 0)
+      for (const b of blasts) { ctx.globalAlpha = (b.l / 70) * 0.5; dot(ctx, fire, b.x, ground, 60 + (70 - b.l)) }
+      // cendres
+      for (const f of flakes) {
+        f.y += f.v; f.x += Math.sin(t * 0.02 + f.p) * 0.4 + 0.2
+        if (f.y > h) { f.y = -5; f.x = rnd(w) }
+        ctx.globalAlpha = 0.5; dot(ctx, ash, f.x, f.y, f.r * 2)
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
+      grain(ctx, w, h)
+    },
+  }
+}
+
 export function renderSeries10(theme, animations) {
   switch (theme) {
     case 'sunshine':
@@ -432,6 +582,14 @@ export function renderSeries10(theme, animations) {
           <div className="qn-sky" />
           <CanvasLayer animate={animations} setup={liveAidSetup} />
           <div className="qn-vignette" />
+        </div>
+      )
+    case 'wotw':
+      return (
+        <div className="backdrop-layer" aria-hidden="true">
+          <div className="wotw-sky" />
+          <CanvasLayer animate={animations} setup={wotwSetup} />
+          <div className="wotw-vignette" />
         </div>
       )
     default:

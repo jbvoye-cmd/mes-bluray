@@ -1,3 +1,5 @@
+import TITLE_THEME from '../data/themeTitles.json'
+
 // Thèmes de l'app. Les couleurs/polices sont dans index.css ([data-theme=…]),
 // les décors animés dans components/ThemeBackdrop.jsx.
 export const THEMES = [
@@ -325,6 +327,10 @@ export const THEMES = [
     id: 'queen', name: 'Bohemian Rhapsody', tagline: 'Live Aid, Wembley 1985 · projecteurs, et 72 000 mains qui frappent ensemble',
     meta: '#07040a', preview: { bg: 'linear-gradient(transparent 70%, #0e0a14 70%), conic-gradient(from 160deg at 30% 6%, transparent 0 8deg, rgba(255,210,90,.45) 8deg 14deg, transparent 14deg), conic-gradient(from 170deg at 70% 6%, transparent 0 8deg, rgba(255,90,160,.45) 8deg 14deg, transparent 14deg), radial-gradient(ellipse 40% 18% at 50% 66%, rgba(255,220,170,.4), transparent 70%), #07040a', accent: '#ffd23a', text: '#fff6e0', font: "'Fraunces Variable', serif", style: 'italic', weight: 700 },
   },
+  {
+    id: 'wotw', name: 'La Guerre des mondes', tagline: 'Les tripodes sortent de terre · rayon ardent, fumée et cendres',
+    meta: '#0b0809', preview: { bg: 'linear-gradient(transparent 82%, #0b0809 82%), linear-gradient(100deg, transparent 47%, #0b0809 47% 49%, transparent 49%) 0 28% / 100% 60% no-repeat, linear-gradient(80deg, transparent 55%, #0b0809 55% 57%, transparent 57%) 0 28% / 100% 60% no-repeat, radial-gradient(ellipse 22% 7% at 52% 26%, #0b0809 98%, transparent), radial-gradient(ellipse 80% 30% at 50% 85%, rgba(255,110,40,.55), transparent 70%), linear-gradient(180deg, #1c1718, #6a4438 75%, #a2502a)', accent: '#ff5a3c', text: '#f4ece8', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]
@@ -340,9 +346,35 @@ export function applyTheme(id, animations) {
 
 export const randomThemeOn = () => localStorage.getItem('mb:themeRandom') !== 'off'
 
-/** Un thème au hasard, différent de l'actuel */
+// ── Thèmes à débloquer : un thème de film n'apparaît que si son Blu-ray est dans la collection ──
+export const BASE_THEMES = ['cinema', 'synthwave', 'streaming'] // thèmes d'ambiance, toujours là
+const norm = (s) => String(s || '').replace(/²/g, '2').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+/** Ensemble des thèmes débloqués par les films de la collection */
+export function ownedThemeIds(items) {
+  const ids = new Set(BASE_THEMES)
+  for (const i of items) {
+    if (i.list !== 'collection') continue
+    const th = TITLE_THEME[norm(i.title)] ?? (String(i.title).includes(':') ? TITLE_THEME[norm(i.title.split(':')[0])] : undefined)
+    if (th) ids.add(th)
+  }
+  return ids
+}
+
+let owned = null
+try { owned = JSON.parse(localStorage.getItem('mb:owned') || 'null') } catch { /* rien */ }
+/** Mémorise les thèmes débloqués (pour tirer le thème du lancement avant le chargement de la collection) */
+export function setOwnedThemes(ids) {
+  owned = [...ids]
+  localStorage.setItem('mb:owned', JSON.stringify(owned))
+}
+export const availableThemes = () => (owned ? THEMES.filter((t) => owned.includes(t.id)) : THEMES)
+export const lockedCount = () => THEMES.length - availableThemes().length
+
+/** Un thème au hasard parmi ceux débloqués, différent de l'actuel */
 export function randomTheme(current) {
-  const pool = THEMES.filter((t) => t.id !== current)
+  const all = availableThemes()
+  const pool = all.length > 1 ? all.filter((t) => t.id !== current) : all.length ? all : THEMES
   return pool[Math.floor(Math.random() * pool.length)].id
 }
 

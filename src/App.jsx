@@ -13,7 +13,7 @@ import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
 import ThemePicker from './components/ThemePicker'
-import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn } from './lib/themes'
+import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn, ownedThemeIds, setOwnedThemes, BASE_THEMES } from './lib/themes'
 import { playTheme, stopMusic, onMusicState } from './lib/themeMusic'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
@@ -102,6 +102,24 @@ export default function App() {
     setToast({ message, tone, key: Date.now() })
     toastTimer.current = setTimeout(() => setToast(null), 2800)
   }, [])
+
+  // Thèmes débloqués par la collection : chaque nouveau Blu-ray offre son thème
+  const ownedKey = useMemo(() => [...ownedThemeIds(lib.items)].sort().join(','), [lib.items])
+  const [owned, setOwned] = useState(null)
+  useEffect(() => {
+    if (!lib.ready) return
+    const ids = ownedKey.split(',')
+    let before = null
+    try { before = JSON.parse(localStorage.getItem('mb:owned') || 'null') } catch { /* rien */ }
+    setOwnedThemes(ids)
+    setOwned(ids)
+    // pas de fête au tout premier chargement (collection encore vide puis importée d'un coup)
+    const fresh = before && before.length > BASE_THEMES.length ? ids.filter((id) => !before.includes(id)) : []
+    if (fresh.length) {
+      setTheme(fresh[fresh.length - 1])
+      notify(fresh.length === 1 ? `Nouveau thème débloqué : ${themeById(fresh[0]).name}` : `${fresh.length} nouveaux thèmes débloqués : ${fresh.map((id) => themeById(id).name).join(', ')}`)
+    } else setTheme((cur) => (ids.includes(cur) ? cur : randomTheme(cur)))
+  }, [lib.ready, ownedKey, notify])
 
   useEffect(() => {
     const r = lib.remoteAdded
@@ -488,7 +506,7 @@ export default function App() {
       />
 
       {themesOpen && (
-        <ThemePicker theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} music={musicOn} onMusic={setMusicOn} musicState={musicState} onClose={() => setThemesOpen(false)} />
+        <ThemePicker owned={owned} theme={theme} animations={animations} onTheme={setTheme} onAnimations={setAnimations} random={randomOn} onRandom={setRandomOn} music={musicOn} onMusic={setMusicOn} musicState={musicState} onClose={() => setThemesOpen(false)} />
       )}
 
       <Suspense fallback={null}>

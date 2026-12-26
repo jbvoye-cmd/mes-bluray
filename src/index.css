@@ -2080,3 +2080,9 @@
 [data-theme='queen'] .theme-title { color: #fff6e0; text-shadow: 0 0 22px rgb(255 210 58 / 0.5), 0 0 60px rgb(255 90 160 / 0.25); }
 .qn-sky { position: absolute; inset: 0; background: radial-gradient(60% 35% at 50% 62%, rgb(255 200 140 / 0.18), transparent 70%), linear-gradient(180deg, #050308, #120a18 60%, #1a1020); }
 .qn-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(5 3 8 / 0.7)); }
+
+/* ── La Guerre des mondes ── */
+[data-theme='wotw'] { --color-ink-950: #0b0809; --color-ink-900: #141011; --color-ink-850: #1b1617; --color-ink-800: #241d1e; --color-ink-700: #352b2b; --color-ink-600: #4d3f3e; --color-gold-300: #ff9a84; --color-gold-400: #ff5a3c; --color-gold-500: #e03a22; --color-gold-600: #a82414; --color-on-accent: #1a0402; --font-title: 'Bebas Neue', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.08em; --accent-glow: rgb(255 90 60 / 0.45); --app-bg: linear-gradient(180deg, #2a2224 0%, #3a2a26 55%, #5a2e1c 85%, #0b0809 100%); }
+[data-theme='wotw'] .theme-title { color: #f4ece8; text-shadow: 0 0 24px rgb(255 90 60 / 0.45), 0 2px 0 #2a0c06; }
+.wotw-sky { position: absolute; inset: 0; background: radial-gradient(90% 40% at 50% 92%, rgb(255 110 40 / 0.45), transparent 70%), linear-gradient(180deg, #1c1718 0%, #3a3032 40%, #6a4438 72%, #a2502a 90%); }
+.wotw-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(11 8 9 / 0.65)), linear-gradient(180deg, rgb(11 8 9 / 0.45), transparent 30%); }
