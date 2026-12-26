@@ -13,7 +13,7 @@ import ConfirmDialog from './components/ConfirmDialog'
 import Toast from './components/Toast'
 import InstallHint from './components/InstallHint'
 import ThemePicker from './components/ThemePicker'
-import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn, ownedThemeIds, setOwnedThemes, BASE_THEMES } from './lib/themes'
+import { applyTheme, loadThemePrefs, themeById, randomTheme, randomThemeOn, ownedThemeIds, setOwnedThemes, BASE_THEMES, forcedTheme } from './lib/themes'
 import { playTheme, stopMusic, onMusicState } from './lib/themeMusic'
 import { useLibrary } from './lib/useLibrary'
 import { buildBackup, downloadJSON, parseBackup } from './lib/backup'
@@ -107,7 +107,7 @@ export default function App() {
   const ownedKey = useMemo(() => [...ownedThemeIds(lib.items)].sort().join(','), [lib.items])
   const [owned, setOwned] = useState(null)
   useEffect(() => {
-    if (!lib.ready) return
+    if (!lib.ready || forcedTheme()) return
     const ids = ownedKey.split(',')
     let before = null
     try { before = JSON.parse(localStorage.getItem('mb:owned') || 'null') } catch { /* rien */ }

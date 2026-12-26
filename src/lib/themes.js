@@ -382,10 +382,15 @@ export function randomTheme(current) {
   return pool[Math.floor(Math.random() * pool.length)].id
 }
 
+/** ?theme=id dans l'adresse : force un thème (aperçu), sans verrouillage */
+export const forcedTheme = () => { try { const t = new URLSearchParams(location.search).get('theme'); return THEMES.some((x) => x.id === t) ? t : null } catch { return null } }
+
 // Au lancement de l'app : nouveau thème tiré au sort (si l'option est active)
 let launchTheme
 export const loadThemePrefs = () => {
   if (!launchTheme) {
+    const forced = forcedTheme()
+    if (forced) { launchTheme = forced; return { theme: forced, animations: localStorage.getItem('mb:anim') !== 'off' } }
     const saved = localStorage.getItem('mb:theme') || 'cinema'
     launchTheme = randomThemeOn() ? randomTheme(saved) : saved
   }
