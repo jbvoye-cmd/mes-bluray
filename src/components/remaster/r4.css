@@ -1,1 +1,38 @@
-/* Remaster 2026, lot 4 */
+/* Remaster 2026, lot 4 : fonds (ciel/dégradé) et vignettes des scènes canvas */
+
+/* Saw V */
+.r4-jigsaw-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #0c0f09, #1a2112 60%, #060805); }
+.r4-jigsaw-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 70% at 65% 40%, transparent 35%, rgb(4 6 3 / 0.8)), linear-gradient(115deg, rgb(4 6 3 / 0.7), transparent 45%); }
+
+/* Conjuring */
+.r4-conjuring-sky { position: absolute; inset: 0; background: #0e0b08; }
+.r4-conjuring-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 70% at 68% 50%, transparent 30%, rgb(5 4 3 / 0.85)), linear-gradient(110deg, rgb(5 4 3 / 0.75), transparent 50%); }
+
+/* Scarface */
+.r4-scarface-sky { position: absolute; inset: 0; background: radial-gradient(30% 28% at 58% 62%, rgb(255 150 80 / 0.55), rgb(255 79 160 / 0.25) 50%, transparent 80%), linear-gradient(180deg, #12061e 0%, #3a0f48 28%, #8a2a6a 46%, #ff6a6a 58%, #ffb070 62%, #2a0e3a 62.5%, #0a0514 100%); }
+.r4-scarface-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(13 5 16 / 0.7)), linear-gradient(180deg, rgb(13 5 16 / 0.55), transparent 32%); }
+
+/* Le Jour d'après */
+.r4-dayafter-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #3e4a56 0%, #6a7886 45%, #8a98a6 70%, #a8b6c2 100%); }
+.r4-dayafter-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 40%, rgb(10 14 18 / 0.6)), linear-gradient(180deg, rgb(10 14 18 / 0.5), transparent 35%), linear-gradient(90deg, rgb(10 14 18 / 0.35), transparent 50%); }
+
+/* Evil Dead */
+.r4-evildead-sky { position: absolute; inset: 0; background: radial-gradient(45% 40% at 80% 20%, #4a1812, transparent 70%), linear-gradient(180deg, #0a0d08 0%, #141c10 60%, #050604 100%); }
+.r4-evildead-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 40%, rgb(5 6 4 / 0.8)), linear-gradient(180deg, rgb(5 6 4 / 0.5), transparent 30%); }
+
+/* L'Exorciste */
+.r4-exorcist-sky { position: absolute; inset: 0; background: radial-gradient(70% 50% at 60% 60%, #2a3036, transparent 75%), linear-gradient(180deg, #05070a, #141a20 70%, #0a0d10); }
+.r4-exorcist-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 58% 55%, transparent 38%, rgb(5 7 10 / 0.82)), linear-gradient(180deg, rgb(5 7 10 / 0.5), transparent 30%); }
+
+/* [REC] */
+.r4-rec-sky { position: absolute; inset: 0; background: #020502; }
+.r4-rec-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 65% at 58% 52%, transparent 30%, rgb(1 4 1 / 0.92)), linear-gradient(120deg, rgb(1 4 1 / 0.6), transparent 45%); }
+
+/* Transformers */
+.r4-transformers-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 70% 85%, rgb(255 120 40 / 0.18), transparent 70%), linear-gradient(180deg, #04070c 0%, #0c1a2e 50%, #16304e 80%, #04070c 100%); }
+.r4-transformers-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 55%, transparent 40%, rgb(4 7 12 / 0.78)), linear-gradient(180deg, rgb(4 7 12 / 0.5), transparent 30%); }
+
+/* La Planète des singes : Les Origines */
+.r4-apes-sky { position: absolute; inset: 0; background: radial-gradient(40% 30% at 56% 57%, rgb(255 210 130 / 0.75), rgb(255 160 70 / 0.25) 45%, transparent 75%), linear-gradient(180deg, #1e160e 0%, #4a3220 30%, #a8642c 50%, #e09a50 60%, #2a1c10 62%, #0a0806 100%); }
+@media (orientation: portrait) { .r4-apes-sky { background: radial-gradient(60% 25% at 50% 55%, rgb(255 210 130 / 0.75), rgb(255 160 70 / 0.25) 45%, transparent 75%), linear-gradient(180deg, #1e160e 0%, #4a3220 28%, #a8642c 48%, #e09a50 58%, #2a1c10 60%, #0a0806 100%); } }
+.r4-apes-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 58%, transparent 42%, rgb(10 8 6 / 0.75)), linear-gradient(180deg, rgb(10 8 6 / 0.55), transparent 32%); }

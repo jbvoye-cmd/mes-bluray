@@ -9,7 +9,8 @@ function useCanvas(ref, setup, animate) {
     if (!canvas) return
     const ctx = canvas.getContext('2d')
     let w = 0, h = 0, raf = 0, last = 0, state
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    // Qualité adaptative : si l'appareil peine, on baisse la résolution puis la cadence
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5), ema = 0, frames = 0, gap = 33, prev = 0, slow = 0
     const resize = () => {
       w = window.innerWidth
       h = window.innerHeight
@@ -23,9 +24,17 @@ function useCanvas(ref, setup, animate) {
     }
     const loop = (t) => {
       raf = requestAnimationFrame(loop)
-      if (t - last < 33) return
+      // fluidité réelle de l'écran (rendu compris) : intervalle entre deux images du navigateur
+      if (prev && t - prev < 500) slow = slow * 0.95 + (t - prev) * 0.05
+      prev = t
+      if (t - last < gap) return
       last = t
+      const t0 = performance.now()
       state.draw(ctx, w, h)
+      ema = ema * 0.92 + (performance.now() - t0) * 0.08
+      const lag = ema > 18 || slow > 40
+      if (++frames === 45 && lag && dpr > 1) { dpr = 1; ema = 0; slow = 0; frames = 0; resize() }
+      else if (frames > 45) gap = ema > 24 || slow > 45 ? 50 : 33
     }
     resize()
     const still = !animate || reduced()
@@ -33,6 +42,7 @@ function useCanvas(ref, setup, animate) {
     else raf = requestAnimationFrame(loop)
     const onVis = () => {
       cancelAnimationFrame(raf)
+      prev = 0
       if (document.visibilityState === 'visible' && !still) raf = requestAnimationFrame(loop)
     }
     window.addEventListener('resize', resize)

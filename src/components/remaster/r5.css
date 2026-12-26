@@ -1,1 +1,41 @@
 /* Remaster 2026, lot 5 */
+
+/* ── Man of Steel : stratosphère ── */
+.r5-steel-sky { position: absolute; inset: 0; background: radial-gradient(70% 50% at 88% 14%, rgb(255 226 180 / 0.35), transparent 60%), linear-gradient(180deg, #050a16 0%, #0e1d36 30%, #2a4a74 62%, #6f8fb8 76%, #10203a 100%); }
+.r5-steel-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(4 7 13 / 0.7)), linear-gradient(160deg, rgb(4 7 13 / 0.55), transparent 35%); }
+
+/* ── 2012 : apocalypse ── */
+.r5-y2012-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 60% 62%, rgb(255 110 40 / 0.5), transparent 70%), linear-gradient(180deg, #100806 0%, #2a160e 30%, #6a3018 58%, #a04a1c 68%, #0a0604 100%); }
+.r5-y2012-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 55%, transparent 40%, rgb(10 6 4 / 0.7)), linear-gradient(165deg, rgb(10 6 4 / 0.6), transparent 35%); }
+
+/* ── The Phoenix Incident : nuit sur le désert ── */
+.r5-phoenix-sky { position: absolute; inset: 0; background: radial-gradient(60% 30% at 22% 70%, rgb(255 140 70 / 0.22), transparent 70%), linear-gradient(180deg, #020309 0%, #070b1c 45%, #141a38 66%, #2a1a24 70%, #05050a 100%); }
+.r5-phoenix-vignette { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 55% 50%, transparent 45%, rgb(3 4 10 / 0.75)), linear-gradient(160deg, rgb(3 4 10 / 0.5), transparent 35%); }
+
+/* ── 1917 : Écoust en flammes ── */
+.r5-war1917-sky { position: absolute; inset: 0; background: radial-gradient(70% 45% at 75% 72%, rgb(255 110 30 / 0.45), transparent 70%), linear-gradient(180deg, #040302 0%, #120804 35%, #4a1e0a 62%, #8a3a12 72%, #070504 100%); }
+.r5-war1917-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 42%, rgb(7 5 4 / 0.72)), linear-gradient(165deg, rgb(7 5 4 / 0.6), transparent 35%); }
+
+/* ── American Sniper : Ramadi sous la poussière ── */
+.r5-sniper-sky { position: absolute; inset: 0; background: radial-gradient(45% 35% at 50% 20%, rgb(255 220 170 / 0.28), transparent 70%), linear-gradient(180deg, #160f08 0%, #3a2814 28%, #7a5834 44%, #a07a4c 50%, #3a2614 58%, #100a05 100%); }
+.r5-sniper-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 58% 50%, transparent 40%, rgb(10 8 6 / 0.72)), linear-gradient(160deg, rgb(10 8 6 / 0.7), transparent 38%); }
+
+/* ── Le Silence des agneaux ── */
+.r5-lambs-sky { position: absolute; inset: 0; background: radial-gradient(45% 50% at 66% 38%, rgb(110 16 18 / 0.7), transparent 75%), radial-gradient(120% 90% at 50% 50%, #1a0606, #060303 80%); }
+.r5-lambs-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 64% 40%, transparent 38%, rgb(6 3 3 / 0.82)), linear-gradient(160deg, rgb(6 3 3 / 0.6), transparent 38%); }
+
+/* ── Prisoners : pluie glacée dans les bois ── */
+.r5-prisoners-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 70% 40%, rgb(120 135 145 / 0.35), transparent 70%), linear-gradient(180deg, #161b20 0%, #2a3138 40%, #3a434b 58%, #11161a 75%, #06080a 100%); }
+.r5-prisoners-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 40%, rgb(6 8 10 / 0.75)), linear-gradient(160deg, rgb(6 8 10 / 0.6), transparent 38%); }
+
+/* ── Creed : l'arène ── */
+.r5-creed-sky { position: absolute; inset: 0; background: radial-gradient(40% 50% at 64% 30%, rgb(70 60 60 / 0.6), transparent 75%), radial-gradient(70% 40% at 60% 100%, rgb(120 10 14 / 0.35), transparent 70%), linear-gradient(180deg, #050505 0%, #0c0a0a 60%, #050505 100%); }
+.r5-creed-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 45%, transparent 40%, rgb(5 5 5 / 0.78)), linear-gradient(160deg, rgb(5 5 5 / 0.6), transparent 38%); }
+
+/* ── 28 jours plus tard : Londres déserte ── */
+.r5-days28-sky { position: absolute; inset: 0; background: radial-gradient(60% 35% at 70% 52%, rgb(200 90 60 / 0.35), transparent 70%), linear-gradient(180deg, #0e0c0c 0%, #2a201e 35%, #5a3c34 54%, #2a1c1a 60%, #070606 100%); }
+.r5-days28-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 38%, rgb(7 6 6 / 0.8)), linear-gradient(160deg, rgb(7 6 6 / 0.6), transparent 38%); }
+
+/* ── Heat : Los Angeles, la nuit ── */
+.r5-heat-sky { position: absolute; inset: 0; background: radial-gradient(45% 22% at 72% 50%, rgb(255 160 80 / 0.28), transparent 70%), radial-gradient(35% 30% at 72% 38%, rgb(108 180 255 / 0.18), transparent 70%), linear-gradient(180deg, #02050a 0%, #06101f 35%, #0d2445 50%, #071224 60%, #02050a 100%); }
+.r5-heat-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, transparent 40%, rgb(3 6 12 / 0.75)), linear-gradient(160deg, rgb(3 6 12 / 0.55), transparent 38%); }

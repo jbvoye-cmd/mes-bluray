@@ -1,1 +1,37 @@
-/* Remaster 2026, lot 2 */
+/* Remaster 2026, lot 2 : ciels et vignettes des décors */
+
+/* Blade Runner 2049 : Las Vegas */
+.r2-vegas-sky { position: absolute; inset: 0; background: radial-gradient(60% 45% at 56% 40%, rgb(255 170 90 / 0.4), transparent 70%), linear-gradient(180deg, #3a1406 0%, #7c3110 30%, #c25a1e 58%, #d9772e 76%, #8a3a12 86%, #2a0e03 100%); }
+.r2-vegas-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 45%, transparent 45%, rgb(26 8 1 / 0.7)), linear-gradient(180deg, rgb(26 8 1 / 0.55), transparent 32%), linear-gradient(90deg, rgb(26 8 1 / 0.45), transparent 40%); }
+
+/* Le Labyrinthe */
+.r2-maze-sky { position: absolute; inset: 0; background: radial-gradient(50% 30% at 85% 16%, rgb(255 190 120 / 0.35), transparent 70%), linear-gradient(180deg, #0b100b 0%, #243020 35%, #6a6a44 70%, #1a2414 100%); }
+.r2-maze-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(7 9 6 / 0.7)), linear-gradient(180deg, rgb(7 9 6 / 0.55), transparent 30%); }
+
+/* Iron Man / Avengers */
+.r2-stark-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 80% 80%, rgb(40 140 210 / 0.25), transparent 70%), radial-gradient(40% 30% at 0% 0%, rgb(226 54 54 / 0.1), transparent 70%), linear-gradient(180deg, #01040a 0%, #061325 55%, #0d2846 85%, #071426 100%); }
+.r2-stark-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(2 6 12 / 0.7)), linear-gradient(180deg, rgb(2 6 12 / 0.45), transparent 30%); }
+
+/* James Bond : Skyfall */
+.r2-bond-sky { position: absolute; inset: 0; background: radial-gradient(45% 35% at 70% 62%, rgb(255 140 40 / 0.35), transparent 70%), linear-gradient(180deg, #040404 0%, #0b0a08 45%, #241708 72%, #0a0806 100%); }
+.r2-bond-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(5 5 5 / 0.75)), linear-gradient(180deg, rgb(5 5 5 / 0.5), transparent 30%); }
+
+/* Silent Hill */
+.r2-silenthill-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #4a4844 0%, #6a6862 40%, #7c7a74 50%, #3a3936 100%); }
+.r2-silenthill-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 58% 50%, transparent 40%, rgb(13 13 12 / 0.72)), linear-gradient(180deg, rgb(13 13 12 / 0.4), transparent 30%); }
+
+/* Ça : Derry */
+.r2-derry-sky { position: absolute; inset: 0; background: radial-gradient(50% 35% at 75% 10%, rgb(110 135 150 / 0.25), transparent 70%), linear-gradient(180deg, #0c1216 0%, #1a242b 45%, #222e35 70%, #0b0f12 100%); }
+.r2-derry-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(6 8 10 / 0.75)), linear-gradient(180deg, rgb(6 8 10 / 0.45), transparent 30%); }
+
+/* Kill Bill : le jardin enneigé */
+.r2-killbill-sky { position: absolute; inset: 0; background: radial-gradient(40% 35% at 80% 20%, rgb(140 170 230 / 0.25), transparent 70%), linear-gradient(180deg, #03060e 0%, #0a1830 45%, #15284a 60%, #0a1222 100%); }
+.r2-killbill-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(3 5 10 / 0.72)), linear-gradient(180deg, rgb(3 5 10 / 0.45), transparent 30%); }
+
+/* Hunger Games : l'arène */
+.r2-panem-sky { position: absolute; inset: 0; background: radial-gradient(80% 40% at 50% 78%, rgb(255 100 20 / 0.4), transparent 70%), linear-gradient(180deg, #040304 0%, #0c0807 40%, #2a1008 70%, #080605 100%); }
+.r2-panem-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 50%, transparent 45%, rgb(8 6 5 / 0.72)), linear-gradient(180deg, rgb(8 6 5 / 0.45), transparent 30%); }
+
+/* Titanic */
+.r2-titanic-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #01030a 0%, #030a1c 40%, #0a1a35 64%, #02050b 70%, #01030a 100%); }
+.r2-titanic-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(2 5 11 / 0.7)), linear-gradient(180deg, rgb(2 5 11 / 0.4), transparent 28%); }

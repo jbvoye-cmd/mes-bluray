@@ -1,1 +1,41 @@
 /* Remaster 2026, lot 6 */
+
+/* Sous surveillance */
+.r6-surveillance-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 78% 12%, rgb(90 180 220 / 0.18), transparent 70%), linear-gradient(180deg, #02060a 0%, #061420 45%, #0c2333 72%, #061019 100%); }
+.r6-surveillance-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 40%, rgb(2 5 8 / 0.7)), linear-gradient(160deg, rgb(2 5 8 / 0.6), transparent 35%); }
+
+/* Contagion */
+.r6-contagion-sky { position: absolute; inset: 0; background: radial-gradient(55% 45% at 62% 50%, rgb(20 90 100 / 0.35), transparent 70%), radial-gradient(40% 40% at 90% 85%, rgb(120 20 30 / 0.25), transparent 70%), linear-gradient(180deg, #02070a 0%, #06141a 55%, #040b0f 100%); }
+.r6-contagion-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(3 7 10 / 0.75)), linear-gradient(160deg, rgb(3 7 10 / 0.55), transparent 35%); }
+
+/* Fury */
+.r6-fury2014-sky { position: absolute; inset: 0; background: radial-gradient(50% 35% at 72% 42%, rgb(200 110 60 / 0.4), transparent 70%), linear-gradient(180deg, #1c1c18 0%, #3a3830 30%, #6a5a44 52%, #8a6040 60%, #1a1712 61%, #070706 100%); }
+.r6-fury2014-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 55%, transparent 40%, rgb(7 7 6 / 0.7)), linear-gradient(160deg, rgb(7 7 6 / 0.55), transparent 35%); }
+
+/* Midway */
+.r6-midway-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 80% 62%, rgb(255 200 120 / 0.45), transparent 70%), linear-gradient(180deg, #0e1e30 0%, #24425e 30%, #5e7c92 50%, #c8a882 62%, #e8c890 64%, #14304a 64.2%, #04080d 100%); }
+.r6-midway-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 45%, rgb(4 8 13 / 0.65)), linear-gradient(160deg, rgb(4 8 13 / 0.55), transparent 35%); }
+
+/* Overlord */
+.r6-overlord-sky { position: absolute; inset: 0; background: radial-gradient(80% 35% at 55% 85%, rgb(255 120 50 / 0.3), transparent 70%), radial-gradient(30% 25% at 76% 78%, rgb(150 255 80 / 0.12), transparent 70%), linear-gradient(180deg, #03050a 0%, #0a1220 45%, #1c2232 72%, #2a2026 82%, #04060a 100%); }
+.r6-overlord-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(4 6 10 / 0.7)), linear-gradient(160deg, rgb(4 6 10 / 0.55), transparent 35%); }
+
+/* Macbeth */
+.r6-macbeth-sky { position: absolute; inset: 0; background: radial-gradient(50% 40% at 62% 50%, rgb(255 110 40 / 0.45), transparent 70%), linear-gradient(180deg, #2a0a04 0%, #6a1e08 30%, #b4400e 52%, #7a2408 72%, #1a0502 100%); }
+.r6-macbeth-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 52%, transparent 40%, rgb(10 2 0 / 0.75)), linear-gradient(160deg, rgb(10 2 0 / 0.6), transparent 38%); }
+
+/* Fast & Furious 7 */
+.r6-fast-sky { position: absolute; inset: 0; background: radial-gradient(70% 35% at 50% 72%, rgb(255 110 50 / 0.5), transparent 70%), linear-gradient(180deg, #06050c 0%, #140c26 30%, #3a1a3c 55%, #8a3a34 70%, #2a1420 73%, #08060a 100%); }
+.r6-fast-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 55%, transparent 40%, rgb(4 4 6 / 0.72)), linear-gradient(160deg, rgb(4 4 6 / 0.6), transparent 38%); }
+
+/* Super 8 */
+.r6-super8-sky { position: absolute; inset: 0; background: radial-gradient(70% 30% at 50% 78%, rgb(255 150 70 / 0.32), transparent 70%), linear-gradient(180deg, #07060a 0%, #141020 40%, #2a1e1c 70%, #0a0806 100%); }
+.r6-super8-vignette { position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 0 0 0 5px #000, inset 0 0 110px 40px rgb(0 0 0 / 0.7); background: linear-gradient(160deg, rgb(10 8 6 / 0.5), transparent 38%); }
+
+/* Destination finale */
+.r6-finaldest-sky { position: absolute; inset: 0; background: radial-gradient(60% 40% at 72% 52%, rgb(255 190 100 / 0.4), transparent 70%), linear-gradient(180deg, #0a0806 0%, #241c12 35%, #6a4e28 58%, #a07a3c 66%, #2a2014 70%, #060505 100%); }
+.r6-finaldest-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 55%, transparent 40%, rgb(6 5 5 / 0.75)), linear-gradient(160deg, rgb(6 5 5 / 0.6), transparent 38%); }
+
+/* Get Out */
+.r6-getout-sky { position: absolute; inset: 0; background: radial-gradient(40% 30% at 70% 22%, rgb(60 46 30 / 0.5), transparent 70%), #000; }
+.r6-getout-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 45%, transparent 45%, rgb(0 0 0 / 0.8)); }

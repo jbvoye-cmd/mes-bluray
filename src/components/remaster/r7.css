@@ -1,1 +1,36 @@
-/* Remaster 2026, lot 7 */
+/* Remaster 2026, lot 7 — calques CSS (ciels, vignettes) ; tout le décor est dans les canvas de R7.jsx */
+
+/* Cinéma : vignette chaude, haut-gauche assombri pour le titre */
+.r7-cinema-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 55% 45%, transparent 45%, rgb(0 0 0 / 0.75)), linear-gradient(160deg, rgb(4 1 2 / 0.55), transparent 35%); }
+
+/* Synthwave : lignes de balayage VHS, vignette violette */
+.r7-synthwave-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px); opacity: 0.5; }
+.r7-synthwave-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(8 1 24 / 0.75)), linear-gradient(160deg, rgb(7 1 26 / 0.6), transparent 34%); }
+
+/* Streaming : noir profond, lueur rouge au sol */
+.r7-streaming-sky { position: absolute; inset: 0; background: radial-gradient(80% 50% at 60% 100%, rgb(120 0 8 / 0.35), transparent 70%), #000; }
+.r7-streaming-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, transparent 40%, rgb(0 0 0 / 0.8)), linear-gradient(160deg, rgb(0 0 0 / 0.65), transparent 38%); }
+
+/* Alien : verdâtre, très sombre sur les bords */
+.r7-nostromo-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, transparent 35%, rgb(0 3 2 / 0.85)), linear-gradient(160deg, rgb(0 3 2 / 0.6), transparent 35%); }
+
+/* The Thing : givre dans les coins */
+.r7-thing-frost { position: absolute; inset: 0; background: radial-gradient(40% 35% at 0% 0%, rgb(200 230 255 / 0.12), transparent 70%), radial-gradient(40% 35% at 100% 0%, rgb(200 230 255 / 0.1), transparent 70%), radial-gradient(50% 30% at 100% 100%, rgb(200 230 255 / 0.1), transparent 70%), radial-gradient(50% 30% at 0% 100%, rgb(200 230 255 / 0.1), transparent 70%); }
+.r7-thing-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 45%, rgb(1 4 10 / 0.75)), linear-gradient(160deg, rgb(1 4 10 / 0.5), transparent 34%); }
+
+/* World War Z : poussière ocre, bords désaturés */
+.r7-wwz-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 58% 50%, transparent 40%, rgb(6 4 3 / 0.82)), linear-gradient(160deg, rgb(8 6 5 / 0.55), transparent 35%); }
+
+/* Percy Jackson : ciel d'orage */
+.r7-percy-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #03060c 0%, #0a1424 40%, #1a2a44 58%, #04080e 62%, #020406 100%); }
+.r7-percy-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 45%, transparent 40%, rgb(0 2 6 / 0.8)), linear-gradient(160deg, rgb(0 2 6 / 0.55), transparent 34%); }
+
+/* The Batman : nuages rouges de Gotham */
+.r7-thebatman-sky { position: absolute; inset: 0; background: radial-gradient(45% 22% at 30% 18%, rgb(90 16 10 / 0.6), transparent 70%), radial-gradient(40% 22% at 72% 26%, rgb(80 14 8 / 0.6), transparent 70%), linear-gradient(180deg, #120302 0%, #3a0a06 45%, #200604 62%, #070202 100%); }
+.r7-thebatman-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, transparent 35%, rgb(0 0 0 / 0.82)), linear-gradient(160deg, rgb(6 1 1 / 0.55), transparent 34%); }
+
+/* Drive : vignette violette */
+.r7-drive-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 50%, transparent 42%, rgb(3 1 6 / 0.75)), linear-gradient(160deg, rgb(3 1 6 / 0.5), transparent 34%); }
+
+/* Le Jour où la Terre s'arrêta */
+.r7-dayearth-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 45%, transparent 40%, rgb(0 2 6 / 0.78)), linear-gradient(160deg, rgb(1 3 8 / 0.55), transparent 34%); }
