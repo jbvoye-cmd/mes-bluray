@@ -1,7 +1,7 @@
 import CanvasLayer from './CanvasLayer'
 import { glow, dot, grainLayer } from './ThemeBackdrop8'
 
-// Série 10 : Sunshine (2007), King Kong (2005), Bohemian Rhapsody (2018), La Guerre des mondes (2005)
+// Série 10 : Sunshine (2007), King Kong (2005), Bohemian Rhapsody (2018), La Guerre des mondes (2005), Wolverine (2013)
 
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a))
 const TAU = Math.PI * 2
@@ -557,6 +557,117 @@ function wotwSetup(ctx, w, h) {
   }
 }
 
+// ── Wolverine : le combat de l'immortel (2013) : Japon de nuit, neige, soleil rouge, griffes ──
+const LOGAN = [[47, 16], [38, 19], [33, 22], [30, 32], [27, 44], [25, 52], [29, 54], [32, 45], [36, 34], [39, 30], [41, 50], [38, 74], [35, 98], [43, 98], [47, 74], [50, 58], [53, 74], [57, 98], [65, 98], [62, 74], [59, 50], [61, 30], [64, 34], [68, 45], [71, 54], [75, 52], [73, 44], [70, 32], [67, 22], [62, 19], [53, 16]]
+const CLAWS = [[[27, 53], [[15, 77], [18.5, 78.5], [22, 79.5]]], [[73, 53], [[78, 79.5], [81.5, 78.5], [85, 77]]]]
+
+function pagodaSprite(W) {
+  const H = Math.round(W * 1.5)
+  const c = document.createElement('canvas')
+  c.width = W; c.height = H
+  const g = c.getContext('2d')
+  g.fillStyle = '#05050b'
+  const tiers = 5
+  for (let i = 0; i < tiers; i++) {
+    const y = H - (i + 1) * H * 0.16, bw = W * (0.92 - i * 0.13), cx = W / 2
+    g.fillRect(cx - bw * 0.34, y, bw * 0.68, H * 0.16) // corps de l'étage
+    g.beginPath() // toit aux bords relevés
+    g.moveTo(cx - bw / 2 - W * 0.04, y - H * 0.015)
+    g.quadraticCurveTo(cx - bw * 0.35, y + H * 0.02, cx - bw * 0.25, y + H * 0.012)
+    g.lineTo(cx + bw * 0.25, y + H * 0.012)
+    g.quadraticCurveTo(cx + bw * 0.35, y + H * 0.02, cx + bw / 2 + W * 0.04, y - H * 0.015)
+    g.lineTo(cx + bw * 0.2, y - H * 0.05); g.lineTo(cx - bw * 0.2, y - H * 0.05)
+    g.fill()
+    g.fillStyle = 'rgba(255,190,120,0.25)' // lanternes
+    g.fillRect(cx - bw * 0.2, y + H * 0.07, 3, 4); g.fillRect(cx + bw * 0.18, y + H * 0.07, 3, 4)
+    g.fillStyle = '#05050b'
+  }
+  g.fillRect(W / 2 - 1.5, H * 0.04, 3, H * 0.18) // flèche
+  return { c, W, H }
+}
+
+function wolverineSetup(ctx, w, h) {
+  const land = w > h
+  const pag = pagodaSprite(Math.round(h * (land ? 0.32 : 0.26)))
+  const snowG = glow('235,240,255'), red = glow('220,40,46'), steelG = glow('220,235,255')
+  const flakes = Array.from({ length: 140 }, () => ({ x: rnd(w), y: rnd(h), v: rnd(0.4, 1.4), r: rnd(0.8, 2.6), p: rnd(TAU) }))
+  const petals = Array.from({ length: 10 }, () => ({ x: rnd(w), y: rnd(h), v: rnd(0.5, 1), a: rnd(TAU), s: rnd(3, 5) }))
+  const grain = grainLayer(0.05, false)
+  const roofY = h * 0.9
+  const fs = h * (land ? 0.36 : 0.28), fx = w * (land ? 0.74 : 0.68)
+  let t = 0, slash = null, next = 150
+  return {
+    draw(ctx, w, h) {
+      t++
+      ctx.clearRect(0, 0, w, h)
+      // soleil rouge façon estampe
+      const sx = w * (land ? 0.7 : 0.62), sy = h * 0.34, sr = Math.min(w, h) * 0.2
+      ctx.globalCompositeOperation = 'lighter'
+      ctx.globalAlpha = 0.35; dot(ctx, red, sx, sy, sr * 2.4)
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.globalAlpha = 0.6; ctx.fillStyle = '#a01c26'
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill()
+      ctx.globalAlpha = 0.22; ctx.fillStyle = '#0a0a18' // nuages d'encre qui barrent le soleil
+      for (let i = 0; i < 3; i++) ctx.fillRect(sx - sr * 1.4 + ((t * 0.15 + i * 90) % (sr * 2.8)), sy - sr * 0.4 + i * sr * 0.38, sr * 0.9, sr * 0.03)
+      ctx.globalAlpha = 1
+      // pagode et toit de tuiles
+      ctx.drawImage(pag.c, w * (land ? 0.1 : 0.02), roofY - pag.H + h * 0.02)
+      ctx.fillStyle = '#04040a'
+      ctx.beginPath(); ctx.moveTo(0, roofY + h * 0.03); ctx.quadraticCurveTo(w * 0.5, roofY - h * 0.01, w, roofY - h * 0.03); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill()
+      ctx.strokeStyle = 'rgba(200,210,240,0.18)'; ctx.lineWidth = 2 // neige sur l'arête du toit
+      ctx.beginPath(); ctx.moveTo(0, roofY + h * 0.03); ctx.quadraticCurveTo(w * 0.5, roofY - h * 0.01, w, roofY - h * 0.03); ctx.stroke()
+      // Logan, griffes sorties
+      const k = fs / 100, ox = fx - 50 * k, oy = roofY - 98 * k + Math.sin(t * 0.04) * 0.6
+      ctx.fillStyle = '#030308'
+      ctx.beginPath(); LOGAN.forEach(([x, y], i) => (i ? ctx.lineTo(ox + x * k, oy + y * k) : ctx.moveTo(ox + x * k, oy + y * k))); ctx.closePath(); ctx.fill()
+      ctx.beginPath(); ctx.ellipse(ox + 50 * k, oy + 10 * k, 5 * k, 6 * k, 0, 0, TAU); ctx.fill()
+      ctx.beginPath() // la coiffure en pointes
+      for (const [x, y] of [[44, 10], [39, 2], [46, 5], [50, 3], [54, 5], [61, 2], [56, 10]]) ctx.lineTo(ox + x * k, oy + y * k)
+      ctx.fill()
+      // griffes d'adamantium et reflet qui court
+      const gl = (t % 120) / 60
+      ctx.lineCap = 'round'
+      for (const [[hx, hy], tips] of CLAWS) for (const [tx, ty] of tips) {
+        ctx.strokeStyle = '#9aa6b8'; ctx.lineWidth = 1.1 * k
+        ctx.beginPath(); ctx.moveTo(ox + hx * k, oy + hy * k); ctx.lineTo(ox + tx * k, oy + ty * k); ctx.stroke()
+        if (gl < 1) {
+          ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.sin(gl * Math.PI) * 0.9
+          dot(ctx, steelG, ox + (hx + (tx - hx) * gl) * k, oy + (hy + (ty - hy) * gl) * k, 4 * k)
+          ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'
+        }
+      }
+      // coup de griffes : trois entailles rouges qui s'effacent
+      if (!slash && --next <= 0) slash = { x: rnd(w * 0.1, w * 0.5), y: rnd(h * 0.2, h * 0.55), l: 40 }
+      if (slash) {
+        const p = Math.min(1, (40 - slash.l) / 6), a = Math.min(1, slash.l / 25) * 0.4
+        ctx.strokeStyle = `rgba(210,40,46,${a})`; ctx.lineCap = 'round'
+        for (let i = 0; i < 3; i++) {
+          ctx.lineWidth = (5 - Math.abs(i - 1) * 1.5) * (h / 900)
+          const x0 = slash.x + i * h * 0.03, y0 = slash.y
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + h * 0.12 * p, y0 + h * 0.16 * p); ctx.stroke()
+        }
+        if (--slash.l <= 0) { slash = null; next = Math.round(rnd(160, 260)) }
+      }
+      // neige et quelques pétales
+      ctx.globalCompositeOperation = 'lighter'
+      for (const f of flakes) {
+        f.y += f.v; f.x += Math.sin(t * 0.015 + f.p) * 0.35
+        if (f.y > h) { f.y = -4; f.x = rnd(w) }
+        ctx.globalAlpha = 0.55; dot(ctx, snowG, f.x, f.y, f.r * 2)
+      }
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.fillStyle = 'rgba(240,150,170,0.6)'
+      for (const q of petals) {
+        q.y += q.v; q.x += Math.sin(t * 0.02 + q.a) * 0.8; q.a += 0.03
+        if (q.y > h) { q.y = -6; q.x = rnd(w) }
+        ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.a); ctx.beginPath(); ctx.ellipse(0, 0, q.s, q.s * 0.5, 0, 0, TAU); ctx.fill(); ctx.restore()
+      }
+      ctx.globalAlpha = 1
+      grain(ctx, w, h)
+    },
+  }
+}
+
 export function renderSeries10(theme, animations) {
   switch (theme) {
     case 'sunshine':
@@ -590,6 +701,14 @@ export function renderSeries10(theme, animations) {
           <div className="wotw-sky" />
           <CanvasLayer animate={animations} setup={wotwSetup} />
           <div className="wotw-vignette" />
+        </div>
+      )
+    case 'wolverine':
+      return (
+        <div className="backdrop-layer" aria-hidden="true">
+          <div className="wlv-sky" />
+          <CanvasLayer animate={animations} setup={wolverineSetup} />
+          <div className="wlv-vignette" />
         </div>
       )
     default:

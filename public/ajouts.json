@@ -838,6 +838,46 @@
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/8/83/War_of_the_Worlds_2005_poster.jpg",
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-pourquoi-j-ai-pas-mange-mon-pere-2015",
+      "title": "Pourquoi j'ai pas mangé mon père",
+      "year": 2015,
+      "format": "bluray",
+      "genre": "fantastique",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/46/Pourquoi_j'ai_pas_mang%C3%A9_mon_p%C3%A8re.jpg",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-wolverine-le-combat-de-l-immortel-2013",
+      "title": "Wolverine : Le Combat de l'immortel",
+      "year": 2013,
+      "format": "bluray",
+      "genre": "superheros",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/7/74/The_Wolverine_posterUS.jpg",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-divergente-3-au-dela-du-mur-2016",
+      "title": "Divergente 3 : Au-delà du mur",
+      "year": 2016,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/f/f8/Allegiantfilmposter.jpg",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-jason-bourne-l-heritage-2012",
+      "title": "Jason Bourne : L'Héritage",
+      "year": 2012,
+      "format": "steelbook",
+      "genre": "espionnage",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/The_Bourne_Legacy_(2012)_poster.jpg",
+      "addedAt": "2026-12-26"
     }
   ],
   "maj": [

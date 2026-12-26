@@ -331,6 +331,10 @@ export const THEMES = [
     id: 'wotw', name: 'La Guerre des mondes', tagline: 'Les tripodes sortent de terre · rayon ardent, fumée et cendres',
     meta: '#0b0809', preview: { bg: 'linear-gradient(transparent 82%, #0b0809 82%), linear-gradient(100deg, transparent 47%, #0b0809 47% 49%, transparent 49%) 0 28% / 100% 60% no-repeat, linear-gradient(80deg, transparent 55%, #0b0809 55% 57%, transparent 57%) 0 28% / 100% 60% no-repeat, radial-gradient(ellipse 22% 7% at 52% 26%, #0b0809 98%, transparent), radial-gradient(ellipse 80% 30% at 50% 85%, rgba(255,110,40,.55), transparent 70%), linear-gradient(180deg, #1c1718, #6a4438 75%, #a2502a)', accent: '#ff5a3c', text: '#f4ece8', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
   },
+  {
+    id: 'wolverine', name: 'Wolverine', tagline: "Le combat de l'immortel · nuit d'hiver au Japon, soleil rouge, griffes d'adamantium",
+    meta: '#05050b', preview: { bg: 'linear-gradient(transparent 84%, #04040a 84%), radial-gradient(circle at 64% 34%, #b01e26 0 22%, rgba(176,30,38,.3) 24%, transparent 40%), linear-gradient(180deg, #070716, #14143a 60%, #2a2448)', accent: '#e8343c', text: '#eef2fa', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

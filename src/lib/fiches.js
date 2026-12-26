@@ -27,7 +27,7 @@ const FAMILY = {
   tech: ['nostromo', 'matrix', 'space2001', 'interstellar', 'mars', 'skynet', 'district9', 'stark', 'encounters', 'dayearth', 'phoenix', 'abyss', 'contagion', 'surveillance', 'hyperspace', 'pandora', 'super8', 'inception'],
   horror: ['wotw', 'thing', 'halloween', '28days', 'silenthill', 'derry', 'jigsaw', 'conjuring', 'evildead', 'exorcist', 'rec', 'finaldest', 'getout', 'overlord', 'massacre', 'wwz', 'jaws', 'shutter'],
   military: ['war1917', 'midway', 'fury2014', 'sniper', 'apocalypse'],
-  steel: ['steel', 'gotham', 'thebatman', 'ghostrider', 'fast', 'godzilla', 'twister', 'y2012', 'dayafter', 'apes', 'maze', 'transformers', 'fury'],
+  steel: ['wolverine', 'steel', 'gotham', 'thebatman', 'ghostrider', 'fast', 'godzilla', 'twister', 'y2012', 'dayafter', 'apes', 'maze', 'transformers', 'fury'],
 }
 const GENRE_FAMILY = { horreur: 'horror', sf: 'tech', action: 'steel', superheros: 'steel', guerre: 'military', catastrophe: 'steel' }
 const GENRE_ACCENT = { horror: '#d8332a', tech: '#7fd8ff', steel: '#c9d2dc', military: '#b8a46a', neon: '#ff4fa0', gold: '#e8c36a' }

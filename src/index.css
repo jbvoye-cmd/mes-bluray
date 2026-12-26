@@ -2086,3 +2086,9 @@
 [data-theme='wotw'] .theme-title { color: #f4ece8; text-shadow: 0 0 24px rgb(255 90 60 / 0.45), 0 2px 0 #2a0c06; }
 .wotw-sky { position: absolute; inset: 0; background: radial-gradient(90% 40% at 50% 92%, rgb(255 110 40 / 0.45), transparent 70%), linear-gradient(180deg, #1c1718 0%, #3a3032 40%, #6a4438 72%, #a2502a 90%); }
 .wotw-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(11 8 9 / 0.65)), linear-gradient(180deg, rgb(11 8 9 / 0.45), transparent 30%); }
+
+/* ── Wolverine : le combat de l'immortel ── */
+[data-theme='wolverine'] { --color-ink-950: #05050b; --color-ink-900: #0b0b16; --color-ink-850: #12121f; --color-ink-800: #1a1a2a; --color-ink-700: #2a2a3e; --color-ink-600: #404058; --color-gold-300: #ff8a8e; --color-gold-400: #e8343c; --color-gold-500: #c41f28; --color-gold-600: #8a1218; --color-on-accent: #fff4f4; --font-title: 'Bebas Neue', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.08em; --accent-glow: rgb(232 52 60 / 0.45); --app-bg: linear-gradient(180deg, #0a0a1c 0%, #141432 55%, #0b0b16 100%); }
+[data-theme='wolverine'] .theme-title { color: #eef2fa; text-shadow: 0 0 22px rgb(232 52 60 / 0.45), 0 2px 0 #2a0608; }
+.wlv-sky { position: absolute; inset: 0; background: radial-gradient(70% 50% at 65% 34%, rgb(120 30 50 / 0.35), transparent 70%), linear-gradient(180deg, #070716 0%, #14143a 50%, #2a2448 85%, #1a1630 100%); }
+.wlv-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(5 5 11 / 0.65)), linear-gradient(180deg, rgb(5 5 11 / 0.4), transparent 30%); }

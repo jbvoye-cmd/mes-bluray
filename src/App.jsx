@@ -117,7 +117,7 @@ export default function App() {
     const fresh = before && before.length > BASE_THEMES.length ? ids.filter((id) => !before.includes(id)) : []
     if (fresh.length) {
       setTheme(fresh[fresh.length - 1])
-      notify(fresh.length === 1 ? `Nouveau thème débloqué : ${themeById(fresh[0]).name}` : `${fresh.length} nouveaux thèmes débloqués : ${fresh.map((id) => themeById(id).name).join(', ')}`)
+      notify(fresh.length === 1 ? `Nouveau thème débloqué : ${themeById(fresh[0]).name}` : fresh.length <= 3 ? `Nouveaux thèmes débloqués : ${fresh.map((id) => themeById(id).name).join(', ')}` : `${fresh.length} nouveaux thèmes débloqués`)
     } else setTheme((cur) => (ids.includes(cur) ? cur : randomTheme(cur)))
   }, [lib.ready, ownedKey, notify])
 
