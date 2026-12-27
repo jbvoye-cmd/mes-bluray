@@ -75,6 +75,8 @@ export const TRACKS = {
   legend: { ids: [530300641, 1768222527, 538655212], q: 'Three Little Birds Bob Marley & The Wailers' },
   wotw: { ids: [4181102, 4181116, 4181107], q: 'War of the Worlds Prologue John Williams' },
   wolverine: { ids: [68963900, 68963902, 68963894], q: 'The Wolverine Marco Beltrami' },
+  gladiator: { ids: [3055975, 949343342, 3086351961], q: 'Now We Are Free Gladiator Lisa Gerrard' },
+  firstman: { ids: [882820012, 882819972, 882820042], q: 'First Man The Landing Justin Hurwitz' },
   wwz: { ids: [60946218, 60946217], q: 'The 2nd Law: Isolated System Muse' },
   percy: { ids: [2585564522], q: 'Percy Jackson Lightning Thief Bear McCreary' },
   thebatman: { ids: [13693508, 13693495, 1105741], q: 'Something In The Way Nirvana' },

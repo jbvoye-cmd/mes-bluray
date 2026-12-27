@@ -335,6 +335,14 @@ export const THEMES = [
     id: 'wolverine', name: 'Wolverine', tagline: "Le combat de l'immortel · nuit d'hiver au Japon, soleil rouge, griffes d'adamantium",
     meta: '#05050b', preview: { bg: 'linear-gradient(transparent 84%, #04040a 84%), radial-gradient(circle at 64% 34%, #b01e26 0 22%, rgba(176,30,38,.3) 24%, transparent 40%), linear-gradient(180deg, #070716, #14143a 60%, #2a2448)', accent: '#e8343c', text: '#eef2fa', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
   },
+  {
+    id: 'gladiator', name: 'Gladiator', tagline: "Le Colisée dans la lumière d'or, les blés d'Élysée sous la main de Maximus, pétales de rose",
+    meta: '#120a05', preview: { bg: 'linear-gradient(transparent 70%, #3a220c 70%), repeating-linear-gradient(90deg, #5a3416 0 6%, rgba(255,200,120,.45) 6% 9%) 0 46% / 70% 18% no-repeat, radial-gradient(circle at 40% 55%, #ffe0a0 0, rgba(255,180,90,.5) 18%, transparent 45%), linear-gradient(180deg, #2a1a10, #b86a2a 60%, #e8a456)', accent: '#e8b05a', text: '#fff1da', font: "'Fraunces Variable', serif", style: 'normal', weight: 600, tracking: true },
+  },
+  {
+    id: 'firstman', name: 'First Man', tagline: 'Mer de la Tranquillité, juillet 1969 · le module Eagle, la Terre dans le noir',
+    meta: '#050506', preview: { bg: 'radial-gradient(circle at 70% 28%, #4a7ad0 0 7%, rgba(90,150,255,.3) 9%, transparent 12%), linear-gradient(180deg, #000 60%, #8a8884 61%, #2a2a28)', accent: '#e2bc5a', text: '#f4f2ea', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: true },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

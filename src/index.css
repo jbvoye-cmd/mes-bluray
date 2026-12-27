@@ -2092,3 +2092,15 @@
 [data-theme='wolverine'] .theme-title { color: #eef2fa; text-shadow: 0 0 22px rgb(232 52 60 / 0.45), 0 2px 0 #2a0608; }
 .wlv-sky { position: absolute; inset: 0; background: radial-gradient(70% 50% at 65% 34%, rgb(120 30 50 / 0.35), transparent 70%), linear-gradient(180deg, #070716 0%, #14143a 50%, #2a2448 85%, #1a1630 100%); }
 .wlv-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgb(5 5 11 / 0.65)), linear-gradient(180deg, rgb(5 5 11 / 0.4), transparent 30%); }
+
+/* ── Gladiator ── */
+[data-theme='gladiator'] { --color-ink-950: #120a05; --color-ink-900: #1a0f07; --color-ink-850: #22150a; --color-ink-800: #2c1c0e; --color-ink-700: #402a16; --color-ink-600: #5a3e22; --color-gold-300: #f6d6a0; --color-gold-400: #e8b05a; --color-gold-500: #c88c34; --color-gold-600: #8e5e1c; --color-on-accent: #1e1004; --font-title: 'Fraunces Variable', serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.1em; --accent-glow: rgb(232 176 90 / 0.45); --app-bg: linear-gradient(180deg, #2a1808 0%, #5a3414 50%, #1a0f07 100%); }
+[data-theme='gladiator'] .theme-title { color: #fff1da; text-shadow: 0 2px 0 #3a200a, 0 0 26px rgb(255 190 110 / 0.45); }
+.gl-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #2a1a10 0%, #6a3a18 30%, #b86a2a 55%, #e8a456 68%, #7a4a20 82%, #2a1808 100%); }
+.gl-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 50%, transparent 40%, rgb(18 10 5 / 0.65)), linear-gradient(180deg, rgb(18 10 5 / 0.5), transparent 32%); }
+
+/* ── First Man ── */
+[data-theme='firstman'] { --color-ink-950: #050506; --color-ink-900: #0c0c0e; --color-ink-850: #131316; --color-ink-800: #1c1c20; --color-ink-700: #2c2c32; --color-ink-600: #44444c; --color-gold-300: #f2dc9a; --color-gold-400: #e2bc5a; --color-gold-500: #c09a3a; --color-gold-600: #86681e; --color-on-accent: #1a1404; --font-title: 'Inter Variable', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.22em; --accent-glow: rgb(226 188 90 / 0.4); --app-bg: linear-gradient(180deg, #000 0%, #0c0c0e 60%, #1c1c20 100%); }
+[data-theme='firstman'] .theme-title { color: #f4f2ea; font-weight: 300; text-shadow: 0 0 20px rgb(255 255 255 / 0.15); }
+.fm-sky { position: absolute; inset: 0; background: #000; }
+.fm-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(0 0 0 / 0.7)), linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 30%); }

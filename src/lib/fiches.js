@@ -22,9 +22,9 @@ export async function curatedFiche(item) {
 
 // ── Cadre de l'affiche : famille de style + couleur du thème du film ──
 const FAMILY = {
-  gold: ['kong', 'cinema', 'titanic', 'goodfellas', 'scarface', 'bond', 'heat', 'prisoners', 'macbeth', 'hogwarts', 'erebor', 'percy', 'creed', 'panem', 'legend', 'et', 'killbill', 'topgun', 'sunshine', 'lambs'],
+  gold: ['gladiator', 'kong', 'cinema', 'titanic', 'goodfellas', 'scarface', 'bond', 'heat', 'prisoners', 'macbeth', 'hogwarts', 'erebor', 'percy', 'creed', 'panem', 'legend', 'et', 'killbill', 'topgun', 'sunshine', 'lambs'],
   neon: ['queen', 'synthwave', 'drive', 'bladerunner', 'vegas', 'oasis', 'streaming'],
-  tech: ['nostromo', 'matrix', 'space2001', 'interstellar', 'mars', 'skynet', 'district9', 'stark', 'encounters', 'dayearth', 'phoenix', 'abyss', 'contagion', 'surveillance', 'hyperspace', 'pandora', 'super8', 'inception'],
+  tech: ['firstman', 'nostromo', 'matrix', 'space2001', 'interstellar', 'mars', 'skynet', 'district9', 'stark', 'encounters', 'dayearth', 'phoenix', 'abyss', 'contagion', 'surveillance', 'hyperspace', 'pandora', 'super8', 'inception'],
   horror: ['wotw', 'thing', 'halloween', '28days', 'silenthill', 'derry', 'jigsaw', 'conjuring', 'evildead', 'exorcist', 'rec', 'finaldest', 'getout', 'overlord', 'massacre', 'wwz', 'jaws', 'shutter'],
   military: ['war1917', 'midway', 'fury2014', 'sniper', 'apocalypse'],
   steel: ['wolverine', 'steel', 'gotham', 'thebatman', 'ghostrider', 'fast', 'godzilla', 'twister', 'y2012', 'dayafter', 'apes', 'maze', 'transformers', 'fury'],
