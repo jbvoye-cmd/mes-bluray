@@ -878,6 +878,36 @@
       "list": "collection",
       "posterUrl": "https://upload.wikimedia.org/wikipedia/en/b/be/The_Bourne_Legacy_(2012)_poster.jpg",
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "ajout-nosferatu-2024",
+      "title": "Nosferatu",
+      "year": 2024,
+      "format": "bluray",
+      "genre": "horreur",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/4/48/Nosferatu_IMAX_poster_2024.jpg",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "ajout-terminator-2-1991",
+      "title": "Terminator 2 : Le Jugement dernier",
+      "year": 1991,
+      "format": "bluray",
+      "genre": "sf",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/Terminator_2-Judgment_Day.png",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "ajout-twisters-2024",
+      "title": "Twisters",
+      "year": 2024,
+      "format": "bluray",
+      "genre": "catastrophe",
+      "list": "collection",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/en/2/24/Twisters_Official_US_Theatrical_Poster.jpg",
+      "addedAt": "2026-12-28"
     }
   ],
   "maj": [

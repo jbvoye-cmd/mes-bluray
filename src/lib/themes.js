@@ -343,6 +343,18 @@ export const THEMES = [
     id: 'firstman', name: 'First Man', tagline: 'Mer de la Tranquillité, juillet 1969 · le module Eagle, la Terre dans le noir',
     meta: '#050506', preview: { bg: 'radial-gradient(circle at 70% 28%, #4a7ad0 0 7%, rgba(90,150,255,.3) 9%, transparent 12%), linear-gradient(180deg, #000 60%, #8a8884 61%, #2a2a28)', accent: '#e2bc5a', text: '#f4f2ea', font: "'Inter Variable', sans-serif", style: 'normal', weight: 300, tracking: true },
   },
+  {
+    id: 'nosferatu', name: 'Nosferatu', tagline: "Wisborg, 1838 · l'ombre d'Orlok s'étend sur la ville endormie",
+    meta: '#050608', preview: { bg: 'linear-gradient(transparent 76%, #050608 76%), radial-gradient(circle at 72% 22%, #dfe5ee 0 6%, rgba(200,215,235,.25) 9%, transparent 22%), linear-gradient(180deg, #0a0c10, #1e2633 70%, #0a0c10)', accent: '#b8c4d4', text: '#eef1f6', font: "'Fraunces Variable', serif", style: 'italic', weight: 500 },
+  },
+  {
+    id: 't2', name: 'Terminator 2', tagline: 'Le Jugement dernier · acier liquide, métal en fusion et yeux rouges',
+    meta: '#03060a', preview: { bg: 'radial-gradient(circle at 66% 40%, #ff2a2a 0 2%, transparent 4%), radial-gradient(circle at 74% 40%, #ff2a2a 0 2%, transparent 4%), linear-gradient(180deg, transparent 70%, rgba(255,120,30,.55) 85%, #1a0602), linear-gradient(180deg, #03060a, #12243a 60%, #03060a)', accent: '#4aa8ff', text: '#e6f2ff', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
+  },
+  {
+    id: 'twisters', name: 'Twisters', tagline: "Oklahoma · les chasseurs de tornades foncent droit sur l'entonnoir",
+    meta: '#0c0906', preview: { bg: 'linear-gradient(transparent 80%, #1c140c 80%), linear-gradient(90deg, transparent 54%, rgba(60,50,45,.9) 57% 61%, transparent 66%) 0 30% / 100% 52% no-repeat, linear-gradient(180deg, #2a2a2e, #5a4a3a 55%, #ff9a4a 78%)', accent: '#ff8a3a', text: '#fff2e4', font: "'Bebas Neue', sans-serif", style: 'normal', tracking: true },
+  },
 ]
 
 export const themeById = (id) => THEMES.find((t) => t.id === id) ?? THEMES[0]

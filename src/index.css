@@ -2104,3 +2104,15 @@
 [data-theme='firstman'] .theme-title { color: #f4f2ea; font-weight: 300; text-shadow: 0 0 20px rgb(255 255 255 / 0.15); }
 .fm-sky { position: absolute; inset: 0; background: #000; }
 .fm-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgb(0 0 0 / 0.7)), linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 30%); }
+
+/* ── Nosferatu (2024) ── */
+[data-theme='nosferatu'] { --color-ink-950: #050608; --color-ink-900: #0a0c10; --color-ink-850: #101318; --color-ink-800: #171b22; --color-ink-700: #252a33; --color-ink-600: #3a404b; --color-gold-300: #dfe5ee; --color-gold-400: #b8c4d4; --color-gold-500: #8e9aab; --color-gold-600: #5e6878; --color-on-accent: #0a0c10; --font-title: 'Fraunces Variable', serif; --title-style: italic; --title-case: none; --title-tracking: 0.02em; --accent-glow: rgb(184 196 212 / 0.35); --app-bg: linear-gradient(180deg, #0a0c10 0%, #141a22 55%, #050608 100%); }
+[data-theme='nosferatu'] .theme-title { color: #eef1f6; text-shadow: 0 0 24px rgb(160 180 210 / 0.35), 0 2px 0 #000; }
+
+/* ── Terminator 2 ── */
+[data-theme='t2'] { --color-ink-950: #03060a; --color-ink-900: #070c14; --color-ink-850: #0c131e; --color-ink-800: #121b29; --color-ink-700: #1e2a3c; --color-ink-600: #324258; --color-gold-300: #a8d4ff; --color-gold-400: #4aa8ff; --color-gold-500: #2a86e0; --color-gold-600: #1a5aa0; --color-on-accent: #00101e; --font-title: 'Bebas Neue', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.12em; --accent-glow: rgb(74 168 255 / 0.45); --app-bg: linear-gradient(180deg, #03060a 0%, #0c1626 55%, #03060a 100%); }
+[data-theme='t2'] .theme-title { color: #e6f2ff; text-shadow: 0 0 22px rgb(74 168 255 / 0.5), 0 2px 0 #00101e; }
+
+/* ── Twisters ── */
+[data-theme='twisters'] { --color-ink-950: #0c0906; --color-ink-900: #14100b; --color-ink-850: #1c1610; --color-ink-800: #261e16; --color-ink-700: #3a2e22; --color-ink-600: #554534; --color-gold-300: #ffc896; --color-gold-400: #ff8a3a; --color-gold-500: #e06a1e; --color-gold-600: #a04a12; --color-on-accent: #1e0c02; --font-title: 'Bebas Neue', sans-serif; --title-style: normal; --title-case: uppercase; --title-tracking: 0.1em; --accent-glow: rgb(255 138 58 / 0.45); --app-bg: linear-gradient(180deg, #1c1a18 0%, #3a3026 55%, #0c0906 100%); }
+[data-theme='twisters'] .theme-title { color: #fff2e4; text-shadow: 0 2px 0 #2a1204, 0 0 24px rgb(255 138 58 / 0.45); }
